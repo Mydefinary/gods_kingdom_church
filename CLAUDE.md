@@ -17,7 +17,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 3. `docs/security-네트워크-설계.md` — 보안·네트워크 요건(최우선).
 4. `docs/nas-아카이브-설계.md` — NAS·자료 흐름.
 5. `docs/benchmark-교회홈페이지.md` — 메뉴·역할·화면 적용안.
-6. `docs/ops/*.txt` — 사람이 따라 하는 운영 절차서(순수 텍스트).
+6. `docs/ops/*.txt` — 사람이 따라 하는 운영 절차서(순수 텍스트). 집 네트워크 전용 절차서는 `docs/ops/private/`에 두며 커밋하지 않는다(로컬·NAS 백업만).
 
 `작업내역/작업내역.md`는 작업 누적 기록이며 전역 규칙대로 갱신한다.
 
