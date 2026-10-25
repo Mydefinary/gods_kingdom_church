@@ -6,13 +6,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 주의나라교회(성인 약 20명·학생 약 10명, 창립 약 10년)의 10주년 기념 홈페이지·모바일 앱·AI 행정 도우미. 마감 2027-06. PM 김호아.
 
-- 2026-10-25 현재 **문서 전용 단계**다. 코드·빌드·테스트 명령이 없다.
-- `landing/ server/ app/ infra/`가 생기면 이 파일에 빌드·테스트·실행 명령 절을 추가할 것.
+- **틀 세팅 완료(2026-10-25)**: `landing/ server/ app/ infra/` 골격이 main에 병합됐다(서버 테스트 315·앱 테스트 176 통과, `flutter analyze` 0 오류, `flutter build web` 성공). 기능 구현은 이제부터다.
+- 데모 배포 절차는 `docs/ops/데모-배포-절차.md`.
 - `새 폴더/`는 빈 잔여 폴더다.
 
-## 명령 (초안)
+## 명령
 
-> server/app 담당 에이전트 결과에 따라 검증 후 확정한다. 아래 server·app 명령은 PRD 기준 초안이다.
+> 정본은 `server/README.md`·`app/README.md`·`infra/README.md`.
 
 ```bash
 # 인프라 (infra/ 에서)
@@ -23,11 +23,14 @@ docker compose --env-file .env --profile tunnel up -d   # + cloudflared (TUNNEL_
 # 서버 (server/ 에서)
 uv sync
 uv run alembic upgrade head
-uv run uvicorn app.main:app --port 8900
-uv run python -m app.worker.main                        # 워커
-uv run pytest
+cp .env.example .env                                    # BOOTSTRAP_SYSADMIN_EMAILS 등 값 채우기
+uv run uvicorn app.main:app --host 127.0.0.1 --port 8900   # API (헬스: /api/v1/health)
+uv run python -m app.worker.main                        # 워커(별도 프로세스, 필수)
+uv run pytest                                           # sqlite+fakeredis, DB 불필요
 
 # 앱 (한글 경로 빌드 문제로 ASCII 정션 C:\dev\church 에서)
+# 정션 C:\dev\church-app-wt (또는 C:\dev\church) 의 app/ 에서
+C:\dev\flutter\bin\flutter analyze
 C:\dev\flutter\bin\flutter run -d chrome --dart-define=API_BASE=http://127.0.0.1:8900
 C:\dev\flutter\bin\flutter build web --release --dart-define=API_BASE=https://api.<도메인>
 C:\dev\flutter\bin\flutter test
@@ -55,16 +58,16 @@ C:\dev\flutter\bin\flutter test
 - 로그인: Kakao·Google·Apple 소셜 로그인(iOS는 Apple 필수) + 관리자 승인 큐(pending/approved/rejected). 승인 전에는 방문자 권한.
 - 프론트(ADR 0002): 루트 도메인은 **정적 랜딩 1페이지**(순수 HTML/CSS, `landing/`, Cloudflare Pages, 서버·API 호출 없음, 변경은 PR). `app.<도메인>`은 **Flutter 웹 빌드**(`app/` 단일 코드베이스로 iOS·Android·웹). 관리자 콘솔도 Flutter 앱 안(역할별 노출). Next.js·shadcn/ui·`small-church-homepage-template`은 쓰지 않는다. 배포는 세바스찬 `deploy-web` 방식(Flutter 웹 → Pages, `--branch=main`) 재사용.
 - Flutter 웹 비로그인은 공개 메뉴 5개(교회 소개 / 10년의 기록 / 예배와 말씀 / 공동체 / 소식), 로그인·승인 후 "교인 공간"(교인 기능). 네이티브 앱은 로그인 게이트이고 승인 교인만 탭 5개. 메신저는 앱 전용(웹 노출은 PRD Q18 미결). 권한은 Flutter 라우터 가드(UI)와 API 의존성(최종)에서 검사하며 서버가 최종 판단한다.
-- 백엔드: `C:\개발\세바스찬`(Famulus) 포크 — FastAPI + PostgreSQL 16(pgvector) + Redis, API+워커 2프로세스, 모듈러 모놀리스. 앱·웹: 세바스찬 Flutter 앱 포크(iOS·Android·웹). AI: Ollama Gemma 4 12B 기본 + Claude API 폴백(제공자 추상화).
+- 백엔드: `C:\개발\세바스찬`(Famulus) 포크 — FastAPI + PostgreSQL 16(pgvector) + Redis, API+워커 2프로세스, 모듈러 모놀리스. 앱·웹: 세바스찬 Flutter 앱 포크(iOS·Android·웹). AI: Ollama Gemma 4 12B 기본 + Claude API 폴백(제공자 추상화). Ollama Gemma 4 12B는 Mac mini에 이미 설치·실행 중이며 기본 `gemma4:12b-ctx8k`, 긴 문서는 `gemma4:12b-ctx16k`, 임베딩 `bge-m3`.
 - NAS(Synology DS218, ARM, RAM 10GB[기본 2GB+증설 8GB]; Docker 패키지 설치됨)는 **저장·백업 전용**. 근거: (a) 간헐적으로 꺼져 상시 서비스 호스트로 부적합, (b) ARM CPU(RTD1296)라 Ollama Gemma 4 12B 등 AI 워커 불가·x86/arm64 이미지 호환·DSM Docker 패키지 업데이트 지연 위험, (c) 3-2-1 백업 원칙상 서버(정본)와 백업 저장소 분리. RAM 10GB·Docker 가용이므로 후속에 Uptime Kuma 2차 인스턴스나 읽기 전용 미러 같은 보조 역할은 검토 가능하다. 정본은 서버 스토리지+DB, NAS는 워커가 미러링하는 사본. NAS 외부 접속(DSM 웹)은 유지하되 통제한다. 초기 자료는 외장하드로 받아 일괄 적재.
 - NAS DSM은 <DSM외부포트> 유지, 자동 차단·기본 admin 비활성화 적용, **2FA 설정: 비공개(운영 메모 참조)(PM 결정, 재제안 금지)**. 보완은 긴 고유 비밀번호, 국가 규칙은 선택(security 6.2·6.3).
 - 모니터링 필수: Uptime Kuma + 외부 모니터, Telegram·Slack 알림.
 
 ## 4. 아키텍처 큰 그림
 
-계획된 모노레포:
+모노레포(틀 세팅 완료):
 
-- `landing/` 정적 랜딩 1페이지(Cloudflare Pages) · `server/` FastAPI(`app/modules/*`에 도메인 모듈) · `app/` Flutter(iOS·Android·웹 — 공개 메뉴·교인 기능·관리자 콘솔, 웹 빌드는 Cloudflare Pages)
+- `landing/` 정적 랜딩 1페이지(Cloudflare Pages) · `server/` FastAPI(`app/modules/*`에 도메인 모듈 9개: members·bulletins·church_events·prayers·cell_groups·assemblies·mirror·ai_admin·audit) · `app/` Flutter(iOS·Android·웹 — 공개 메뉴·교인 기능·관리자 콘솔, 웹 빌드는 Cloudflare Pages)
 - `infra/` compose·PORTS.md·터널·백업·Uptime Kuma·적재 스크립트
 - `design/` `content/` `docs/` `작업내역/`, `media/`(원본 파일 커밋 금지)
 
