@@ -28,3 +28,4 @@ media/**
 !media/행사목록.csv
 !media/.gitkeep
 landing/node_modules/
+.claude/worktrees/
