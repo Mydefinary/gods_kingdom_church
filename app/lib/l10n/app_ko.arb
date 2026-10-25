@@ -1,0 +1,1399 @@
+{
+  "@@locale": "ko",
+  "appTitle": "주의나라교회",
+  "@appTitle": {
+    "description": "앱 이름(브랜드). 보통 번역하지 않는다."
+  },
+  "appTagline": "주의나라교회 교인 공간",
+  "@appTagline": {
+    "description": "로그인 화면 상단 부제."
+  },
+  "navHome": "홈",
+  "@navHome": {
+    "description": "하단 네비 — 홈 탭"
+  },
+  "commonCancel": "취소",
+  "commonConfirm": "확인",
+  "commonSave": "저장",
+  "commonLanguage": "언어",
+  "languageSystem": "시스템 기본",
+  "@languageSystem": {
+    "description": "언어 선택 — 기기 설정을 따름"
+  },
+  "languageKorean": "한국어",
+  "languageEnglish": "English",
+  "languageJapanese": "日本語",
+  "loginEmailLabel": "이메일",
+  "loginEmailHelper": "이메일 주소가 곧 로그인 아이디입니다",
+  "loginPasswordLabel": "비밀번호 (8자 이상)",
+  "loginNicknameLabel": "닉네임",
+  "loginInviteCodeLabel": "초대코드",
+  "loginTimezoneLabel": "타임존 (알림·생일 기준)",
+  "loginTimezoneHelper": "나중에 프로필에서 바꿀 수 있어요",
+  "loginRememberEmail": "이메일 기억",
+  "loginSubmitRegister": "가입하기",
+  "loginSubmitLogin": "로그인",
+  "loginToggleToLogin": "이미 계정이 있어요 → 로그인",
+  "loginToggleToRegister": "초대코드로 가입하기",
+  "loginForgotPassword": "비밀번호를 잊으셨나요?",
+  "loginOrDivider": "또는",
+  "loginRegisterSuccess": "가입 완료! 이메일로 보낸 인증 링크를 확인해 주세요.",
+  "loginRegisterFailed": "가입 실패: 입력값 또는 초대코드를 확인하세요",
+  "loginLoginFailed": "로그인 실패: 이메일/비밀번호를 확인하세요",
+  "loginRegisterEmailExists": "이미 가입된 이메일이에요",
+  "@loginRegisterEmailExists": {
+    "description": "가입 실패 안내 — 서버 409(이미 가입된 이메일). 로그인 전환을 함께 유도한다."
+  },
+  "loginRegisterEmailExistsAction": "로그인하기",
+  "@loginRegisterEmailExistsAction": {
+    "description": "이미 가입된 이메일 안내 옆 로그인 전환 액션(입력한 이메일 유지)."
+  },
+  "loginGooglePending": "구글 로그인은 아직 준비 중이에요",
+  "loginApplePending": "Apple 로그인은 아직 준비 중이에요",
+  "loginKakaoPending": "카카오 로그인은 아직 준비 중이에요",
+  "loginGoogleButton": "Google로 로그인",
+  "loginAppleButton": "Apple로 로그인",
+  "loginKakaoButton": "카카오 로그인",
+  "socialPending": "{provider} 로그인은 아직 준비 중이에요",
+  "@socialPending": {
+    "description": "소셜 로그인 미설정 안내(ApiException 503).",
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "socialFailed": "{provider} 로그인에 실패했어요. 잠시 후 다시 시도해 주세요",
+  "@socialFailed": {
+    "description": "소셜 로그인 실패 안내.",
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "inviteDialogTitle": "초대코드 입력",
+  "inviteDialogBody": "가입에는 초대코드가 필요해요.",
+  "inviteCodeInvalid": "초대코드가 올바르지 않아요",
+  "inviteCodeRequired": "초대코드를 입력해 주세요",
+  "profileTitle": "내 프로필",
+  "settingsTitle": "설정",
+  "@settingsTitle": {
+    "description": "설정 화면 — 앱바 제목"
+  },
+  "profileSettingsEntryTitle": "설정",
+  "@profileSettingsEntryTitle": {
+    "description": "프로필 — 설정 진입 항목 제목"
+  },
+  "profileSettingsEntrySubtitle": "알림·계정·잠금·언어 등",
+  "@profileSettingsEntrySubtitle": {
+    "description": "프로필 — 설정 진입 항목 부제"
+  },
+  "profileSaveFailed": "저장 실패: {error}",
+  "@profileSaveFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "profileLoadFailed": "불러오지 못했어요\n{error}",
+  "@profileLoadFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "profileNicknameLabel": "닉네임",
+  "profileBioLabel": "소개",
+  "profileBioEmpty": "아직 소개가 없어요",
+  "profileBioSectionTitle": "소개",
+  "profileTimezoneEditLabel": "타임존 (알림·생일 기준)",
+  "profileTimezoneTitle": "타임존",
+  "profileTimezoneSubtitle": "{label} · 생일·알림 시각 기준",
+  "@profileTimezoneSubtitle": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "profileTimezoneChanged": "타임존을 {label}(으)로 바꿨어요.",
+  "@profileTimezoneChanged": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "profileTimezoneSaveFailed": "타임존 저장 실패: {error}",
+  "@profileTimezoneSaveFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "profileSettingsSaveFailed": "설정 저장 실패: {error}",
+  "@profileSettingsSaveFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "profileAdminTemplatesTitle": "관리자 콘솔",
+  "profileAdminTemplatesSubtitle": "담임목사·시스템 관리자 전용 · 가입 승인·역할·감사 로그",
+  "profileAllowAllDmTitle": "모두 대화 가능",
+  "profileAllowAllDmSubtitle": "끄면(기본) 대화 요청을 승인해야 대화가 시작돼요",
+  "profileBlocksTitle": "차단 목록",
+  "profileBlocksSubtitle": "차단한 사용자 보기·차단 해제",
+  "profileAppLockTitle": "앱 잠금",
+  "profileAppLockOn": "켜짐 · 생체/PIN으로 해제",
+  "profileAppLockOff": "꺼짐 · 생체/PIN으로 앱 진입 보호",
+  "profileOnboardingTitle": "앱 사용법 다시보기",
+  "profileOnboardingSubtitle": "사람·비서 채팅 분리, 비서 활용, 비서 마켓 안내",
+  "profileLanguageTitle": "언어",
+  "profileLanguageSubtitle": "앱에 표시되는 언어를 선택해요",
+  "profileLogoutTitle": "로그아웃",
+  "profileLogoutSubtitle": "{nickname} 계정에서 로그아웃해요",
+  "@profileLogoutSubtitle": {
+    "placeholders": {
+      "nickname": {
+        "type": "String"
+      }
+    }
+  },
+  "profileLogoutConfirmTitle": "로그아웃",
+  "profileLogoutConfirmBody": "로그아웃할까요?",
+  "profileDeleteAccountTitle": "회원 탈퇴",
+  "profileDeleteAccountSubtitle": "계정과 모든 데이터를 영구 삭제해요 · 복구 불가",
+  "profileDeleteConfirmTitle": "정말 탈퇴하시겠어요?",
+  "profileDeleteConfirmBody": "모든 데이터(대화·기도 제목·프로필 등)가 영구 삭제되며 복구할 수 없어요.",
+  "profileDeleteConfirmPrompt": "계속하려면 아래에 \"탈퇴\"를 입력해 주세요.",
+  "profileDeleteConfirmWord": "탈퇴",
+  "@profileDeleteConfirmWord": {
+    "description": "회원 탈퇴 확인을 위해 사용자가 입력해야 하는 단어. 입력 비교에 쓰이므로 번역해도 그 언어에서 자연스러운 확인 단어여야 한다."
+  },
+  "profileDeleted": "탈퇴가 완료되었어요.",
+  "profileDeleteFailed": "탈퇴에 실패했어요. 잠시 후 다시 시도해 주세요.",
+  "profileLinkSectionTitle": "계정 연동",
+  "profileLinkPending": "아직 준비 중이에요",
+  "profileLinked": "연동됨",
+  "profileLinkSubtitle": "{provider} 계정을 내 계정에 연동",
+  "@profileLinkSubtitle": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "profileLinkTitle": "{provider} 연동",
+  "@profileLinkTitle": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "profileLinkAction": "연동",
+  "profileLinkSuccess": "{provider} 계정이 연동되었어요.",
+  "@profileLinkSuccess": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "profileLinkConflict": "이미 다른 계정에 연결된 소셜 계정이에요.",
+  "profileLinkPendingSnack": "{provider} 연동은 아직 준비 중이에요.",
+  "@profileLinkPendingSnack": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "profileLinkFailed": "{provider} 연동에 실패했어요. 잠시 후 다시 시도해 주세요.",
+  "@profileLinkFailed": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "providerGoogle": "구글",
+  "providerApple": "Apple",
+  "providerKakao": "카카오",
+  "photoViewLarge": "프로필 사진 크게 보기",
+  "photoChange": "프로필 사진 변경",
+  "photoRecropTitle": "위치·크기 조정",
+  "photoRecropSubtitle": "지금 사진 그대로, 보이는 영역만 다시 맞추기",
+  "photoDelete": "사진 삭제",
+  "photoTooLargeOriginal": "12MB 이하 사진만 올릴 수 있어요. 더 작은 사진을 선택해 주세요.",
+  "photoLoadFailed": "사진을 불러오지 못했어요: {error}",
+  "@photoLoadFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "photoUploadingOriginal": "원본 사진 업로드 중…",
+  "photoTooLarge": "사진 용량이 너무 커요.",
+  "photoTooLargePickAnother": "사진 용량이 너무 커요. 다른 사진을 선택해 주세요.",
+  "photoEditCanceled": "편집을 취소했어요. 원본은 저장됐어요.",
+  "photoChanged": "프로필 사진을 변경했어요.",
+  "photoUploadFailed": "사진 업로드 실패: {error}",
+  "@photoUploadFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "photoProgressUploadFailed": "업로드 실패: {error}",
+  "@photoProgressUploadFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "photoDeleted": "프로필 사진을 삭제했어요.",
+  "photoDeleteFailed": "삭제 실패: {error}",
+  "@photoDeleteFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "photoRegisterFirst": "조정하려면 먼저 사진을 등록해 주세요.",
+  "photoLoadingOriginal": "원본 사진 불러오는 중…",
+  "photoOriginalLoadFailed": "원본 사진을 불러오지 못했어요.",
+  "photoRecropDone": "보이는 영역을 다시 맞췄어요.",
+  "photoRecropSaveFailed": "저장 실패: {error}",
+  "@photoRecropSaveFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "commonDelete": "삭제",
+  "@commonDelete": {
+    "description": "공통 — 삭제"
+  },
+  "commonClose": "닫기",
+  "@commonClose": {
+    "description": "공통 — 닫기"
+  },
+  "chatListArchived": "보관함",
+  "@chatListArchived": {
+    "description": "채팅 목록 — 보관함 모드 AppBar 제목"
+  },
+  "chatListAppTitle": "메신저",
+  "@chatListAppTitle": {
+    "description": "채팅 목록 — 일반 모드 AppBar 제목(앱 이름)"
+  },
+  "chatListAppTitlePeople": "사람 채팅",
+  "@chatListAppTitlePeople": {
+    "description": "채팅 목록 — 사람 채팅 모드 AppBar 제목"
+  },
+  "chatListAppTitleBots": "비서 채팅",
+  "@chatListAppTitleBots": {
+    "description": "채팅 목록 — 비서 채팅 모드 AppBar 제목"
+  },
+  "chatListMyProfile": "내 프로필",
+  "@chatListMyProfile": {
+    "description": "채팅 목록 — 내 프로필 액션 툴팁"
+  },
+  "chatListFilterAll": "전체",
+  "@chatListFilterAll": {
+    "description": "채팅 목록 — 필터: 전체"
+  },
+  "chatListFilterPeople": "사람",
+  "@chatListFilterPeople": {
+    "description": "채팅 목록 — 필터: 사람"
+  },
+  "chatListFilterBots": "비서",
+  "@chatListFilterBots": {
+    "description": "채팅 목록 — 필터: 비서"
+  },
+  "chatListEmptyArchived": "보관한 대화가 없어요.",
+  "@chatListEmptyArchived": {
+    "description": "채팅 목록 — 보관함 빈 상태"
+  },
+  "chatListEmptyPeople": "사람과의 대화가 아직 없어요.\n+ 버튼으로 새 채팅을 시작해 보세요.",
+  "@chatListEmptyPeople": {
+    "description": "채팅 목록 — 사람 탭 빈 상태"
+  },
+  "chatListEmptyBots": "비서와의 대화가 아직 없어요.\n아래 \"비서 마켓\"에서 비서를 추가해 대화를 시작해 보세요.",
+  "@chatListEmptyBots": {
+    "description": "채팅 목록 — 비서 탭 빈 상태"
+  },
+  "chatListEmptyAll": "대화가 아직 없어요.\n+ 버튼으로 새 채팅을 시작해 보세요.",
+  "@chatListEmptyAll": {
+    "description": "채팅 목록 — 전체 탭 빈 상태"
+  },
+  "chatListPinUnpin": "고정 해제",
+  "@chatListPinUnpin": {
+    "description": "채팅 목록 — 고정 해제"
+  },
+  "chatListPinTop": "상단 고정",
+  "@chatListPinTop": {
+    "description": "채팅 목록 — 상단 고정"
+  },
+  "chatListNotifOn": "알림 켜기",
+  "@chatListNotifOn": {
+    "description": "채팅 목록 — 알림 켜기"
+  },
+  "chatListNotifMute": "알림 음소거",
+  "@chatListNotifMute": {
+    "description": "채팅 목록 — 알림 음소거"
+  },
+  "chatListUnarchive": "보관 해제",
+  "@chatListUnarchive": {
+    "description": "채팅 목록 — 보관 해제"
+  },
+  "chatListArchive": "보관함으로",
+  "@chatListArchive": {
+    "description": "채팅 목록 — 보관함으로 이동"
+  },
+  "chatListLoadFailed": "목록을 불러오지 못했어요\n{error}",
+  "@chatListLoadFailed": {
+    "description": "채팅 목록 — 로드 실패",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "chatListArchivedCount": "보관함 ({count})",
+  "@chatListArchivedCount": {
+    "description": "채팅 목록 — 보관함 진입 타일(개수)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chatListBotName": "도우미",
+  "@chatListBotName": {
+    "description": "채팅 목록 — 비서 아바타 폴백 이름"
+  },
+  "chatListBotNameAi": "도우미 (AI)",
+  "@chatListBotNameAi": {
+    "description": "채팅 목록 — 비서 DM 제목 폴백"
+  },
+  "chatListConversation": "대화",
+  "@chatListConversation": {
+    "description": "채팅 목록 — 비비서 대화 제목 폴백"
+  },
+  "chatListSelectConversation": "대화를 선택하세요",
+  "@chatListSelectConversation": {
+    "description": "채팅 셸 — 와이드(2패널) 빈 우측 패널 안내"
+  },
+  "chatListDeletedMessage": "삭제된 메시지",
+  "@chatListDeletedMessage": {
+    "description": "채팅 목록 — 삭제된 메시지 미리보기"
+  },
+  "chatListCard": "카드",
+  "@chatListCard": {
+    "description": "채팅 목록 — 카드 메시지 미리보기 폴백"
+  },
+  "chatListPhoto": "사진",
+  "@chatListPhoto": {
+    "description": "채팅 목록 — 사진 메시지 미리보기 폴백"
+  },
+  "chatListPhotoCount": "📷 사진 {count}장",
+  "@chatListPhotoCount": {
+    "description": "채팅 목록/알림 — 앨범(다중 사진) 메시지 미리보기",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chatListReplyPreview": "답장: {text}",
+  "@chatListReplyPreview": {
+    "description": "채팅 목록/홈 — 본문이 비고 답장만 있을 때 미리보기",
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "chatRoomAssistant": "도우미",
+  "@chatRoomAssistant": {
+    "description": "채팅방 — 비서 이름 폴백"
+  },
+  "chatRoomConversation": "대화",
+  "@chatRoomConversation": {
+    "description": "채팅방 — 비비서 대화 제목 폴백"
+  },
+  "chatRoomMembers": "멤버 · 비서",
+  "@chatRoomMembers": {
+    "description": "채팅방 — 멤버·비서 액션 툴팁"
+  },
+  "chatRoomNotes": "비서 노트",
+  "@chatRoomNotes": {
+    "description": "채팅방 — 비서 노트 액션 툴팁"
+  },
+  "chatRoomSearch": "검색",
+  "@chatRoomSearch": {
+    "description": "채팅방 — 검색 액션 툴팁"
+  },
+  "chatRoomToday": "오늘",
+  "@chatRoomToday": {
+    "description": "채팅방 — 날짜 구분선: 오늘"
+  },
+  "chatRoomYesterday": "어제",
+  "@chatRoomYesterday": {
+    "description": "채팅방 — 날짜 구분선: 어제"
+  },
+  "chatRoomAssistantThinking": "{name}이(가) 생각하는 중…",
+  "@chatRoomAssistantThinking": {
+    "description": "채팅방 — 비서 응답 생성 중 상태",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chatRoomTyping": "{name} 입력 중…",
+  "@chatRoomTyping": {
+    "description": "채팅방 — 상대 입력 중 상태",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chatRoomPartner": "상대방",
+  "@chatRoomPartner": {
+    "description": "채팅방 — 입력 중 상대 이름 폴백"
+  },
+  "chatRoomReplyTo": "{name}에게 답장",
+  "@chatRoomReplyTo": {
+    "description": "채팅방 — 답장 컨텍스트 바 레이블",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chatRoomEditing": "메시지 편집 중",
+  "@chatRoomEditing": {
+    "description": "채팅방 — 편집 컨텍스트 바 레이블"
+  },
+  "chatRoomDeletedMessage": "삭제된 메시지",
+  "@chatRoomDeletedMessage": {
+    "description": "채팅방 — 삭제된 메시지 표시"
+  },
+  "chatRoomPinnedMessage": "고정된 메시지",
+  "@chatRoomPinnedMessage": {
+    "description": "채팅방 — 고정 배너 제목"
+  },
+  "chatRoomEdited": "수정됨",
+  "@chatRoomEdited": {
+    "description": "채팅방 — 수정됨 표식"
+  },
+  "chatRoomRead": "읽음",
+  "@chatRoomRead": {
+    "description": "채팅방 — 읽음 표식"
+  },
+  "chatRoomLoadFailed": "메시지를 불러오지 못했어요\n{error}",
+  "@chatRoomLoadFailed": {
+    "description": "채팅방 — 메시지 로드 실패",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "chatRoomForwardedFrom": "↪ {name} 전달",
+  "@chatRoomForwardedFrom": {
+    "description": "채팅방 — 전달된 메시지 출처 표시",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chatRoomForwardPick": "전달할 대화 선택",
+  "@chatRoomForwardPick": {
+    "description": "채팅방 — 전달 대상 선택 시트 제목"
+  },
+  "chatRoomForwarded": "전달했어요",
+  "@chatRoomForwarded": {
+    "description": "채팅방 — 전달 완료 안내"
+  },
+  "chatRoomCopied": "복사했어요",
+  "@chatRoomCopied": {
+    "description": "채팅방 — 복사 완료 안내"
+  },
+  "chatRoomActionReply": "답장",
+  "@chatRoomActionReply": {
+    "description": "채팅방 — 메뉴: 답장"
+  },
+  "chatRoomActionReact": "반응",
+  "@chatRoomActionReact": {
+    "description": "채팅방 — 메뉴: 반응"
+  },
+  "chatRoomActionForward": "전달",
+  "@chatRoomActionForward": {
+    "description": "채팅방 — 메뉴: 전달"
+  },
+  "chatRoomActionPin": "고정",
+  "@chatRoomActionPin": {
+    "description": "채팅방 — 메뉴: 고정"
+  },
+  "chatRoomActionCopy": "복사",
+  "@chatRoomActionCopy": {
+    "description": "채팅방 — 메뉴: 복사"
+  },
+  "chatRoomActionEdit": "편집",
+  "@chatRoomActionEdit": {
+    "description": "채팅방 — 메뉴: 편집"
+  },
+  "chatRoomBotHintSchedule": "일정을 말씀하시면 알림을 보내드려요",
+  "@chatRoomBotHintSchedule": {
+    "description": "채팅방 — 일정 비서 DM 입력창 힌트"
+  },
+  "chatRoomBotHintSummary": "링크를 보내면 요약해 드려요",
+  "@chatRoomBotHintSummary": {
+    "description": "채팅방 — 요약 비서 DM 입력창 힌트"
+  },
+  "chatRoomBotHintFamily": "가족·기념일을 말씀하시면 기억하고 챙겨드려요",
+  "@chatRoomBotHintFamily": {
+    "description": "채팅방 — 가족 비서 DM 입력창 힌트"
+  },
+  "chatRoomBotHintHealth": "복약·건강을 말씀하시면 기록하고 챙겨드려요",
+  "@chatRoomBotHintHealth": {
+    "description": "채팅방 — 건강 비서 DM 입력창 힌트"
+  },
+  "chatRoomBotHintVehicle": "정비·주유 기록을 말씀하시면 챙겨드려요",
+  "@chatRoomBotHintVehicle": {
+    "description": "채팅방 — 차량 비서 DM 입력창 힌트"
+  },
+  "chatRoomBotHintMain": "무엇이든 말씀하세요",
+  "@chatRoomBotHintMain": {
+    "description": "채팅방 — 총괄비서/기타 DM 입력창 힌트"
+  },
+  "chatAttachTooltip": "첨부",
+  "@chatAttachTooltip": {
+    "description": "채팅 첨부 — 입력창 첨부(+) 버튼 툴팁"
+  },
+  "chatAttachPhoto": "사진",
+  "@chatAttachPhoto": {
+    "description": "채팅 첨부 — 시트 항목: 사진"
+  },
+  "chatAttachPickFailed": "사진을 불러오지 못했어요: {error}",
+  "@chatAttachPickFailed": {
+    "description": "채팅 첨부 — 갤러리 이미지 선택 실패 스낵바",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "chatAttachUploadFailed": "업로드에 실패했어요.",
+  "@chatAttachUploadFailed": {
+    "description": "채팅 첨부 — 일반 업로드 실패"
+  },
+  "chatAttachPaidTitle": "첨부를 보낼 수 없어요",
+  "@chatAttachPaidTitle": {
+    "description": "채팅 첨부 — 유료 기능 안내 다이얼로그 제목"
+  },
+  "chatAttachPaidBody": "지금은 이 대화에서 파일 첨부를 사용할 수 없어요.\n관리자에게 문의해 주세요.",
+  "@chatAttachPaidBody": {
+    "description": "채팅 첨부 — 유료 기능 안내 다이얼로그 본문"
+  },
+  "chatAttachQuotaTitle": "저장 공간이 부족해요",
+  "@chatAttachQuotaTitle": {
+    "description": "채팅 첨부 — 저장 공간 부족 다이얼로그 제목"
+  },
+  "chatAttachQuotaBody": "저장 용량 한도를 초과했어요.\n기존 첨부를 정리해 주세요.",
+  "@chatAttachQuotaBody": {
+    "description": "채팅 첨부 — 저장 공간 부족 다이얼로그 본문"
+  },
+  "chatAttachRetry": "재시도",
+  "@chatAttachRetry": {
+    "description": "채팅 첨부 — 업로드 실패 스낵바 재시도 액션"
+  },
+  "chatAttachPhotoViewerTitle": "사진",
+  "@chatAttachPhotoViewerTitle": {
+    "description": "채팅 첨부 — 풀스크린 이미지 뷰어 AppBar 제목"
+  },
+  "chatAttachUploadingProgress": "업로드 중 {n}/{total}",
+  "@chatAttachUploadingProgress": {
+    "description": "채팅 첨부 — 다중 업로드 진행 표시(n번째/전체)",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "chatAttachAlbumMaxNotice": "최대 30장까지 보낼 수 있어요",
+  "@chatAttachAlbumMaxNotice": {
+    "description": "채팅 첨부 — 30장 초과 선택 시 안내"
+  },
+  "chatAttachAlbumPartialFail": "{total}장 중 {failed}장 실패",
+  "@chatAttachAlbumPartialFail": {
+    "description": "채팅 첨부 — 일부 업로드 실패 안내",
+    "placeholders": {
+      "total": {
+        "type": "int"
+      },
+      "failed": {
+        "type": "int"
+      }
+    }
+  },
+  "notesTitle": "비서 노트",
+  "@notesTitle": {
+    "description": "노트 — AppBar 제목(제목 없음)"
+  },
+  "notesTitleWith": "{title} · 노트",
+  "@notesTitleWith": {
+    "description": "노트 — AppBar 제목(대화 제목 포함)",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "notesLoadFailed": "불러오지 못했어요\n{error}",
+  "@notesLoadFailed": {
+    "description": "노트 — 로드 실패",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "notesEmpty": "아직 노트가 없어요.\n비서에게 \"이거 노트에 정리해줘\"처럼 부탁하면 핵심을 기록해 둬요.",
+  "@notesEmpty": {
+    "description": "노트 — 빈 상태 안내"
+  },
+  "notesDefaultTitle": "노트",
+  "@notesDefaultTitle": {
+    "description": "노트 — 항목 제목 폴백"
+  },
+  "messageSearchHint": "{title}에서 검색",
+  "@messageSearchHint": {
+    "description": "메시지 검색 — 검색창 힌트",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "messageSearchConversation": "대화",
+  "@messageSearchConversation": {
+    "description": "메시지 검색 — 대화 제목 폴백"
+  },
+  "messageSearchPrompt": "검색어를 입력하세요",
+  "@messageSearchPrompt": {
+    "description": "메시지 검색 — 입력 전 안내"
+  },
+  "messageSearchFailed": "검색 실패\n{error}",
+  "@messageSearchFailed": {
+    "description": "메시지 검색 — 검색 실패",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "messageSearchEmpty": "결과가 없어요",
+  "@messageSearchEmpty": {
+    "description": "메시지 검색 — 결과 없음"
+  },
+  "profileLegalNameLabel": "본명",
+  "@profileLegalNameLabel": {
+    "description": "프로필 화면 — 본명 입력 라벨"
+  },
+  "profileLegalNameHint": "가계도에 표시되는 실제 이름",
+  "@profileLegalNameHint": {
+    "description": "프로필 화면 — 본명 입력 힌트"
+  },
+  "commonSaveFailed": "저장 실패: {error}",
+  "@commonSaveFailed": {
+    "description": "공통 — 저장 실패",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "commonBlock": "차단",
+  "@commonBlock": {
+    "description": "공통 — 차단(버튼·메뉴)"
+  },
+  "contactsUserFallback": "사용자",
+  "@contactsUserFallback": {
+    "description": "연락처 — 사용자 이름 폴백"
+  },
+  "groupMembersTitle": "멤버",
+  "@groupMembersTitle": {
+    "description": "그룹 멤버 — 앱바 제목(제목 없음)"
+  },
+  "groupMembersTitleWith": "{title} · 멤버",
+  "@groupMembersTitleWith": {
+    "description": "그룹 멤버 — 앱바 제목(대화 제목 포함)",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "groupMembersLoadFailed": "불러오지 못했어요\n{error}",
+  "@groupMembersLoadFailed": {
+    "description": "그룹 멤버 — 로드 실패",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "groupMembersPeopleCount": "멤버 {count}명",
+  "@groupMembersPeopleCount": {
+    "description": "그룹 멤버 — 사람 멤버 수",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "groupMembersOwnerSuffix": " (방장)",
+  "@groupMembersOwnerSuffix": {
+    "description": "그룹 멤버 — 방장 표기 접미사"
+  },
+  "blocksUnblocked": "{name} 님 차단을 해제했어요.",
+  "@blocksUnblocked": {
+    "description": "차단 목록 — 차단 해제 완료",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "blocksUnblockFailed": "차단 해제 실패: {error}",
+  "@blocksUnblockFailed": {
+    "description": "차단 목록 — 차단 해제 실패",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "blocksLoadFailed": "불러오지 못했어요\n{error}",
+  "@blocksLoadFailed": {
+    "description": "차단 목록 — 로드 실패",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "blocksEmpty": "차단한 사용자가 없어요.\n프로필이나 대화 요청에서 상대를 차단할 수 있어요.",
+  "@blocksEmpty": {
+    "description": "차단 목록 — 빈 상태"
+  },
+  "blocksUnblock": "차단 해제",
+  "@blocksUnblock": {
+    "description": "차단 목록 — 차단 해제 버튼"
+  },
+  "blockConfirmTitle": "{name} 님을 차단할까요?",
+  "@blockConfirmTitle": {
+    "description": "차단 — 확인 다이얼로그 제목",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "blockConfirmBody": "차단하면 상대의 대화 요청이 더 이상 오지 않고, 새 대화를 시작할 수 없어요. 차단 목록에서 언제든 해제할 수 있어요.",
+  "@blockConfirmBody": {
+    "description": "차단 — 확인 다이얼로그 본문"
+  },
+  "blockDone": "{name} 님을 차단했어요.",
+  "@blockDone": {
+    "description": "차단 — 차단 완료",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "blockFailed": "차단 실패: {error}",
+  "@blockFailed": {
+    "description": "차단 — 차단 실패",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "onboardingTitle1": "교인끼리 대화해요",
+  "@onboardingTitle1": {
+    "description": "온보딩 — 1페이지 제목"
+  },
+  "onboardingBody1": "메신저 탭에서 교인과 1:1로, 조별 대화방과 공지 채널에서 함께 이야기해요.",
+  "@onboardingBody1": {
+    "description": "온보딩 — 1페이지 본문"
+  },
+  "onboardingTitle2": "기도 제목을 나눠요",
+  "@onboardingTitle2": {
+    "description": "온보딩 — 2페이지 제목"
+  },
+  "onboardingBody2": "기도 탭에서 기도 제목을 올리고 공개 범위(나만·조·전체)를 고를 수 있어요.",
+  "@onboardingBody2": {
+    "description": "온보딩 — 2페이지 본문"
+  },
+  "onboardingTitle3": "조 모임과 설교 나눔",
+  "@onboardingTitle3": {
+    "description": "온보딩 — 3페이지 제목"
+  },
+  "onboardingBody3": "조 모임 탭에서 설교 나눔 질문에 답하고 조원과 나눠요.",
+  "@onboardingBody3": {
+    "description": "온보딩 — 3페이지 본문"
+  },
+  "onboardingSkip": "건너뛰기",
+  "@onboardingSkip": {
+    "description": "온보딩 — 건너뛰기 버튼"
+  },
+  "onboardingStart": "시작하기",
+  "@onboardingStart": {
+    "description": "온보딩 — 시작하기 버튼(마지막)"
+  },
+  "onboardingNext": "다음",
+  "@onboardingNext": {
+    "description": "온보딩 — 다음 버튼"
+  },
+  "adminTemplatesTitle": "비서 템플릿 관리",
+  "@adminTemplatesTitle": {
+    "description": "어드민 템플릿 화면 — 앱바 제목"
+  },
+  "adminTemplatesForbidden": "운영자만 접근할 수 있어요.",
+  "@adminTemplatesForbidden": {
+    "description": "어드민 템플릿 화면 — 비운영자 안내"
+  },
+  "adminNewTemplate": "새 템플릿",
+  "@adminNewTemplate": {
+    "description": "어드민 템플릿 화면 — 새 템플릿 FAB"
+  },
+  "adminLoadFailed": "불러오지 못했어요\n{error}",
+  "@adminLoadFailed": {
+    "description": "어드민 템플릿 화면 — 로드 실패",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "adminUnpublished": "비게시했어요.",
+  "@adminUnpublished": {
+    "description": "어드민 템플릿 화면 — 비게시 완료"
+  },
+  "adminPublished": "게시했어요.",
+  "@adminPublished": {
+    "description": "어드민 템플릿 화면 — 게시 완료"
+  },
+  "adminActionFailed": "실패: {error}",
+  "@adminActionFailed": {
+    "description": "어드민 템플릿 화면 — 게시 토글 실패",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "adminCannotDeleteProtected": "기본 비서는 삭제할 수 없어요. 노출을 막으려면 비게시하세요.",
+  "@adminCannotDeleteProtected": {
+    "description": "어드민 템플릿 화면 — 보호 템플릿 삭제 불가"
+  },
+  "adminDeleteTitle": "템플릿 삭제",
+  "@adminDeleteTitle": {
+    "description": "어드민 템플릿 화면 — 삭제 다이얼로그 제목"
+  },
+  "adminDeleteConfirm": "'{name}' 템플릿을 삭제할까요? 되돌릴 수 없어요.",
+  "@adminDeleteConfirm": {
+    "description": "어드민 템플릿 화면 — 삭제 확인",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "adminDeleted": "삭제했어요.",
+  "@adminDeleted": {
+    "description": "어드민 템플릿 화면 — 삭제 완료"
+  },
+  "adminDeleteFailed": "삭제할 수 없어요: {error}",
+  "@adminDeleteFailed": {
+    "description": "어드민 템플릿 화면 — 삭제 실패",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "adminChipMain": "메인",
+  "@adminChipMain": {
+    "description": "어드민 템플릿 — 메인 칩"
+  },
+  "adminChipPublished": "게시됨",
+  "@adminChipPublished": {
+    "description": "어드민 템플릿 — 게시됨 칩"
+  },
+  "adminChipDraft": "초안",
+  "@adminChipDraft": {
+    "description": "어드민 템플릿 — 초안 칩"
+  },
+  "adminMenuEdit": "편집",
+  "@adminMenuEdit": {
+    "description": "어드민 템플릿 — 메뉴: 편집"
+  },
+  "adminMenuUnpublish": "비게시",
+  "@adminMenuUnpublish": {
+    "description": "어드민 템플릿 — 메뉴: 비게시"
+  },
+  "adminMenuPublish": "게시",
+  "@adminMenuPublish": {
+    "description": "어드민 템플릿 — 메뉴: 게시"
+  },
+  "adminEditorNewTitle": "새 비서 템플릿",
+  "@adminEditorNewTitle": {
+    "description": "어드민 템플릿 편집기 — 신규 제목"
+  },
+  "adminEditorEditTitle": "템플릿 편집",
+  "@adminEditorEditTitle": {
+    "description": "어드민 템플릿 편집기 — 편집 제목"
+  },
+  "adminFieldKey": "key (영문소문자·숫자·-_, 예: finance)",
+  "@adminFieldKey": {
+    "description": "어드민 템플릿 편집기 — key 필드 라벨"
+  },
+  "adminFieldEmoji": "이모지",
+  "@adminFieldEmoji": {
+    "description": "어드민 템플릿 편집기 — 이모지 필드 라벨"
+  },
+  "adminFieldName": "이름",
+  "@adminFieldName": {
+    "description": "어드민 템플릿 편집기 — 이름 필드 라벨"
+  },
+  "adminFieldDescription": "설명",
+  "@adminFieldDescription": {
+    "description": "어드민 템플릿 편집기 — 설명 필드 라벨"
+  },
+  "adminFieldCategory": "카테고리 (family/health/productivity/finance/general)",
+  "@adminFieldCategory": {
+    "description": "어드민 템플릿 편집기 — 카테고리 필드 라벨"
+  },
+  "adminFieldRequiredPlan": "최소 요금제(required_plan)",
+  "@adminFieldRequiredPlan": {
+    "description": "어드민 템플릿 편집기 — 최소 요금제 필드 라벨"
+  },
+  "adminFieldPersona": "페르소나(시스템 프롬프트)",
+  "@adminFieldPersona": {
+    "description": "어드민 템플릿 편집기 — 페르소나 필드 라벨"
+  },
+  "adminFieldTools": "허용 도구 (allowed_tools)",
+  "@adminFieldTools": {
+    "description": "어드민 템플릿 편집기 — 허용 도구 섹션 라벨"
+  },
+  "adminToolsLoadFailed": "도구 목록을 불러오지 못했어요: {error}",
+  "@adminToolsLoadFailed": {
+    "description": "어드민 템플릿 편집기 — 도구 목록 로드 실패",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "adminCreate": "생성(초안)",
+  "@adminCreate": {
+    "description": "어드민 템플릿 편집기 — 생성 버튼"
+  },
+  "adminCreateHint": "생성하면 초안(미게시) 상태예요. 목록에서 게시할 수 있어요.",
+  "@adminCreateHint": {
+    "description": "어드민 템플릿 편집기 — 생성 안내"
+  },
+  "adminNamePersonaRequired": "이름과 페르소나는 필수예요.",
+  "@adminNamePersonaRequired": {
+    "description": "어드민 템플릿 편집기 — 이름·페르소나 필수"
+  },
+  "adminKeyRequired": "key는 필수예요.",
+  "@adminKeyRequired": {
+    "description": "어드민 템플릿 편집기 — key 필수"
+  },
+  "forgotPasswordTitle": "비밀번호 재설정",
+  "@forgotPasswordTitle": {
+    "description": "비밀번호 찾기 화면 — 앱바 제목"
+  },
+  "forgotPasswordInvalidEmail": "올바른 이메일 주소를 입력해 주세요.",
+  "@forgotPasswordInvalidEmail": {
+    "description": "비밀번호 찾기 — 잘못된 이메일"
+  },
+  "forgotPasswordRetry": "잠시 후 다시 시도해 주세요.",
+  "@forgotPasswordRetry": {
+    "description": "비밀번호 찾기 — 재시도 안내"
+  },
+  "forgotPasswordPrompt": "가입한 이메일 주소를 입력하면\n재설정 링크를 보내드려요.",
+  "@forgotPasswordPrompt": {
+    "description": "비밀번호 찾기 — 입력 안내"
+  },
+  "forgotPasswordEmailIsId": "이메일 주소가 곧 로그인 아이디입니다.",
+  "@forgotPasswordEmailIsId": {
+    "description": "비밀번호 찾기 — 이메일=아이디 안내"
+  },
+  "forgotPasswordSend": "재설정 링크 보내기",
+  "@forgotPasswordSend": {
+    "description": "비밀번호 찾기 — 전송 버튼"
+  },
+  "authBackToLogin": "로그인으로 돌아가기",
+  "@authBackToLogin": {
+    "description": "인증 — 로그인으로 돌아가기 버튼"
+  },
+  "forgotPasswordSentTitle": "메일을 확인해 주세요",
+  "@forgotPasswordSentTitle": {
+    "description": "비밀번호 찾기 — 전송 완료 제목"
+  },
+  "forgotPasswordSentBody": "가입된 이메일이라면 비밀번호 재설정 링크를 보냈어요.\n링크는 2시간 동안 유효합니다.",
+  "@forgotPasswordSentBody": {
+    "description": "비밀번호 찾기 — 전송 완료 본문"
+  },
+  "resetPasswordTitle": "새 비밀번호 설정",
+  "@resetPasswordTitle": {
+    "description": "비밀번호 재설정 화면 — 앱바 제목"
+  },
+  "resetPasswordInvalidLink": "유효하지 않은 재설정 링크입니다.",
+  "@resetPasswordInvalidLink": {
+    "description": "비밀번호 재설정 — 잘못된 링크"
+  },
+  "resetPasswordTooShort": "비밀번호는 8자 이상이어야 합니다.",
+  "@resetPasswordTooShort": {
+    "description": "비밀번호 재설정 — 비밀번호 너무 짧음"
+  },
+  "resetPasswordMismatch": "비밀번호가 일치하지 않습니다.",
+  "@resetPasswordMismatch": {
+    "description": "비밀번호 재설정 — 비밀번호 불일치"
+  },
+  "resetPasswordFailed": "재설정에 실패했습니다. 링크가 만료됐거나 이미 사용됐을 수 있어요. 다시 요청해 주세요.",
+  "@resetPasswordFailed": {
+    "description": "비밀번호 재설정 — 재설정 실패"
+  },
+  "resetPasswordInvalidLinkBody": "유효하지 않은 재설정 링크입니다.\n메일의 링크를 다시 확인해 주세요.",
+  "@resetPasswordInvalidLinkBody": {
+    "description": "비밀번호 재설정 — 잘못된 링크 본문"
+  },
+  "resetPasswordPrompt": "새 비밀번호를 입력해 주세요.",
+  "@resetPasswordPrompt": {
+    "description": "비밀번호 재설정 — 입력 안내"
+  },
+  "resetPasswordNewLabel": "새 비밀번호 (8자 이상)",
+  "@resetPasswordNewLabel": {
+    "description": "비밀번호 재설정 — 새 비밀번호 라벨"
+  },
+  "resetPasswordConfirmLabel": "새 비밀번호 확인",
+  "@resetPasswordConfirmLabel": {
+    "description": "비밀번호 재설정 — 새 비밀번호 확인 라벨"
+  },
+  "resetPasswordSubmit": "비밀번호 변경",
+  "@resetPasswordSubmit": {
+    "description": "비밀번호 재설정 — 변경 버튼"
+  },
+  "resetPasswordDoneTitle": "비밀번호가 변경됐어요",
+  "@resetPasswordDoneTitle": {
+    "description": "비밀번호 재설정 — 완료 제목"
+  },
+  "resetPasswordDoneBody": "새 비밀번호로 다시 로그인해 주세요.",
+  "@resetPasswordDoneBody": {
+    "description": "비밀번호 재설정 — 완료 본문"
+  },
+  "resetPasswordGoLogin": "로그인하기",
+  "@resetPasswordGoLogin": {
+    "description": "비밀번호 재설정 — 로그인 버튼"
+  },
+  "appLockPinTooShort": "PIN을 4자리 이상 입력해 주세요.",
+  "@appLockPinTooShort": {
+    "description": "앱 잠금 — PIN 너무 짧음"
+  },
+  "appLockPinMismatch": "PIN이 일치하지 않아요.",
+  "@appLockPinMismatch": {
+    "description": "앱 잠금 — PIN 불일치"
+  },
+  "appLockSubtitle": "대화와 기도 제목을 보호하기 위해 잠겨 있어요.",
+  "@appLockSubtitle": {
+    "description": "앱 잠금 — 부제"
+  },
+  "appLockPinLabel": "PIN 입력",
+  "@appLockPinLabel": {
+    "description": "앱 잠금 — PIN 입력 라벨"
+  },
+  "appLockUnlock": "해제",
+  "@appLockUnlock": {
+    "description": "앱 잠금 — 해제 버튼"
+  },
+  "appLockBiometric": "생체 인증으로 해제",
+  "@appLockBiometric": {
+    "description": "앱 잠금 — 생체 인증 해제 버튼"
+  },
+  "appLockGraceImmediate": "즉시 잠금",
+  "@appLockGraceImmediate": {
+    "description": "앱 잠금 설정 — 즉시 잠금"
+  },
+  "appLockGraceSeconds": "{seconds}초 이내 복귀 시 잠금 생략",
+  "@appLockGraceSeconds": {
+    "description": "앱 잠금 설정 — N초 grace",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "appLockGraceMinutes": "{minutes}분 이내 복귀 시 잠금 생략",
+  "@appLockGraceMinutes": {
+    "description": "앱 잠금 설정 — N분 grace",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "appLockRegisterPinTitle": "잠금 PIN 등록",
+  "@appLockRegisterPinTitle": {
+    "description": "앱 잠금 설정 — PIN 등록 다이얼로그 제목"
+  },
+  "appLockEnabled": "앱 잠금을 켰어요.",
+  "@appLockEnabled": {
+    "description": "앱 잠금 설정 — 켜짐 안내"
+  },
+  "appLockDisableTitle": "앱 잠금 끄기",
+  "@appLockDisableTitle": {
+    "description": "앱 잠금 설정 — 끄기 확인 제목"
+  },
+  "appLockDisableBody": "앱 잠금과 등록된 PIN을 모두 해제할까요?",
+  "@appLockDisableBody": {
+    "description": "앱 잠금 설정 — 끄기 확인 본문"
+  },
+  "appLockDisabled": "앱 잠금을 껐어요.",
+  "@appLockDisabled": {
+    "description": "앱 잠금 설정 — 꺼짐 안내"
+  },
+  "appLockChangePinTitle": "PIN 변경",
+  "@appLockChangePinTitle": {
+    "description": "앱 잠금 설정 — PIN 변경 다이얼로그 제목"
+  },
+  "appLockPinChanged": "PIN을 변경했어요.",
+  "@appLockPinChanged": {
+    "description": "앱 잠금 설정 — PIN 변경 완료"
+  },
+  "appLockUseToggle": "앱 잠금 사용",
+  "@appLockUseToggle": {
+    "description": "앱 잠금 설정 — 사용 토글 제목"
+  },
+  "appLockUseSubtitle": "켜면 앱 복귀 시 잠금 화면이 떠요. 대화·기도 제목 보호.",
+  "@appLockUseSubtitle": {
+    "description": "앱 잠금 설정 — 사용 토글 부제"
+  },
+  "appLockBiometricToggle": "생체 인증 사용",
+  "@appLockBiometricToggle": {
+    "description": "앱 잠금 설정 — 생체 인증 토글 제목"
+  },
+  "appLockBiometricSubtitle": "Face ID·지문으로 해제. 실패하면 PIN으로 해제해요.",
+  "@appLockBiometricSubtitle": {
+    "description": "앱 잠금 설정 — 생체 인증 토글 부제"
+  },
+  "appLockChangePin": "PIN 변경",
+  "@appLockChangePin": {
+    "description": "앱 잠금 설정 — PIN 변경 타일"
+  },
+  "appLockPinDigits": "4~6자리 숫자",
+  "@appLockPinDigits": {
+    "description": "앱 잠금 설정 — PIN 자릿수 부제"
+  },
+  "appLockTiming": "잠금 시점",
+  "@appLockTiming": {
+    "description": "앱 잠금 설정 — 잠금 시점 타일/다이얼로그 제목"
+  },
+  "appLockPinRange": "PIN은 4~6자리 숫자여야 해요.",
+  "@appLockPinRange": {
+    "description": "앱 잠금 — PIN 자릿수 오류"
+  },
+  "appLockPinMismatchConfirm": "두 PIN이 일치하지 않아요.",
+  "@appLockPinMismatchConfirm": {
+    "description": "앱 잠금 — PIN 확인 불일치"
+  },
+  "appLockPinFieldLabel": "PIN (4~6자리)",
+  "@appLockPinFieldLabel": {
+    "description": "앱 잠금 — PIN 입력 필드 라벨"
+  },
+  "appLockPinConfirmLabel": "PIN 다시 입력",
+  "@appLockPinConfirmLabel": {
+    "description": "앱 잠금 — PIN 재입력 필드 라벨"
+  },
+  "emailVerifyResent": "인증 메일을 다시 보냈어요. 메일함을 확인해주세요.",
+  "@emailVerifyResent": {
+    "description": "이메일 인증 — 재발송 완료"
+  },
+  "emailVerifyResendFailed": "재발송에 실패했어요. 잠시 후 다시 시도해주세요.",
+  "@emailVerifyResendFailed": {
+    "description": "이메일 인증 — 재발송 실패"
+  },
+  "emailVerifySentBanner": "인증 메일을 보냈어요. 메일의 링크를 눌러 인증을 완료해주세요.",
+  "@emailVerifySentBanner": {
+    "description": "이메일 인증 — 발송 후 배너"
+  },
+  "emailVerifyBanner": "이메일 인증이 아직 안 됐어요. 메일의 링크로 인증을 완료해주세요.",
+  "@emailVerifyBanner": {
+    "description": "이메일 인증 — 미인증 배너"
+  },
+  "emailVerifyResend": "재발송",
+  "@emailVerifyResend": {
+    "description": "이메일 인증 — 재발송 버튼"
+  },
+  "timezonePickerTitle": "타임존 선택",
+  "@timezonePickerTitle": {
+    "description": "타임존 선택 — 다이얼로그 제목"
+  },
+  "timezonePickerSearchHint": "도시·지역 검색 (예: 서울, Tokyo, New_York)",
+  "@timezonePickerSearchHint": {
+    "description": "타임존 선택 — 검색 힌트"
+  },
+  "timezonePickerEmpty": "검색 결과가 없어요",
+  "@timezonePickerEmpty": {
+    "description": "타임존 선택 — 검색 결과 없음"
+  },
+  "profileLicenseTitle": "오픈소스 라이선스",
+  "@profileLicenseTitle": {
+    "description": "Profile screen - open source license menu item"
+  },
+  "licenseKrdsAttribution": "이 앱의 디자인은 행정안전부 범정부 UI/UX 디자인시스템(KRDS)을 참고했습니다. (공공누리 출처표시) 출처: KRDS, krds.go.kr",
+  "@licenseKrdsAttribution": {
+    "description": "KRDS design system attribution text"
+  },
+  "legalTermsTitle": "이용약관",
+  "@legalTermsTitle": {
+    "description": "약관 화면·설정 링크 — 이용약관 제목"
+  },
+  "legalPrivacyTitle": "개인정보처리방침",
+  "@legalPrivacyTitle": {
+    "description": "약관 화면·설정 링크 — 개인정보처리방침 제목"
+  },
+  "legalTranslationPending": "약관 전문은 현재 한국어로만 제공됩니다. 영문·일문 번역을 준비 중입니다.",
+  "@legalTranslationPending": {
+    "description": "약관 화면 — 비한국어 로케일에서 번역 준비 중 안내 배너"
+  },
+  "consentTerms": "(필수) 이용약관에 동의합니다",
+  "@consentTerms": {
+    "description": "회원가입 — 이용약관 필수 동의 체크박스 라벨"
+  },
+  "consentPrivacy": "(필수) 개인정보 수집·이용에 동의합니다",
+  "@consentPrivacy": {
+    "description": "회원가입 — 개인정보 수집·이용 필수 동의 체크박스 라벨"
+  },
+  "consentPrivacySensitiveNote": "건강 등 민감정보는 해당 기능을 이용할 때 별도 동의를 받아 처리합니다.",
+  "@consentPrivacySensitiveNote": {
+    "description": "회원가입 — 민감정보 별도 동의 고지 문구"
+  },
+  "consentView": "보기",
+  "@consentView": {
+    "description": "회원가입 — 약관 전문 보기 링크"
+  },
+  "commonRetry": "다시 시도",
+  "@commonRetry": {
+    "description": "공통 — 오류 화면 재시도 버튼"
+  },
+  "connectionReconnecting": "연결 다시 시도 중…",
+  "@connectionReconnecting": {
+    "description": "앱 셸 — WS 연결 끊김/재연결 중 상단 배너"
+  },
+  "photoEditorTitle": "사진 영역 선택",
+  "@photoEditorTitle": {
+    "description": "프로필 사진 크롭 — 앱바 제목"
+  },
+  "photoEditorHint": "슬라이더(또는 두 손가락)로 확대·축소하고, 끌어서 원 안에 맞추세요",
+  "@photoEditorHint": {
+    "description": "프로필 사진 크롭 — 조작 안내 문구"
+  },
+  "photoEditorOpenFailed": "이미지를 열 수 없어요: {error}",
+  "@photoEditorOpenFailed": {
+    "description": "프로필 사진 크롭 — 이미지 디코드 실패",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "photoEditorCropFailed": "자르기 실패: {error}",
+  "@photoEditorCropFailed": {
+    "description": "프로필 사진 크롭 — 크롭/저장 실패 스낵바",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "photoEditorSaveThisArea": "이 영역으로 저장",
+  "@photoEditorSaveThisArea": {
+    "description": "프로필 사진 크롭 — 저장 버튼"
+  },
+  "photoViewerTitle": "프로필 사진",
+  "@photoViewerTitle": {
+    "description": "프로필 사진 뷰어 — 앱바 제목"
+  },
+  "photoViewerLoadFailed": "사진을 불러오지 못했어요",
+  "@photoViewerLoadFailed": {
+    "description": "프로필 사진 뷰어 — 로드 실패"
+  },
+  "photoViewerEmpty": "표시할 사진이 없어요",
+  "@photoViewerEmpty": {
+    "description": "프로필 사진 뷰어 — 표시할 사진 없음"
+  },
+  "cardUnsupported": "(지원하지 않는 카드)",
+  "@cardUnsupported": {
+    "description": "채팅 카드 — 알 수 없는 card_type 폴백"
+  },
+  "shareBotNotFound": "봇 대화방을 찾지 못했어요.",
+  "@shareBotNotFound": {
+    "description": "공유 시트 — 봇 대화방 미발견"
+  },
+  "shareSent": "총괄비서에게 보냈어요. 곧 요약해 드릴게요!",
+  "@shareSent": {
+    "description": "공유 시트 — 전송 성공"
+  },
+  "shareFailed": "공유 전송에 실패했어요: {error}",
+  "@shareFailed": {
+    "description": "공유 시트 — 전송 실패",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "navMessenger": "메신저",
+  "@navMessenger": {
+    "description": "하단 탭 — 메신저(승인 교인 전용)"
+  },
+  "navPrayer": "기도",
+  "@navPrayer": {
+    "description": "하단 탭 — 기도(승인 교인 전용)"
+  },
+  "navCellGroups": "조 모임",
+  "@navCellGroups": {
+    "description": "하단 탭 — 조 모임(승인 교인 전용)"
+  },
+  "navMore": "더보기",
+  "@navMore": {
+    "description": "하단 탭 — 더보기(공동의회·정회원·내 정보·설정)"
+  }
+}

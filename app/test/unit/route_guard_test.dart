@@ -1,0 +1,116 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:church_app/app/route_guard.dart';
+import 'package:church_app/core/auth/auth_controller.dart';
+import 'package:church_app/core/auth/roles.dart';
+
+/// 라우터 가드 표(PRD 7.3) — 웹/앱 × 상태 × 경로 조합을 순수 함수로 검증.
+void main() {
+  const loading = AuthState();
+  const out = AuthState(loading: false);
+  const pending = AuthState(loading: false, userId: 'u');
+  const member = AuthState(
+    loading: false,
+    userId: 'u',
+    access: MemberAccess(status: ApprovalStatus.approved, roles: {Role.member}),
+  );
+  const fullMember = AuthState(
+    loading: false,
+    userId: 'u',
+    access: MemberAccess(
+        status: ApprovalStatus.approved, roles: {Role.member}, isFullMember: true),
+  );
+  const sysadmin = AuthState(
+    loading: false,
+    userId: 'u',
+    access: MemberAccess(status: ApprovalStatus.approved, roles: {Role.sysadmin}),
+  );
+
+  String? go(AuthState a, String path, {bool web = false}) {
+    final uri = Uri.parse(path);
+    return churchRedirect(auth: a, isWeb: web, uri: uri, location: uri.path);
+  }
+
+  test('복원 중에는 스플래시', () {
+    expect(go(loading, '/home'), '/splash');
+    expect(go(loading, '/splash'), isNull);
+  });
+
+  test('약관·비밀번호 재설정은 항상 허용', () {
+    for (final a in [out, pending, member]) {
+      expect(go(a, '/legal/terms'), isNull);
+      expect(go(a, '/forgot-password'), isNull);
+      expect(go(a, '/auth/reset-password?token=t'), isNull);
+    }
+  });
+
+  group('비로그인', () {
+    test('앱: 루트·공개 메뉴·교인 경로 모두 로그인', () {
+      expect(go(out, '/'), '/login');
+      expect(go(out, '/about'), '/login?from=%2Fabout');
+      expect(go(out, '/prayer'), '/login?from=%2Fprayer');
+      expect(go(out, '/login'), isNull);
+    });
+
+    test('웹: 루트 → 교회 소개, 공개 메뉴 허용, 교인 경로 → 로그인', () {
+      expect(go(out, '/', web: true), '/about');
+      for (final p in ['/about', '/history', '/worship', '/community', '/news']) {
+        expect(go(out, p, web: true), isNull, reason: p);
+      }
+      expect(go(out, '/home', web: true), '/login');
+      expect(go(out, '/assembly', web: true), '/login?from=%2Fassembly');
+    });
+  });
+
+  group('승인 대기·거절', () {
+    test('앱: 가입 상태 화면만', () {
+      expect(go(pending, '/'), '/approval');
+      expect(go(pending, '/home'), '/approval');
+      expect(go(pending, '/login'), '/approval');
+      expect(go(pending, '/approval'), isNull);
+    });
+
+    test('웹: 공개 메뉴는 허용, 교인 경로는 가입 상태', () {
+      expect(go(pending, '/', web: true), '/about');
+      expect(go(pending, '/news', web: true), isNull);
+      expect(go(pending, '/prayer', web: true), '/approval');
+    });
+  });
+
+  group('승인 교인', () {
+    test('루트·스플래시·가입 상태 → 홈', () {
+      expect(go(member, '/'), '/home');
+      expect(go(member, '/splash'), '/home');
+      expect(go(member, '/approval'), '/home');
+    });
+
+    test('로그인 화면 → from 복귀(내부 경로만)', () {
+      expect(go(member, '/login'), '/home');
+      expect(go(member, '/login?from=%2Fprayer'), '/prayer');
+      expect(go(member, '/login?from=https%3A%2F%2Fevil.example'), '/home');
+      expect(go(member, '/login?from=%2F%2Fevil.example'), '/home');
+    });
+
+    test('탭 경로 허용, 메신저는 웹에서 차단', () {
+      for (final p in ['/home', '/chat', '/prayer', '/cell-groups', '/more', '/assembly']) {
+        expect(go(member, p), isNull, reason: p);
+      }
+      expect(go(member, '/chat', web: true), '/home');
+      expect(go(member, '/chat/c1', web: true), '/home');
+      expect(go(member, '/prayer', web: true), isNull);
+    });
+
+    test('역할 가드: 관리자·정회원·명부', () {
+      expect(go(member, '/admin'), '/home');
+      expect(go(member, '/admin/templates'), '/home');
+      expect(go(sysadmin, '/admin'), isNull);
+      expect(go(member, '/full-members'), '/home');
+      expect(go(fullMember, '/full-members'), isNull);
+      expect(go(member, '/members'), '/home');
+      expect(go(sysadmin, '/members'), isNull);
+    });
+
+    test('채팅방 하위 멤버 화면은 명부 가드와 무관', () {
+      expect(go(member, '/chat/c1/members'), isNull);
+    });
+  });
+}

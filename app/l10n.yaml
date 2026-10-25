@@ -1,0 +1,8 @@
+# flutter gen-l10n 설정 — ARB 소스에서 AppLocalizations 코드를 생성한다.
+# 기본(template) 로케일은 한국어(app_ko.arb). 번역 누락 시 ko로 폴백한다.
+arb-dir: lib/l10n
+template-arb-file: app_ko.arb
+output-localization-file: app_localizations.dart
+output-class: AppLocalizations
+# 미번역 키가 있어도 빌드가 깨지지 않게(ko 템플릿으로 폴백) 경고만.
+untranslated-messages-file: lib/l10n/untranslated.txt
