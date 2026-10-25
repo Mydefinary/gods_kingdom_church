@@ -10,6 +10,31 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - `landing/ server/ app/ infra/`가 생기면 이 파일에 빌드·테스트·실행 명령 절을 추가할 것.
 - `새 폴더/`는 빈 잔여 폴더다.
 
+## 명령 (초안)
+
+> server/app 담당 에이전트 결과에 따라 검증 후 확정한다. 아래 server·app 명령은 PRD 기준 초안이다.
+
+```bash
+# 인프라 (infra/ 에서)
+cp .env.example .env
+docker compose --env-file .env up -d                    # postgres·redis·uptime-kuma
+docker compose --env-file .env --profile tunnel up -d   # + cloudflared (TUNNEL_TOKEN 필요)
+
+# 서버 (server/ 에서)
+uv sync
+uv run alembic upgrade head
+uv run uvicorn app.main:app --port 8900
+uv run python -m app.worker.main                        # 워커
+uv run pytest
+
+# 앱 (한글 경로 빌드 문제로 ASCII 정션 C:\dev\church 에서)
+C:\dev\flutter\bin\flutter run -d chrome --dart-define=API_BASE=http://127.0.0.1:8900
+C:\dev\flutter\bin\flutter build web --release --dart-define=API_BASE=https://api.<도메인>
+C:\dev\flutter\bin\flutter test
+
+# 랜딩: landing/index.html 을 브라우저로 열기 (빌드 없음)
+```
+
 ## 2. 문서 정본 순서 (충돌 시 앞이 이김)
 
 1. `docs/PRD.md` (v0.4) — 범위·FR/NFR·데이터 모델·일정·미결 사항(14장). 결정을 바꾸면 1장 변경 이력에 행을 추가한다.

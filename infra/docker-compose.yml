@@ -1,0 +1,77 @@
+name: church
+
+# 로그 로테이션 공통 앵커(세바스찬 infra/docker-compose.yml 패턴 재사용).
+#   로테이션이 없으면 컨테이너 json 로그가 무한히 자라고, Docker Desktop VM 이 불결하게
+#   종료됐을 때 손상된 파일이 남는다. 10m x 5 = 서비스당 최대 50MB.
+#   컨테이너 재생성 시점부터 적용된다.
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "5"
+
+# 모든 포트는 127.0.0.1 바인드(security 문서 2장). 외부 노출은 Cloudflare Tunnel 뿐.
+# 포트 변경 시 PORTS.md 를 먼저 갱신한다.
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    logging: *default-logging
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-church}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set in infra/.env}
+      POSTGRES_DB: ${POSTGRES_DB:-church}
+    ports:
+      - "127.0.0.1:5434:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-church} -d ${POSTGRES_DB:-church}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    logging: *default-logging
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "127.0.0.1:6381:6379"
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  uptime-kuma:
+    image: louislam/uptime-kuma:1
+    restart: unless-stopped
+    logging: *default-logging
+    ports:
+      - "127.0.0.1:3901:3001"
+    volumes:
+      - kumadata:/app/data
+
+  # Cloudflare Tunnel — 기본 기동에서 제외(profiles: tunnel).
+  # 실행: docker compose --env-file .env --profile tunnel up -d
+  # 토큰은 infra/.env 의 TUNNEL_TOKEN 에서 주입(하드코딩 금지).
+  # 호스트의 API(127.0.0.1:8900)는 컨테이너에서 host.docker.internal 로 접근한다.
+  # 이때 Public Hostname 의 서비스 URL 은 http://host.docker.internal:8900 으로 설정한다.
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    logging: *default-logging
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:-}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    profiles: ["tunnel"]
+
+volumes:
+  pgdata:
+  redisdata:
+  kumadata:

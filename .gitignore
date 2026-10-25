@@ -9,3 +9,22 @@ media/raw/
 .DS_Store
 Thumbs.db
 docs/ops/private/
+
+# --- 프로젝트 보강 ---
+server/.env
+server/storage/
+server/.venv/
+app/build/
+app/.dart_tool/
+app/android/local.properties
+app/android/key.properties
+*.jks
+app/android/app/google-services.json
+app/ios/Runner/GoogleService-Info.plist
+infra/.env
+infra/cloudflared/config.yml
+media/**
+!media/README.md
+!media/행사목록.csv
+!media/.gitkeep
+landing/node_modules/
