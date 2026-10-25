@@ -1,0 +1,16 @@
+# 서버 로컬 산출물 — 커밋 금지
+storage/
+.venv/
+.pytest_cache/
+__pycache__/
+*.log
+.env
+.env.*
+!.env.example
+# 서비스 계정 키·인증서·토큰 파일
+*.pem
+*.key
+*.p8
+*.p12
+*-service-account*.json
+*_tokens.json
