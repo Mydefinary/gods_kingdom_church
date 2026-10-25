@@ -31,7 +31,7 @@
 | 제약 / 사실 | 설계 결정 |
 |---|---|
 | DS218은 ARM(Realtek RTD1296), RAM 2GB | 가벼운 작업만 NAS에서 수행 |
-| Docker / Container Manager 미지원 | NAS는 **저장, 아카이브, 백업 전용**. 앱 서버는 Mac mini에서 구동 |
+| Docker 패키지는 설치돼 있으나(2026-10-25 확인) 메모리 2GB·ARM CPU라 교회 앱 서버(FastAPI+PostgreSQL+Redis+Ollama)를 올리기엔 부족 | NAS는 **저장, 아카이브, 백업 전용**. 앱 서버는 Mac mini에서 구동 |
 | RAID1은 디스크 고장 대비일 뿐 백업이 아님 (삭제, 랜섬웨어, 화재에 무방비) | 3-2-1 원칙 적용 (6장 참조) |
 | NAS가 가끔 꺼짐 | 홈페이지·앱이 NAS에 의존하지 않는 구조로 설계 (NAS는 보관소, 서비스는 서버 스토리지가 담당. 5장 참조) |
 
@@ -259,7 +259,7 @@ NAS를 ping만 보지 않고 445, 5006 포트까지 보는 이유는 NAS가 켜�
 | [ ] | DSM 관리자 접속 주소와 포트 | 5000/5001 응답 없음. 포트 변경 또는 방화벽 가능성 |
 | [ ] | DSM 버전 | 미확인 |
 | [ ] | 볼륨 파일시스템 (Btrfs 여부) | 미확인. 스냅샷 사용 가능 여부를 결정함 |
-| [ ] | 설치 패키지 (Hyper Backup, Snapshot Replication) | 미확인. Synology Photos는 후속 선택지 |
+| [x] | 설치 패키지 (Synology Photos·Hyper Backup·Snapshot Replication) | 확인됨: 모두 설치 (2026-10-25 패키지 센터). Docker·WebDAV Server 등도 설치돼 있음 |
 | [ ] | 공유폴더 이름 (`church` vs `주의나라교회`) | 결정 필요 |
 | [ ] | NAS가 꺼지는 원인 (전원, 절전 스케줄, 과열) | 미확인. DSM 전원 스케줄, 로그, 설치 환경 점검 필요 |
 | [ ] | DSM의 정전 후 자동 재시작 설정 | 미확인 |

@@ -30,7 +30,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - 로그인: Kakao·Google·Apple 소셜 로그인(iOS는 Apple 필수) + 관리자 승인 큐(pending/approved/rejected). 승인 전에는 방문자 권한.
 - 웹 비로그인은 공개 메뉴 5개(교회 소개 / 10년의 기록 / 예배와 말씀 / 공동체 / 소식), 로그인 후 "교인 공간". 앱은 로그인 게이트이고 승인 교인만 탭 5개. 메신저는 앱 전용. 권한은 서버가 최종 판단한다.
 - 백엔드: `C:\개발\세바스찬`(Famulus) 포크 — FastAPI + PostgreSQL 16(pgvector) + Redis, API+워커 2프로세스, 모듈러 모놀리스. 앱: 세바스찬 Flutter 앱 포크. AI: Ollama Gemma 4 12B 기본 + Claude API 폴백(제공자 추상화).
-- NAS(Synology DS218, ARM, Docker 불가)는 **저장·백업 전용**. 정본은 서버 스토리지+DB, NAS는 워커가 미러링하는 사본. NAS 외부 접속(DSM 웹)은 유지하되 통제한다. 초기 자료는 외장하드로 받아 일괄 적재.
+- NAS(Synology DS218, ARM, RAM 2GB; Docker 패키지는 설치돼 있으나 앱 서버를 올리기엔 부족)는 **저장·백업 전용**. 정본은 서버 스토리지+DB, NAS는 워커가 미러링하는 사본. NAS 외부 접속(DSM 웹)은 유지하되 통제한다. 초기 자료는 외장하드로 받아 일괄 적재.
 - 모니터링 필수: Uptime Kuma + 외부 모니터, Telegram·Slack 알림.
 
 ## 4. 아키텍처 큰 그림
