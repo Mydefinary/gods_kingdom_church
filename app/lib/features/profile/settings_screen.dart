@@ -9,7 +9,7 @@ import '../../core/auth/auth_controller.dart';
 import '../../core/auth/google_sign_in_service.dart';
 import '../../core/auth/kakao_sign_in_service.dart';
 import '../../core/i18n/locale_controller.dart';
-import '../admin/admin_providers.dart';
+import '../../core/auth/roles.dart';
 import '../onboarding/onboarding.dart';
 import 'language_picker.dart';
 
@@ -260,14 +260,14 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           final allowAllDm = d['allow_all_dm'] == true;
           return ListView(
             children: [
-              // 운영자에게만 노출 — 비서 템플릿 제작·게시 어드민(BL-16).
-              if (ref.watch(isAdminProvider))
+              // 관리자 콘솔 — 담임목사·시스템 관리자에게만 노출(라우터·서버가 다시 검사).
+              if (canAccessAdminConsole(ref.watch(authProvider).access))
                 ListTile(
                   leading: const Icon(Icons.admin_panel_settings_outlined),
                   title: Text(l10n.profileAdminTemplatesTitle),
                   subtitle: Text(l10n.profileAdminTemplatesSubtitle),
                   trailing: const Icon(Icons.chevron_right),
-                  onTap: () => context.push('/admin/templates'),
+                  onTap: () => context.push('/admin'),
                 ),
               const Divider(),
               SwitchListTile(

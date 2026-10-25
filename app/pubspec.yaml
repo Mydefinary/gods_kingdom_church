@@ -49,6 +49,8 @@ flutter:
   generate: true
   assets:
     - assets/licenses/
+    # 교회 로고 placeholder — 정식 로고 확정 시 같은 파일명으로 교체.
+    - assets/images/
   fonts:
     - family: Pretendard
       fonts:

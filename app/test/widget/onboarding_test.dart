@@ -39,14 +39,14 @@ void main() {
     await tester.pumpAndSettle();
 
     // 첫 인트로 카드의 제목이 보인다.
-    expect(find.text('사람과 비서, 따로 대화해요'), findsOneWidget);
+    expect(find.text('교인끼리 대화해요'), findsOneWidget);
     expect(find.text('다음'), findsOneWidget);
 
     // 건너뛰기로 닫으면 '본 것'으로 플래그가 저장된다(닫힌 뒤 기록).
     await tester.tap(find.text('건너뛰기'));
     await tester.pumpAndSettle();
 
-    expect(find.text('사람과 비서, 따로 대화해요'), findsNothing);
+    expect(find.text('교인끼리 대화해요'), findsNothing);
     final prefs = await SharedPreferences.getInstance();
     expect(prefs.getBool(onboardingSeenKey), true);
   });
@@ -57,7 +57,7 @@ void main() {
     await tester.pumpWidget(host(buildRouter()));
     await tester.pumpAndSettle();
 
-    expect(find.text('사람과 비서, 따로 대화해요'), findsNothing);
+    expect(find.text('교인끼리 대화해요'), findsNothing);
     expect(find.text('홈'), findsOneWidget);
   });
 

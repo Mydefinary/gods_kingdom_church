@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'apple_sign_in_service.dart';
 import 'google_sign_in_service.dart';
 import 'kakao_sign_in_service.dart';
+import 'roles.dart';
 import 'secure_token_store.dart';
 import '../config.dart';
 import '../../features/chat/chat_providers.dart';
@@ -58,15 +59,22 @@ class AuthState {
   final String? botConversationId;
   final bool emailVerified;
 
+  /// 가입 승인 상태·역할·정회원 플래그(교회 앱). 비로그인·미수신 시 방문자(fail-closed).
+  final MemberAccess access;
+
   const AuthState({
     this.loading = true,
     this.userId,
     this.nickname,
     this.botConversationId,
     this.emailVerified = true,
+    this.access = MemberAccess.visitor,
   });
 
   bool get loggedIn => userId != null;
+
+  /// 승인된 교인(성도 이상)인지 — 하단 탭·교인 공간 노출 기준(UI 검사).
+  bool get approvedMember => loggedIn && isApprovedMember(access);
 
   AuthState copyWith({
     bool? loading,
@@ -74,6 +82,7 @@ class AuthState {
     String? nickname,
     String? botConversationId,
     bool? emailVerified,
+    MemberAccess? access,
   }) =>
       AuthState(
         loading: loading ?? this.loading,
@@ -81,6 +90,7 @@ class AuthState {
         nickname: nickname ?? this.nickname,
         botConversationId: botConversationId ?? this.botConversationId,
         emailVerified: emailVerified ?? this.emailVerified,
+        access: access ?? this.access,
       );
 }
 
@@ -173,6 +183,7 @@ class AuthController extends Notifier<AuthState> {
         userId: me['id'] as String,
         nickname: me['nickname'] as String,
         emailVerified: me['email_verified'] != false,
+        access: MemberAccess.fromJson(me),
       );
       await ref.read(wsClientProvider).connect();
     } catch (_) {
@@ -211,6 +222,7 @@ class AuthController extends Notifier<AuthState> {
           userId: me['id'] as String,
           nickname: me['nickname'] as String,
           emailVerified: me['email_verified'] != false,
+          access: MemberAccess.fromJson(me),
         );
         await ref.read(wsClientProvider).connect();
         return;
@@ -343,6 +355,7 @@ class AuthController extends Notifier<AuthState> {
       userId: user['id'] as String,
       nickname: user['nickname'] as String,
       emailVerified: user['email_verified'] != false,
+      access: MemberAccess.fromJson(user),
     );
     await ref.read(wsClientProvider).connect();
   }
@@ -367,6 +380,14 @@ class AuthController extends Notifier<AuthState> {
     await _api.post('/auth/oauth/$provider/link', {key: token});
     // 연동 상태 표시(oauth_providers)를 즉시 반영.
     ref.invalidate(meProvider);
+  }
+
+  /// 가입 승인 상태 재조회(대기 화면의 새로고침) — /me를 다시 읽어 [AuthState.access] 갱신.
+  /// 관리자가 승인하면 라우터 redirect가 교인 공간으로 보낸다.
+  Future<void> refreshAccess() async {
+    if (!state.loggedIn) return;
+    final me = await _api.get('/me');
+    state = state.copyWith(access: MemberAccess.fromJson(me));
   }
 
   /// 본인 인증 메일 재발송 (미인증 배너의 재발송 버튼용).

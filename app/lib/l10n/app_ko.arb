@@ -1,24 +1,16 @@
 {
   "@@locale": "ko",
-  "appTitle": "Famulus",
+  "appTitle": "주의나라교회",
   "@appTitle": {
     "description": "앱 이름(브랜드). 보통 번역하지 않는다."
   },
-  "appTagline": "가족을 위한 AI 비서 메신저",
+  "appTagline": "주의나라교회 교인 공간",
   "@appTagline": {
     "description": "로그인 화면 상단 부제."
   },
   "navHome": "홈",
   "@navHome": {
     "description": "하단 네비 — 홈 탭"
-  },
-  "navPeopleChat": "사람 채팅",
-  "@navPeopleChat": {
-    "description": "하단 네비 — 사람 채팅 탭(dm·group)"
-  },
-  "navProfile": "프로필",
-  "@navProfile": {
-    "description": "하단 네비 — 프로필 탭"
   },
   "commonCancel": "취소",
   "commonConfirm": "확인",
@@ -151,8 +143,8 @@
       }
     }
   },
-  "profileAdminTemplatesTitle": "비서 템플릿 관리",
-  "profileAdminTemplatesSubtitle": "운영자 전용 · 템플릿 제작·편집·게시",
+  "profileAdminTemplatesTitle": "관리자 콘솔",
+  "profileAdminTemplatesSubtitle": "담임목사·시스템 관리자 전용 · 가입 승인·역할·감사 로그",
   "profileAllowAllDmTitle": "모두 대화 가능",
   "profileAllowAllDmSubtitle": "끄면(기본) 대화 요청을 승인해야 대화가 시작돼요",
   "profileBlocksTitle": "차단 목록",
@@ -178,7 +170,7 @@
   "profileDeleteAccountTitle": "회원 탈퇴",
   "profileDeleteAccountSubtitle": "계정과 모든 데이터를 영구 삭제해요 · 복구 불가",
   "profileDeleteConfirmTitle": "정말 탈퇴하시겠어요?",
-  "profileDeleteConfirmBody": "모든 데이터(대화·가족·기록·메모리 등)가 영구 삭제되며 복구할 수 없어요.",
+  "profileDeleteConfirmBody": "모든 데이터(대화·기도 제목·프로필 등)가 영구 삭제되며 복구할 수 없어요.",
   "profileDeleteConfirmPrompt": "계속하려면 아래에 \"탈퇴\"를 입력해 주세요.",
   "profileDeleteConfirmWord": "탈퇴",
   "@profileDeleteConfirmWord": {
@@ -302,7 +294,7 @@
   "@chatListArchived": {
     "description": "채팅 목록 — 보관함 모드 AppBar 제목"
   },
-  "chatListAppTitle": "Famulus",
+  "chatListAppTitle": "메신저",
   "@chatListAppTitle": {
     "description": "채팅 목록 — 일반 모드 AppBar 제목(앱 이름)"
   },
@@ -388,11 +380,11 @@
       }
     }
   },
-  "chatListBotName": "Famulus",
+  "chatListBotName": "도우미",
   "@chatListBotName": {
     "description": "채팅 목록 — 비서 아바타 폴백 이름"
   },
-  "chatListBotNameAi": "Famulus (AI 비서)",
+  "chatListBotNameAi": "도우미 (AI)",
   "@chatListBotNameAi": {
     "description": "채팅 목록 — 비서 DM 제목 폴백"
   },
@@ -434,7 +426,7 @@
       }
     }
   },
-  "chatRoomAssistant": "Famulus",
+  "chatRoomAssistant": "도우미",
   "@chatRoomAssistant": {
     "description": "채팅방 — 비서 이름 폴백"
   },
@@ -612,11 +604,11 @@
   "@chatAttachUploadFailed": {
     "description": "채팅 첨부 — 일반 업로드 실패"
   },
-  "chatAttachPaidTitle": "첨부는 유료 기능이에요",
+  "chatAttachPaidTitle": "첨부를 보낼 수 없어요",
   "@chatAttachPaidTitle": {
     "description": "채팅 첨부 — 유료 기능 안내 다이얼로그 제목"
   },
-  "chatAttachPaidBody": "무료 요금제는 파일 첨부를 사용할 수 없어요.\n요금제를 업그레이드하면 사진을 보낼 수 있어요.",
+  "chatAttachPaidBody": "지금은 이 대화에서 파일 첨부를 사용할 수 없어요.\n관리자에게 문의해 주세요.",
   "@chatAttachPaidBody": {
     "description": "채팅 첨부 — 유료 기능 안내 다이얼로그 본문"
   },
@@ -624,7 +616,7 @@
   "@chatAttachQuotaTitle": {
     "description": "채팅 첨부 — 저장 공간 부족 다이얼로그 제목"
   },
-  "chatAttachQuotaBody": "저장 용량 한도를 초과했어요.\n기존 첨부를 정리하거나 요금제를 업그레이드해 주세요.",
+  "chatAttachQuotaBody": "저장 용량 한도를 초과했어요.\n기존 첨부를 정리해 주세요.",
   "@chatAttachQuotaBody": {
     "description": "채팅 첨부 — 저장 공간 부족 다이얼로그 본문"
   },
@@ -850,27 +842,27 @@
       }
     }
   },
-  "onboardingTitle1": "사람과 비서, 따로 대화해요",
+  "onboardingTitle1": "교인끼리 대화해요",
   "@onboardingTitle1": {
     "description": "온보딩 — 1페이지 제목"
   },
-  "onboardingBody1": "채팅 목록 위의 \"사람 / 비서\" 탭으로 대화가 나뉘어요.\n사람과는 메신저처럼, 비서(Famulus)와는 AI 비서처럼 대화할 수 있어요.",
+  "onboardingBody1": "메신저 탭에서 교인과 1:1로, 조별 대화방과 공지 채널에서 함께 이야기해요.",
   "@onboardingBody1": {
     "description": "온보딩 — 1페이지 본문"
   },
-  "onboardingTitle2": "비서에게 시켜보세요",
+  "onboardingTitle2": "기도 제목을 나눠요",
   "@onboardingTitle2": {
     "description": "온보딩 — 2페이지 제목"
   },
-  "onboardingBody2": "\"내일 3시 치과\", \"엄마 생일 음력 4월 8일\", \"혈압약 아침 8시 알림\"처럼\n말하면 일정·기록·복약·요약을 비서가 대신 정리해 드려요.",
+  "onboardingBody2": "기도 탭에서 기도 제목을 올리고 공개 범위(나만·조·전체)를 고를 수 있어요.",
   "@onboardingBody2": {
     "description": "온보딩 — 2페이지 본문"
   },
-  "onboardingTitle3": "비서 마켓에서 추가",
+  "onboardingTitle3": "조 모임과 설교 나눔",
   "@onboardingTitle3": {
     "description": "온보딩 — 3페이지 제목"
   },
-  "onboardingBody3": "채팅의 \"비서\" 탭에서 비서 마켓으로 들어가\n필요한 비서를 둘러보고 내 비서로 추가할 수 있어요.",
+  "onboardingBody3": "조 모임 탭에서 설교 나눔 질문에 답하고 조원과 나눠요.",
   "@onboardingBody3": {
     "description": "온보딩 — 3페이지 본문"
   },
@@ -1139,7 +1131,7 @@
   "@appLockPinMismatch": {
     "description": "앱 잠금 — PIN 불일치"
   },
-  "appLockSubtitle": "가족 건강·가계 정보를 보호하기 위해 잠겨 있어요.",
+  "appLockSubtitle": "대화와 기도 제목을 보호하기 위해 잠겨 있어요.",
   "@appLockSubtitle": {
     "description": "앱 잠금 — 부제"
   },
@@ -1209,7 +1201,7 @@
   "@appLockUseToggle": {
     "description": "앱 잠금 설정 — 사용 토글 제목"
   },
-  "appLockUseSubtitle": "켜면 앱 복귀 시 잠금 화면이 떠요. 가족 건강·가계 정보 보호.",
+  "appLockUseSubtitle": "켜면 앱 복귀 시 잠금 화면이 떠요. 대화·기도 제목 보호.",
   "@appLockUseSubtitle": {
     "description": "앱 잠금 설정 — 사용 토글 부제"
   },
@@ -1387,5 +1379,21 @@
         "type": "String"
       }
     }
+  },
+  "navMessenger": "메신저",
+  "@navMessenger": {
+    "description": "하단 탭 — 메신저(승인 교인 전용)"
+  },
+  "navPrayer": "기도",
+  "@navPrayer": {
+    "description": "하단 탭 — 기도(승인 교인 전용)"
+  },
+  "navCellGroups": "조 모임",
+  "@navCellGroups": {
+    "description": "하단 탭 — 조 모임(승인 교인 전용)"
+  },
+  "navMore": "더보기",
+  "@navMore": {
+    "description": "하단 탭 — 더보기(공동의회·정회원·내 정보·설정)"
   }
 }

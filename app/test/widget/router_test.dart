@@ -2,17 +2,27 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:church_app/app/more_screen.dart';
 import 'package:church_app/app/router.dart';
 import 'package:church_app/core/auth/auth_controller.dart';
+import 'package:church_app/core/auth/roles.dart';
+import 'package:church_app/core/platform.dart';
 import 'package:church_app/core/theme/krds_theme.dart';
-import 'package:church_app/l10n/app_localizations.dart';
+import 'package:church_app/core/widgets/placeholder_screen.dart';
+import 'package:church_app/features/admin/admin_home_screen.dart';
+import 'package:church_app/features/auth/approval_status_screen.dart';
 import 'package:church_app/features/auth/login_screen.dart';
+import 'package:church_app/features/home/home_screen.dart';
 import 'package:church_app/features/profile/settings_screen.dart';
+import 'package:church_app/features/public/about_screen.dart';
+import 'package:church_app/features/public/public_menu.dart';
+import 'package:church_app/features/public/public_shell.dart';
+import 'package:church_app/l10n/app_localizations.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../helpers/fake_api_client.dart';
 
-/// 테스트용 AuthController — 실제 SharedPreferences/HTTP를 타지 않고
-/// 고정된 AuthState를 반환한다. (loggedIn 여부를 생성 시점에 결정)
+/// 테스트용 AuthController — 실제 저장소/HTTP를 타지 않고 고정된 AuthState를 반환.
 class _FakeAuthController extends AuthController {
   _FakeAuthController(this._initial);
   final AuthState _initial;
@@ -20,14 +30,38 @@ class _FakeAuthController extends AuthController {
   AuthState build() => _initial;
 }
 
-void main() {
-  const loggedOut = AuthState(loading: false);
-  const loggedIn = AuthState(loading: false, userId: 'u1', nickname: '테스터');
+const _loggedOut = AuthState(loading: false);
+const _pending = AuthState(loading: false, userId: 'u1', nickname: '테스터');
+const _rejected = AuthState(
+  loading: false,
+  userId: 'u1',
+  nickname: '테스터',
+  access: MemberAccess(status: ApprovalStatus.rejected),
+);
+const _member = AuthState(
+  loading: false,
+  userId: 'u1',
+  nickname: '테스터',
+  access: MemberAccess(status: ApprovalStatus.approved, roles: {Role.member}),
+);
+const _pastor = AuthState(
+  loading: false,
+  userId: 'u1',
+  nickname: '목사',
+  access: MemberAccess(status: ApprovalStatus.approved, roles: {Role.member, Role.pastor}),
+);
 
-  Widget buildApp(AuthState auth) {
+void main() {
+  setUp(() {
+    // 셸 첫 진입 시 온보딩 다이얼로그가 뜨지 않게(이미 본 것으로).
+    SharedPreferences.setMockInitialValues({'onboarding_seen_v1': true});
+  });
+
+  Widget buildApp(AuthState auth, {required bool isWeb}) {
     return ProviderScope(
       overrides: [
         authProvider.overrideWith(() => _FakeAuthController(auth)),
+        isWebProvider.overrideWithValue(isWeb),
         apiClientProvider.overrideWithValue(FakeApiClient(routes: const {
           '/me': {'id': 'u1', 'nickname': '테스터'},
         })),
@@ -47,46 +81,160 @@ void main() {
     );
   }
 
-  void sizeIt(WidgetTester tester) {
+  Future<GoRouter> pump(WidgetTester tester, AuthState auth, {required bool isWeb}) async {
     tester.view.physicalSize = const Size(800, 1400);
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
-  }
-
-  Future<GoRouter> pumpAndGetRouter(WidgetTester tester, AuthState auth) async {
-    sizeIt(tester);
-    await tester.pumpWidget(buildApp(auth));
+    await tester.pumpWidget(buildApp(auth, isWeb: isWeb));
     await tester.pumpAndSettle();
     final ctx = tester.element(find.byType(Scaffold).first);
     return ProviderScope.containerOf(ctx).read(routerProvider);
   }
 
-  testWidgets('미로그인 → 어떤 경로든 /login으로 redirect', (tester) async {
-    await tester.pumpWidget(buildApp(loggedOut));
-    await tester.pumpAndSettle();
+  String locOf(GoRouter r) => r.routerDelegate.currentConfiguration.uri.toString();
 
-    expect(find.byType(LoginScreen), findsOneWidget);
+  group('네이티브 앱 — 로그인 게이트', () {
+    testWidgets('비로그인 첫 화면은 로그인', (tester) async {
+      await pump(tester, _loggedOut, isWeb: false);
+      expect(find.byType(LoginScreen), findsOneWidget);
+      expect(find.byType(PublicShell), findsNothing);
+    });
+
+    testWidgets('비로그인은 공개 메뉴 경로도 로그인으로(from 보존)', (tester) async {
+      final r = await pump(tester, _loggedOut, isWeb: false);
+      r.go('/about');
+      await tester.pumpAndSettle();
+      expect(find.byType(LoginScreen), findsOneWidget);
+      expect(Uri.parse(locOf(r)).queryParameters['from'], '/about');
+    });
+
+    testWidgets('승인 대기는 가입 상태 화면만', (tester) async {
+      final r = await pump(tester, _pending, isWeb: false);
+      expect(find.byType(ApprovalStatusScreen), findsOneWidget);
+      expect(find.text('승인 대기 중'), findsOneWidget);
+      r.go('/prayer');
+      await tester.pumpAndSettle();
+      expect(find.byType(ApprovalStatusScreen), findsOneWidget);
+      expect(find.byType(NavigationBar), findsNothing);
+    });
+
+    testWidgets('거절은 거절 안내', (tester) async {
+      await pump(tester, _rejected, isWeb: false);
+      expect(find.text('가입이 승인되지 않았어요'), findsOneWidget);
+    });
+
+    testWidgets('승인 교인은 하단 탭 5개(홈/메신저/기도/조 모임/더보기)', (tester) async {
+      await pump(tester, _member, isWeb: false);
+      expect(find.byType(HomeScreen), findsOneWidget);
+      expect(find.byType(NavigationDestination), findsNWidgets(5));
+      for (final label in ['홈', '메신저', '기도', '조 모임', '더보기']) {
+        expect(find.descendant(of: find.byType(NavigationBar), matching: find.text(label)),
+            findsOneWidget);
+      }
+    });
+
+    testWidgets('기도·조 모임 탭은 placeholder("준비 중")', (tester) async {
+      await pump(tester, _member, isWeb: false);
+      await tester.tap(find.descendant(of: find.byType(NavigationBar), matching: find.text('기도')));
+      await tester.pumpAndSettle();
+      expect(find.text(PlaceholderScreen.comingSoon), findsWidgets);
+    });
+
+    testWidgets('로그인 상태에서 /login?from=/settings → 보존된 경로로 복귀', (tester) async {
+      final r = await pump(tester, _member, isWeb: false);
+      r.go('/login?from=%2Fsettings');
+      await tester.pumpAndSettle();
+      expect(find.byType(SettingsScreen), findsOneWidget);
+      expect(find.byType(NavigationBar), findsOneWidget);
+    });
+
+    testWidgets('외부 주소 from(//evil)은 무시하고 홈으로', (tester) async {
+      final r = await pump(tester, _member, isWeb: false);
+      r.go('/login?from=%2F%2Fevil.example');
+      await tester.pumpAndSettle();
+      expect(find.byType(HomeScreen), findsOneWidget);
+    });
+
+    testWidgets('성도는 관리자 콘솔 진입 불가 → 홈', (tester) async {
+      final r = await pump(tester, _member, isWeb: false);
+      r.go('/admin');
+      await tester.pumpAndSettle();
+      expect(find.byType(AdminHomeScreen), findsNothing);
+      expect(find.byType(HomeScreen), findsOneWidget);
+    });
+
+    testWidgets('담임목사는 관리자 콘솔 진입', (tester) async {
+      final r = await pump(tester, _pastor, isWeb: false);
+      r.go('/admin');
+      await tester.pumpAndSettle();
+      expect(find.byType(AdminHomeScreen), findsOneWidget);
+    });
   });
 
-  testWidgets('미로그인 딥링크(/settings) 진입 → /login?from=...에 원경로 보존',
-      (tester) async {
-    final router = await pumpAndGetRouter(tester, loggedOut);
-    router.go('/settings');
-    await tester.pumpAndSettle();
+  group('웹 — 공개 메뉴 먼저', () {
+    testWidgets('비로그인 첫 화면은 공개 메뉴(교회 소개) + 로그인 버튼', (tester) async {
+      final r = await pump(tester, _loggedOut, isWeb: true);
+      expect(locOf(r), publicHomePath);
+      expect(find.byType(AboutScreen), findsOneWidget);
+      for (final m in publicMenus) {
+        expect(find.widgetWithText(TextButton, m.title), findsOneWidget);
+      }
+      expect(find.widgetWithText(FilledButton, '로그인'), findsOneWidget);
+    });
 
-    expect(find.byType(LoginScreen), findsOneWidget);
-    final loc = router.routerDelegate.currentConfiguration.uri.toString();
-    expect(Uri.parse(loc).queryParameters['from'], '/settings');
-  });
+    testWidgets('공개 메뉴 5개 화면 모두 제목과 "준비 중"', (tester) async {
+      final r = await pump(tester, _loggedOut, isWeb: true);
+      for (final m in publicMenus) {
+        r.go(m.path);
+        await tester.pumpAndSettle();
+        expect(locOf(r), m.path);
+        expect(find.text(PlaceholderScreen.comingSoon), findsOneWidget);
+        // 제목은 메뉴 줄 버튼 + 본문 제목 두 곳.
+        expect(find.text(m.title), findsNWidgets(2));
+      }
+    });
 
-  testWidgets('로그인 상태에서 /login?from=/settings → 보존된 경로로 복귀',
-      (tester) async {
-    final router = await pumpAndGetRouter(tester, loggedIn);
-    router.go('/login?from=%2Fsettings');
-    await tester.pumpAndSettle();
+    testWidgets('로그인 버튼 → 로그인 화면', (tester) async {
+      await pump(tester, _loggedOut, isWeb: true);
+      await tester.tap(find.widgetWithText(FilledButton, '로그인'));
+      await tester.pumpAndSettle();
+      expect(find.byType(LoginScreen), findsOneWidget);
+    });
 
-    expect(find.byType(SettingsScreen), findsOneWidget);
-    expect(find.byType(NavigationBar), findsOneWidget);
+    testWidgets('비로그인 교인 경로(/prayer) → 로그인', (tester) async {
+      final r = await pump(tester, _loggedOut, isWeb: true);
+      r.go('/prayer');
+      await tester.pumpAndSettle();
+      expect(find.byType(LoginScreen), findsOneWidget);
+    });
+
+    testWidgets('승인 대기도 공개 메뉴는 열람 가능(방문자 권한)', (tester) async {
+      final r = await pump(tester, _pending, isWeb: true);
+      expect(find.byType(AboutScreen), findsOneWidget);
+      expect(find.widgetWithText(OutlinedButton, '가입 상태'), findsOneWidget);
+      r.go('/home');
+      await tester.pumpAndSettle();
+      expect(find.byType(ApprovalStatusScreen), findsOneWidget);
+    });
+
+    testWidgets('승인 교인 웹: 하단 탭에서 메신저 숨김(앱 전용)', (tester) async {
+      final r = await pump(tester, _member, isWeb: true);
+      expect(find.byType(HomeScreen), findsOneWidget);
+      expect(find.byType(NavigationDestination), findsNWidgets(4));
+      expect(find.descendant(of: find.byType(NavigationBar), matching: find.text('메신저')),
+          findsNothing);
+      r.go('/chat');
+      await tester.pumpAndSettle();
+      expect(find.byType(HomeScreen), findsOneWidget);
+    });
+
+    testWidgets('승인 교인 웹: 더보기 탭 선택이 올바른 브랜치로 간다', (tester) async {
+      await pump(tester, _member, isWeb: true);
+      await tester.tap(find.descendant(of: find.byType(NavigationBar), matching: find.text('더보기')));
+      await tester.pumpAndSettle();
+      expect(find.byType(MoreScreen), findsOneWidget);
+      expect(find.text('공개 메뉴 보기'), findsOneWidget);
+    });
   });
 }

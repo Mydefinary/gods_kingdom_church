@@ -112,7 +112,7 @@ void main() {
     expect(got, ['att_42']);
   });
 
-  testWidgets('402 응답 → 무료 요금제 업그레이드 유도 다이얼로그', (tester) async {
+  testWidgets('402 응답 → 첨부 불가 안내 다이얼로그(결제 화면 진입 없음)', (tester) async {
     await tester.pumpWidget(_build(_UploadApi(throwStatus: 402)));
 
     await tester.runAsync(() async {
@@ -126,7 +126,7 @@ void main() {
     });
     await tester.pumpAndSettle();
 
-    expect(find.text('첨부는 유료 기능이에요'), findsOneWidget);
+    expect(find.text('첨부를 보낼 수 없어요'), findsOneWidget);
     expect(find.text('요금제 보기'), findsNothing);
   });
 
