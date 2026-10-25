@@ -7,7 +7,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 주의나라교회(성인 약 20명·학생 약 10명, 창립 약 10년)의 10주년 기념 홈페이지·모바일 앱·AI 행정 도우미. 마감 2027-06. PM 김호아.
 
 - **틀 세팅 완료(2026-10-25)**: `landing/ server/ app/ infra/` 골격이 main에 병합됐다(서버 테스트 315·앱 테스트 176 통과, `flutter analyze` 0 오류, `flutter build web` 성공). 기능 구현은 이제부터다.
-- 데모 배포 절차는 `docs/ops/데모-배포-절차.md`.
+- 데모 배포 절차·수행 기록은 `docs/ops/데모-배포-절차.md`. 데모 URL(2026-10-25 배포): 랜딩 `https://church-landing-dp7.pages.dev`, 앱 `https://church-app-40k.pages.dev`(API 호스트네임 `church-api.makingax.com`은 터널 등록 전까지 미연결).
 - `새 폴더/`는 빈 잔여 폴더다.
 
 ## 명령
@@ -36,6 +36,20 @@ C:\dev\flutter\bin\flutter build web --release --dart-define=API_BASE=https://ap
 C:\dev\flutter\bin\flutter test
 
 # 랜딩: landing/index.html 을 브라우저로 열기 (빌드 없음)
+```
+
+### 데모 재배포
+
+- Mac mini: 저장소 `~/apps/church/repo`, launchd 라벨 `com.church.api`(8900)·`com.church.worker`, 로그 `~/apps/church/logs/`.
+- Pages 프로젝트 2개: `church-landing`, `church-app`(브랜치 main). **wrangler 4.x는 `pages project create`가 오류라 `wrangler@3`을 쓴다.**
+
+```bash
+# Mac mini (SSH <맥미니계정>@192.168.0.51)
+cd ~/apps/church/repo && git pull --ff-only && cd server && uv sync && uv run alembic upgrade head \
+  && launchctl kickstart -k gui/$(id -u)/com.church.api && launchctl kickstart -k gui/$(id -u)/com.church.worker
+# 이 PC: C:\dev\church\app 에서 flutter build web (위) 후
+npx -y wrangler@3 pages deploy build\web --project-name church-app --branch main
+npx -y wrangler@3 pages deploy landing --project-name church-landing --branch main
 ```
 
 ## 2. 문서 정본 순서 (충돌 시 앞이 이김)

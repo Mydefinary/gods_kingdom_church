@@ -8,7 +8,7 @@
 
 | 항목 | 내용 |
 |---|---|
-| 버전 | v0.4.1 |
+| 버전 | v0.4.2 |
 | 작성일 | 2026-10-25 |
 | 작성자 | 김호아(PM) / Claude(초안 보조) |
 | 상태 | **초안** |
@@ -24,6 +24,7 @@
 | v0.3.3 | Q16 해결: DSM <DSM외부포트> 유지 + DSM 하드닝 확정(외부 사용자 존재), Mac mini 수동 포워딩 허용 목록 |
 | v0.4 | ADR 0002 채택: 정적 랜딩 1페이지 + Flutter 단일 코드베이스(iOS·Android·웹). 2.3 비목표, 4장 범위, 5.1 FR-WEB 재정의(정적 랜딩 / 공개 콘텐츠), FR-AUTH-06, NFR-01·02·08, 7장 스택·구성도·접근 제어·모노레포(`landing/`)·연동·재활용, 10~13장, Q10 해결·Q17·Q18 신설. NFR-03에 DSM 2FA 설정: 비공개(운영 메모 참조) 각주(PM 결정) |
 | v0.4.1 | 모노레포 틀 세팅 완료 반영: 9.2 Ollama 컨텍스트 변형(ctx8k 기본·ctx16k 긴 문서), 10장 Mac mini 실측 표·데모 배포 주소 계획, Q3 해결, Q13 메모, Q19 신설(서버·앱 에이전트 결정 검토) |
+| v0.4.2 | 데모 배포 수행 반영: 10.3 데모 배포 계획을 "수행됨(실제 URL)"으로 갱신(Mac mini launchd 상시화, Pages 2개), Q20 신설(터널 호스트네임·커스텀 도메인·OAuth 키 등록, 사용자 작업) |
 
 - `FR`=기능 요구사항, `NFR`=비기능(품질) 요구사항. 우선순위 **P0** 필수 / **P1** 목표(밀리면 이월) / **P2** 후속.
 - 담당 약어: 호아(김호아), 정훈(박정훈), 정민(박정민), 혜빈(박혜빈), 영균(최영균).
@@ -495,7 +496,7 @@ docs/ PRD·ADR·운영 문서  작업내역/ 작업 누적 기록
 | 도구 | uv 0.13.5, Python 3.12 가용, `~/apps/church` 생성 |
 | 동거 서비스 | 세바스찬(8800), glitchtip, PM2 봇 10개 |
 
-- 데모 배포 주소 계획: `church.makingax.com`(랜딩, Pages) / `church-app.makingax.com`(Flutter 웹, Pages) / `church-api.makingax.com`(기존 터널에 공개 호스트네임 추가 → `host.docker.internal:8900` 또는 Mac 호스트 8900). 교회 도메인 구매 후 CNAME 전환. 절차는 `docs/ops/데모-배포-절차.md`.
+- **데모 배포 수행됨(2026-10-25)**: Mac mini `~/apps/church/repo`에서 postgres·redis·uptime-kuma 컨테이너와 launchd `com.church.api`(127.0.0.1:8900)·`com.church.worker` 상시 실행, `/api/v1/health` 정상. Pages 실제 URL: 랜딩 `https://church-landing-dp7.pages.dev`, 앱 `https://church-app-40k.pages.dev`(API_BASE `https://church-api.makingax.com`). 터널 Public Hostname 미등록이라 로그인·API는 아직 불가(Q20). 계획했던 `church.makingax.com`·`church-app.makingax.com` 커스텀 도메인은 선택. 교회 도메인 구매 후 CNAME 전환. 수행 기록·재배포는 `docs/ops/데모-배포-절차.md` 5장.
 
 ### 10.4 백업·모니터링·배포
 - **백업(3-2-1)**: RAID1(디스크 고장 대비일 뿐) + Btrfs 스냅샷 주 1회·4주(Btrfs 여부 미확인) + Hyper Backup 오프사이트(`church`만). 매일 `pg_dump`(세바스찬 `backup.sh` 포크) → 암호화 후 `90_백업/db/` + Mac mini 사본(security 6.5). 분기 1회 복원 리허설.
@@ -578,3 +579,4 @@ docs/ PRD·ADR·운영 문서  작업내역/ 작업 누적 기록
 | Q17 | Flutter 웹 실측 | 첫 로딩·글자 확대·스크린리더·카카오톡 인앱 동작을 세바스찬 배포본 또는 시제품으로 실측, 사용 Flutter 버전의 렌더러 옵션 확인(ADR 0002 후속 확인) | 김호아 | 미정 |
 | Q18 | 단일 코드베이스 노출 범위 | 메신저를 Flutter 웹에도 열지, 네이티브 앱도 비로그인 공개 메뉴를 보여줄지, 관리자 콘솔을 네이티브 앱에 노출할지. 결정 전까지 기존 결정(메신저 앱 전용, 앱 로그인 게이트) 유지 | 김호아 | 미정 |
 | Q19 | 서버·앱 에이전트 결정 사항 검토 | **서버**: `approval_status`는 users 테이블에 둠(승인 전엔 members 행 없음), QR 명함·전화 필드 제거, 메신저·첨부·WS는 승인 계정만, 모듈 URL 하이픈, `scripts/`·OCR 제거, 계정 삭제 시 교회 기록은 작성자 링크만 해제. **앱**: 웹에서는 메신저 숨김(Q18 대기), 새 대화 시작 버튼은 연락처 제거로 사라져 TODO, iOS 번들 ID는 텍스트만 변경, 약관·개인정보 문구 placeholder | 김호아 | 2026-11-08 |
+| Q20 | Cloudflare 터널 호스트네임·커스텀 도메인·OAuth 키 등록 | 사용자 작업: 터널 Public Hostname `church-api.makingax.com` -> `http://host.docker.internal:8900`(전까지 앱 로그인·API 불가), `server/.env` CORS에 `https://church-app-40k.pages.dev` 추가, (선택) Pages 커스텀 도메인 `church.makingax.com`·`church-app.makingax.com`, Uptime Kuma 초기 관리자·감시 항목, 소셜 로그인(Kakao·Google·Apple)·Turnstile 키 발급 후 `server/.env`·앱 설정 입력. 절차는 `docs/ops/데모-배포-절차.md` 5.3 | 김호아 | 미정 |
