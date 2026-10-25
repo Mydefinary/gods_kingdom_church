@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sebastian/core/theme/krds_theme.dart';
-import 'package:sebastian/features/schedule/calendar_screen.dart';
-import 'package:sebastian/features/schedule/device_calendar_source.dart';
-import 'package:sebastian/features/schedule/schedule_providers.dart';
-import 'package:sebastian/l10n/app_localizations.dart';
+import 'package:church_app/core/theme/krds_theme.dart';
+import 'package:church_app/features/schedule/calendar_screen.dart';
+import 'package:church_app/features/schedule/device_calendar_source.dart';
+import 'package:church_app/features/schedule/schedule_providers.dart';
+import 'package:church_app/l10n/app_localizations.dart';
 
 /// 플랫폼 채널 없이 권한/이벤트 흐름을 검증하기 위한 Fake.
 class _FakeSource implements DeviceCalendarSource {

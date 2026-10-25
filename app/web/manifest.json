@@ -1,11 +1,11 @@
 {
-    "name": "Famulus",
-    "short_name": "Famulus",
+    "name": "주의나라교회",
+    "short_name": "주의나라교회",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "Famulus — 가족을 위한 AI 비서 메신저",
+    "description": "주의나라교회 앱",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

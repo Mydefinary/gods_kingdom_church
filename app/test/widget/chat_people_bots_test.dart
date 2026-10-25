@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sebastian/core/models/models.dart';
-import 'package:sebastian/features/chat/chat_list_screen.dart';
-import 'package:sebastian/features/chat/chat_room_screen.dart';
-import 'package:sebastian/features/chat/chat_providers.dart';
+import 'package:church_app/core/models/models.dart';
+import 'package:church_app/features/chat/chat_list_screen.dart';
+import 'package:church_app/features/chat/chat_room_screen.dart';
+import 'package:church_app/features/chat/chat_providers.dart';
 
 import '../helpers/l10n_app.dart';
 

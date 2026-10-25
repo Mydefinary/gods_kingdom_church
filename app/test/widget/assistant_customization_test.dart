@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sebastian/core/theme/krds_theme.dart';
-import 'package:sebastian/features/assistants/assistant_settings_screen.dart';
-import 'package:sebastian/l10n/app_localizations.dart';
+import 'package:church_app/core/theme/krds_theme.dart';
+import 'package:church_app/features/assistants/assistant_settings_screen.dart';
+import 'package:church_app/l10n/app_localizations.dart';
 
 /// BL-15 — 비서 설정 화면의 요금제별 커스터마이징 게이팅 위젯 테스트.
 void main() {

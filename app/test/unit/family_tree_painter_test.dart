@@ -16,8 +16,8 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sebastian/features/records/family_tree_layout.dart';
-import 'package:sebastian/features/records/family_tree_screen.dart';
+import 'package:church_app/features/records/family_tree_layout.dart';
+import 'package:church_app/features/records/family_tree_screen.dart';
 
 /// drawLine 호출만 기록하는 가짜 Canvas.
 class _RecordingCanvas implements Canvas {

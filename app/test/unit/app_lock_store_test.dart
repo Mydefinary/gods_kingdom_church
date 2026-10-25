@@ -8,8 +8,8 @@
 //  - 기본값: enabled=false(OFF), biometric=true, grace=30.
 // ──────────────────────────────────────────────
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sebastian/core/auth/app_lock_store.dart';
-import 'package:sebastian/core/auth/secure_token_store.dart';
+import 'package:church_app/core/auth/app_lock_store.dart';
+import 'package:church_app/core/auth/secure_token_store.dart';
 
 void main() {
   group('AppLockStore', () {

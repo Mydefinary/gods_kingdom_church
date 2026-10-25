@@ -10,7 +10,7 @@
 //   * 누락 없는 배치.
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sebastian/features/records/family_tree_layout.dart';
+import 'package:church_app/features/records/family_tree_layout.dart';
 
 // ── 참조 그림 기반 데이터 ─────────────────────────────
 //  본인측: 부모 김홍재(p1)·강정화(p2) / 형제 김호수(s1)·그 배우자 최예진(s2)

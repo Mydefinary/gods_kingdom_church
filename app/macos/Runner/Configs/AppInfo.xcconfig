@@ -8,7 +8,7 @@
 PRODUCT_NAME = sebastian
 
 // The application's bundle identifier
-PRODUCT_BUNDLE_IDENTIFIER = com.sebastian.sebastian
+PRODUCT_BUNDLE_IDENTIFIER = kr.godskingdom.church
 
 // The copyright displayed in application information
-PRODUCT_COPYRIGHT = Copyright © 2026 com.sebastian. All rights reserved.
+PRODUCT_COPYRIGHT = Copyright © 2026 주의나라교회. All rights reserved.

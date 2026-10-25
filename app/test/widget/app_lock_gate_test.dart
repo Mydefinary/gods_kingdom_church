@@ -8,13 +8,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sebastian/core/auth/app_lock_controller.dart';
-import 'package:sebastian/core/auth/app_lock_store.dart';
-import 'package:sebastian/core/auth/biometric_auth.dart';
-import 'package:sebastian/core/auth/secure_token_store.dart';
-import 'package:sebastian/core/theme/krds_theme.dart';
-import 'package:sebastian/features/auth/app_lock_screen.dart';
-import 'package:sebastian/l10n/app_localizations.dart';
+import 'package:church_app/core/auth/app_lock_controller.dart';
+import 'package:church_app/core/auth/app_lock_store.dart';
+import 'package:church_app/core/auth/biometric_auth.dart';
+import 'package:church_app/core/auth/secure_token_store.dart';
+import 'package:church_app/core/theme/krds_theme.dart';
+import 'package:church_app/features/auth/app_lock_screen.dart';
+import 'package:church_app/l10n/app_localizations.dart';
 
 const _secret = '비밀 콘텐츠';
 

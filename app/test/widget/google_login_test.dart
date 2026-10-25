@@ -3,12 +3,12 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sebastian/core/api/api_client.dart';
-import 'package:sebastian/core/auth/auth_controller.dart';
-import 'package:sebastian/core/auth/google_sign_in_service.dart';
-import 'package:sebastian/core/auth/secure_token_store.dart';
-import 'package:sebastian/core/ws/ws_client.dart';
-import 'package:sebastian/features/auth/login_screen.dart';
+import 'package:church_app/core/api/api_client.dart';
+import 'package:church_app/core/auth/auth_controller.dart';
+import 'package:church_app/core/auth/google_sign_in_service.dart';
+import 'package:church_app/core/auth/secure_token_store.dart';
+import 'package:church_app/core/ws/ws_client.dart';
+import 'package:church_app/features/auth/login_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../helpers/fake_api_client.dart';

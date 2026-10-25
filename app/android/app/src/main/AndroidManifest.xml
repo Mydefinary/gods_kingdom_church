@@ -2,7 +2,7 @@
     <!-- 릴리스 빌드에도 네트워크 필요 (debug/profile 매니페스트에만 있던 것을 main으로) -->
     <uses-permission android:name="android.permission.INTERNET"/>
     <application
-        android:label="Famulus"
+        android:label="주의나라교회"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

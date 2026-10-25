@@ -15,12 +15,12 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sebastian/core/api/api_client.dart';
-import 'package:sebastian/core/auth/apple_sign_in_service.dart';
-import 'package:sebastian/core/auth/auth_controller.dart';
-import 'package:sebastian/core/auth/google_sign_in_service.dart';
-import 'package:sebastian/core/auth/kakao_sign_in_service.dart';
-import 'package:sebastian/features/profile/settings_screen.dart';
+import 'package:church_app/core/api/api_client.dart';
+import 'package:church_app/core/auth/apple_sign_in_service.dart';
+import 'package:church_app/core/auth/auth_controller.dart';
+import 'package:church_app/core/auth/google_sign_in_service.dart';
+import 'package:church_app/core/auth/kakao_sign_in_service.dart';
+import 'package:church_app/features/profile/settings_screen.dart';
 
 import '../helpers/fake_api_client.dart';
 import '../helpers/l10n_app.dart';

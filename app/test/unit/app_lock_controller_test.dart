@@ -10,10 +10,10 @@
 // ──────────────────────────────────────────────
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sebastian/core/auth/app_lock_controller.dart';
-import 'package:sebastian/core/auth/app_lock_store.dart';
-import 'package:sebastian/core/auth/biometric_auth.dart';
-import 'package:sebastian/core/auth/secure_token_store.dart';
+import 'package:church_app/core/auth/app_lock_controller.dart';
+import 'package:church_app/core/auth/app_lock_store.dart';
+import 'package:church_app/core/auth/biometric_auth.dart';
+import 'package:church_app/core/auth/secure_token_store.dart';
 
 ProviderContainer _container({
   AppLockStore? store,

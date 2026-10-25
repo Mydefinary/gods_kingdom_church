@@ -10,10 +10,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sebastian/core/auth/auth_controller.dart';
-import 'package:sebastian/core/widgets/timezones.dart';
-import 'package:sebastian/features/auth/login_screen.dart';
-import 'package:sebastian/features/profile/profile_screen.dart';
+import 'package:church_app/core/auth/auth_controller.dart';
+import 'package:church_app/core/widgets/timezones.dart';
+import 'package:church_app/features/auth/login_screen.dart';
+import 'package:church_app/features/profile/profile_screen.dart';
 
 import '../helpers/fake_api_client.dart';
 import '../helpers/l10n_app.dart';

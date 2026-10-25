@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
-import 'package:sebastian/core/theme/krds_theme.dart';
-import 'package:sebastian/features/onboarding/onboarding.dart';
-import 'package:sebastian/l10n/app_localizations.dart';
+import 'package:church_app/core/theme/krds_theme.dart';
+import 'package:church_app/features/onboarding/onboarding.dart';
+import 'package:church_app/l10n/app_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// IMP-01: 첫 진입 온보딩 — 최초 1회만 노출되고, 플래그 설정 후엔 뜨지 않는다.

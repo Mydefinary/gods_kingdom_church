@@ -1,5 +1,5 @@
-name: sebastian
-description: "Famulus — 가족을 위한 AI 비서 메신저"
+name: church_app
+description: "주의나라교회 앱"
 publish_to: 'none'
 version: 0.1.0+1
 

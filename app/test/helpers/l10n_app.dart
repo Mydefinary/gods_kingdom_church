@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:sebastian/l10n/app_localizations.dart';
+import 'package:church_app/l10n/app_localizations.dart';
 
 /// 위젯 테스트용 — AppLocalizations delegate가 등록된 MaterialApp.
 ///

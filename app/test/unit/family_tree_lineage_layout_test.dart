@@ -10,7 +10,7 @@
 //   * 두 모드(couple/lineage)가 동일한 FamilyLayout 구조(노드·부부선·부모자식선) 반환.
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sebastian/features/records/family_tree_layout.dart';
+import 'package:church_app/features/records/family_tree_layout.dart';
 
 const self = 'self';
 const spouse = 'spouse';

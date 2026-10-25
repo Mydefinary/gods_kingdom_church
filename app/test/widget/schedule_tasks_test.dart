@@ -2,13 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
-import 'package:sebastian/core/models/models.dart';
-import 'package:sebastian/features/assistants/assistant_directory_screen.dart';
-import 'package:sebastian/features/billing/billing_screen.dart';
-import 'package:sebastian/features/chat/chat_providers.dart';
-import 'package:sebastian/features/schedule/schedule_providers.dart';
-import 'package:sebastian/features/schedule/schedule_screen.dart';
-import 'package:sebastian/l10n/app_localizations.dart';
+import 'package:church_app/core/models/models.dart';
+import 'package:church_app/features/assistants/assistant_directory_screen.dart';
+import 'package:church_app/features/billing/billing_screen.dart';
+import 'package:church_app/features/chat/chat_providers.dart';
+import 'package:church_app/features/schedule/schedule_providers.dart';
+import 'package:church_app/features/schedule/schedule_screen.dart';
+import 'package:church_app/l10n/app_localizations.dart';
 
 import '../helpers/l10n_app.dart';
 

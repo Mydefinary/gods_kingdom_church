@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sebastian/features/schedule/schedule_providers.dart';
+import 'package:church_app/features/schedule/schedule_providers.dart';
 
 void main() {
   group('formatLocalDateTime', () {

@@ -11,7 +11,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sebastian/features/profile/image_crop_util.dart';
+import 'package:church_app/features/profile/image_crop_util.dart';
 
 /// width×height 단색([color], 기본 파랑) PNG 바이트를 생성.
 Future<Uint8List> _makePng(int width, int height,

@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
-import 'package:sebastian/core/models/models.dart';
-import 'package:sebastian/core/theme/krds_theme.dart';
-import 'package:sebastian/l10n/app_localizations.dart';
-import 'package:sebastian/features/chat/chat_list_screen.dart';
-import 'package:sebastian/features/chat/chat_providers.dart';
+import 'package:church_app/core/models/models.dart';
+import 'package:church_app/core/theme/krds_theme.dart';
+import 'package:church_app/l10n/app_localizations.dart';
+import 'package:church_app/features/chat/chat_list_screen.dart';
+import 'package:church_app/features/chat/chat_providers.dart';
 
 /// IMP-26: '비서' 탭에서 비서 마켓으로 바로 진입할 수 있어야 한다.
 void main() {

@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:qr_flutter/qr_flutter.dart';
-import 'package:sebastian/core/theme/krds_theme.dart';
-import 'package:sebastian/features/contacts/card_edit_screen.dart';
-import 'package:sebastian/features/contacts/profile_card_view.dart';
-import 'package:sebastian/features/contacts/qr_card_screen.dart';
-import 'package:sebastian/features/contacts/qr_providers.dart';
-import 'package:sebastian/l10n/app_localizations.dart';
+import 'package:church_app/core/theme/krds_theme.dart';
+import 'package:church_app/features/contacts/card_edit_screen.dart';
+import 'package:church_app/features/contacts/profile_card_view.dart';
+import 'package:church_app/features/contacts/qr_card_screen.dart';
+import 'package:church_app/features/contacts/qr_providers.dart';
+import 'package:church_app/l10n/app_localizations.dart';
 
 void main() {
   const bigScreen = Size(800, 1400);

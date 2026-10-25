@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sebastian/core/theme/krds_theme.dart';
+import 'package:church_app/core/theme/krds_theme.dart';
 
 void main() {
   group('Krds.light()', () {

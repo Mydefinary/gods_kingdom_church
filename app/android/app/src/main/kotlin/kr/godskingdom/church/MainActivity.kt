@@ -1,4 +1,4 @@
-package com.sebastian.sebastian
+package kr.godskingdom.church
 
 import io.flutter.embedding.android.FlutterActivity
 

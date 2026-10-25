@@ -8,7 +8,7 @@
 //  - 보안 저장소에 이미 있으면 레거시를 덮어쓰지 않음.
 // ──────────────────────────────────────────────
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sebastian/core/auth/secure_token_store.dart';
+import 'package:church_app/core/auth/secure_token_store.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {

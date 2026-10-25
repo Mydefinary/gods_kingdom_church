@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sebastian/core/auth/auth_controller.dart';
-import 'package:sebastian/features/auth/forgot_password_screen.dart';
-import 'package:sebastian/features/auth/reset_password_screen.dart';
-import 'package:sebastian/l10n/app_localizations.dart';
+import 'package:church_app/core/auth/auth_controller.dart';
+import 'package:church_app/features/auth/forgot_password_screen.dart';
+import 'package:church_app/features/auth/reset_password_screen.dart';
+import 'package:church_app/l10n/app_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../helpers/fake_api_client.dart';

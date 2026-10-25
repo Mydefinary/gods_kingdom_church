@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sebastian/core/models/models.dart';
+import 'package:church_app/core/models/models.dart';
 
 void main() {
   group('Sender.fromJson', () {

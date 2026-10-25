@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sebastian/core/theme/krds_theme.dart';
-import 'package:sebastian/features/contacts/dm_request_providers.dart';
-import 'package:sebastian/features/contacts/dm_requests_screen.dart';
-import 'package:sebastian/l10n/app_localizations.dart';
+import 'package:church_app/core/theme/krds_theme.dart';
+import 'package:church_app/features/contacts/dm_request_providers.dart';
+import 'package:church_app/features/contacts/dm_requests_screen.dart';
+import 'package:church_app/l10n/app_localizations.dart';
 
 void main() {
   const bigScreen = Size(800, 1400);

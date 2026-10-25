@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.sebastian.sebastian"
+    namespace = "kr.godskingdom.church"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -16,7 +16,7 @@ android {
 
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.sebastian.sebastian"
+        applicationId = "kr.godskingdom.church" // TODO: PM 확정 전 placeholder
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion

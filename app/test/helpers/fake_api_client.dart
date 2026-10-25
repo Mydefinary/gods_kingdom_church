@@ -1,6 +1,6 @@
 import 'dart:typed_data';
 
-import 'package:sebastian/core/api/api_client.dart';
+import 'package:church_app/core/api/api_client.dart';
 
 /// 테스트용 ApiClient. 경로 → Map 응답 맵을 생성자에서 받아
 /// 실제 HTTP 대신 즉시 반환한다. 미등록 경로는 빈 Map 반환.

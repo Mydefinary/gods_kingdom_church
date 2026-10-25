@@ -2,16 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
-import 'package:sebastian/app/router.dart';
-import 'package:sebastian/core/api/api_client.dart';
-import 'package:sebastian/core/auth/auth_controller.dart';
-import 'package:sebastian/core/theme/krds_theme.dart';
-import 'package:sebastian/l10n/app_localizations.dart';
-import 'package:sebastian/features/assistants/assistant_directory_screen.dart';
-import 'package:sebastian/features/auth/login_screen.dart';
-import 'package:sebastian/features/billing/billing_screen.dart';
-import 'package:sebastian/features/records/family_tree_screen.dart';
-import 'package:sebastian/features/records/records_providers.dart';
+import 'package:church_app/app/router.dart';
+import 'package:church_app/core/api/api_client.dart';
+import 'package:church_app/core/auth/auth_controller.dart';
+import 'package:church_app/core/theme/krds_theme.dart';
+import 'package:church_app/l10n/app_localizations.dart';
+import 'package:church_app/features/assistants/assistant_directory_screen.dart';
+import 'package:church_app/features/auth/login_screen.dart';
+import 'package:church_app/features/billing/billing_screen.dart';
+import 'package:church_app/features/records/family_tree_screen.dart';
+import 'package:church_app/features/records/records_providers.dart';
 
 import '../helpers/fake_api_client.dart';
 
