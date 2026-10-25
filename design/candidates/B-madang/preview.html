@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>주의나라교회 B안 마당</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<style>
+/* 후보 B: 마당. 토큰은 DESIGN.md 2장과 같다. */
+:root{
+  --bg:#FFFFFF; --surface:#FFF5DB; --surface-hover:#FFEDBE; --fg:#1E2430; --muted:#4B5363;
+  --primary:#F2B11B; --primary-hover:#E3A30F; --primary-active:#D19300; --on-primary:#1E2430;
+  --line:#E6DCC4; --accent:#2F69A8; --warning:#A8480A; --error:#B8322A;
+  --pane:#FFFFFF; --pane-2:#FDE7A8;
+  --display:"Gowun Dodum","Pretendard",sans-serif;
+  --sans:"Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;
+  --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px; --s9:96px;
+  --r1:8px; --r2:16px; --r3:28px;
+  --shadow-1:0 2px 0 var(--line);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#171A20; --surface:#232733; --surface-hover:#2B3040; --fg:#F1F2F5; --muted:#B3B9C5;
+    --primary:#F5C24C; --primary-hover:#F7CD69; --primary-active:#E8B43A; --on-primary:#1E2430;
+    --line:#363C4A; --accent:#8EBBEA; --warning:#F5A262; --error:#F28B82;
+    --pane:#2E3444; --pane-2:#5A4A22;
+  }
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;word-break:keep-all;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:1.125rem;line-height:1.7}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:.2em}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 var(--s5)}
+h1,h2{font-family:var(--display);font-weight:400;margin:0;overflow-wrap:break-word;min-width:0}
+
+.top{display:flex;justify-content:space-between;align-items:center;gap:var(--s4);padding:var(--s5) 0}
+.name{font-family:var(--display);font-size:1.25rem;color:var(--fg);text-decoration:none}
+.top nav{display:flex;gap:var(--s5);flex-wrap:wrap}
+.top nav a{color:var(--fg);text-decoration:none;font-weight:600;padding:var(--s2) 0}
+.top nav a:hover{text-decoration:underline}
+
+.hero{min-height:calc(100vh - 96px);display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:var(--s7);align-items:center;padding:var(--s7) 0 var(--s8)}
+.hero h1{font-size:5rem;line-height:1.2}
+.hero .lead{font-size:1.25rem;line-height:1.65;color:var(--muted);margin:var(--s5) 0 var(--s7);max-width:24em}
+.actions{display:flex;gap:var(--s3);flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 32px;border-radius:999px;font-weight:700;font-size:1.125rem;text-decoration:none;transition:background-color 150ms ease-out,transform 120ms ease-out}
+.btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.btn-primary{background:var(--primary);color:var(--on-primary)}
+.btn-primary:hover{background:var(--primary-hover)}
+.btn-primary:active{background:var(--primary-active);transform:translateY(1px)}
+.btn-ghost{background:var(--bg);color:var(--fg);border:2px solid var(--fg)}
+.btn-ghost:hover{background:var(--surface)}
+
+/* 사진 자리: 볕이 드는 둥근 창 */
+.window{margin:0}
+.frame{position:relative;aspect-ratio:4/5;border-radius:var(--r3);background:var(--surface);overflow:hidden}
+.sun{position:absolute;width:44%;aspect-ratio:1;border-radius:50%;background:var(--pane-2);right:-8%;top:-6%}
+.panes{position:absolute;left:14%;right:14%;top:16%;bottom:22%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:10px;border-radius:999px 999px var(--r2) var(--r2);overflow:hidden}
+.panes span{background:var(--pane)}
+
+.sill{position:absolute;left:8%;right:8%;bottom:14%;height:14px;border-radius:999px;background:var(--line)}
+.window figcaption{font-size:1rem;line-height:1.5;color:var(--muted);margin-top:var(--s3)}
+
+section{padding:var(--s9) 0 0}
+.hero + section{padding-top:280px}
+section h2{font-size:2.25rem;line-height:1.3;margin-bottom:var(--s6)}
+
+.tiles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4)}
+.tiles a{display:block;min-height:88px;padding:var(--s5) var(--s6);border-radius:var(--r2);background:var(--surface);box-shadow:var(--shadow-1);color:var(--fg);text-decoration:none;transition:background-color 150ms ease-out}
+.tiles a:hover{background:var(--surface-hover)}
+.tiles a:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:var(--r2)}
+.tiles .t{display:block;font-size:1.4375rem;line-height:1.45;font-weight:700}
+.tiles .d{display:block;color:var(--muted);margin-top:4px}
+
+.table-wrap{border:1px solid var(--line);border-radius:var(--r1);overflow:hidden;max-width:44em}
+table{width:100%;border-collapse:collapse}
+caption{text-align:left;font-size:1rem;color:var(--muted);padding-bottom:var(--s3)}
+th,td{text-align:left;padding:var(--s4) var(--s5)}
+thead th{background:var(--surface);font-weight:700;font-size:1rem}
+tbody th{font-weight:600}
+tbody tr + tr > *{border-top:1px solid var(--line)}
+.tbd{color:var(--warning);font-weight:600}
+
+.band{margin-top:var(--s9);background:var(--surface);border-radius:var(--r3);padding:var(--s8) var(--s7)}
+.band h2{margin-bottom:var(--s4)}
+.addr{font-size:1.4375rem;line-height:1.45;font-weight:700;margin:0 0 var(--s4)}
+.maps{display:flex;gap:var(--s3);flex-wrap:wrap;margin:0 0 var(--s4)}
+.maps .btn{padding:0 24px}
+.note{color:var(--muted);font-size:1rem;margin:0}
+
+footer{padding:var(--s8) 0 var(--s7);font-size:1rem;line-height:1.7;color:var(--muted)}
+footer p{margin:0}
+footer .fname{font-family:var(--display);color:var(--fg);font-size:1.25rem;margin-bottom:var(--s2)}
+
+@media (max-width:960px){
+  .hero{min-height:0;grid-template-columns:minmax(0,1fr);gap:var(--s6);padding-top:var(--s5)}
+  .frame{aspect-ratio:16/10}
+  .panes{left:22%;right:22%}
+}
+@media (max-width:600px){
+  .wrap{padding:0 var(--s4)}
+  .hero h1{font-size:3.25rem}
+  .top nav{gap:var(--s4)}
+  .tiles{grid-template-columns:minmax(0,1fr)}
+  .hero + section{padding-top:340px}
+  .band{padding:var(--s7) var(--s5)}
+  th,td{padding:var(--s3) var(--s4)}
+}
+@media (prefers-reduced-motion: reduce){*{transition-duration:0ms !important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="name" href="#">주의나라교회</a>
+    <nav aria-label="주 메뉴">
+      <a href="#worship">예배 시간</a>
+      <a href="#location">오시는 길</a>
+      <a href="https://app.example.church">교회 앱</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div>
+        <h1>어서 오세요</h1>
+        <p class="lead">주의나라교회는 서른 명 남짓이 예배하는 작은 교회입니다.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://app.example.church/welcome">처음 오셨나요</a>
+          <a class="btn btn-ghost" href="https://app.example.church/bulletin">이번 주 주보</a>
+        </div>
+      </div>
+      <figure class="window">
+        <div class="frame" aria-hidden="true">
+          <span class="sun"></span>
+          <span class="panes"><span></span><span></span><span></span><span></span></span>
+          <span class="sill"></span>
+        </div>
+        <figcaption>사진 자리: 함께 모인 성도 사진(초상권 동의 후 교체)</figcaption>
+      </figure>
+    </div>
+
+    <section aria-labelledby="quick">
+      <h2 id="quick">바로가기</h2>
+      <ul class="tiles">
+        <li><a href="#worship"><span class="t">예배 시간</span><span class="d">모임별 시간과 장소</span></a></li>
+        <li><a href="#location"><span class="t">오시는 길</span><span class="d">광덕동로 99, 6층</span></a></li>
+        <li><a href="https://app.example.church/history"><span class="t">10년의 기록</span><span class="d">2027년 10주년을 앞두고 모으는 사진</span></a></li>
+        <li><a href="https://app.example.church"><span class="t">교회 앱 열기</span><span class="d">교인용 주보, 소식, 기도</span></a></li>
+      </ul>
+    </section>
+
+    <section id="worship" aria-labelledby="worship-h">
+      <h2 id="worship-h">예배 안내</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">모임</th><th scope="col">시간</th><th scope="col">장소</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">주일 예배</th><td class="tbd">확인 중</td><td>6층</td></tr>
+            <tr><th scope="row">학생부 예배</th><td class="tbd">확인 중</td><td>6층</td></tr>
+            <tr><th scope="row">수요 예배</th><td class="tbd">확인 중</td><td>6층</td></tr>
+            <tr><th scope="row">새벽 기도회</th><td class="tbd">확인 중</td><td>6층</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note" style="margin-top:var(--s3)">시간은 확정되면 바로 고칩니다.</p>
+    </section>
+
+    <section id="location" class="band" aria-labelledby="loc-h">
+      <h2 id="loc-h">오시는 길</h2>
+      <p class="addr">경기 안산시 단원구 광덕동로 99 6층</p>
+      <p class="maps">
+        <a class="btn btn-ghost" href="https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%20%EC%95%88%EC%82%B0%EC%8B%9C%20%EB%8B%A8%EC%9B%90%EA%B5%AC%20%EA%B4%91%EB%8D%95%EB%8F%99%EB%A1%9C%2099">네이버 지도</a>
+        <a class="btn btn-ghost" href="https://map.kakao.com/?q=%EA%B2%BD%EA%B8%B0%20%EC%95%88%EC%82%B0%EC%8B%9C%20%EB%8B%A8%EC%9B%90%EA%B5%AC%20%EA%B4%91%EB%8D%95%EB%8F%99%EB%A1%9C%2099">카카오맵</a>
+      </p>
+      <p class="note">주차와 대중교통 안내는 확인 중입니다.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p class="fname">주의나라교회</p>
+    <p>경기 안산시 단원구 광덕동로 99 6층</p>
+    <p>연락처 확인 중</p>
+    <p>&copy; 2026 주의나라교회</p>
+  </footer>
+</div>
+</body>
+</html>

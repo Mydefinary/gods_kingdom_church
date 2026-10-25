@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>디자인 후보 비교</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<style>
+/* 비교용 갤러리. 후보 자체의 디자인이 아니므로 중립 회색만 쓴다. */
+:root{
+  --bg:#EDEEEF; --card:#FFFFFF; --fg:#1A1C1F; --muted:#565B63; --line:#D3D6DA; --link:#1F4D7A;
+  --sans:"Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#141517; --card:#1D1F22; --fg:#ECEDEF; --muted:#A6ABB2; --line:#33363B; --link:#8FB6DE; }
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:1.0625rem;line-height:1.6;word-break:keep-all}
+a{color:var(--link);text-underline-offset:.2em}
+a:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
+.wrap{max-width:1680px;margin:0 auto;padding:40px 24px 64px}
+h1{font-size:2rem;line-height:1.3;margin:0 0 8px}
+.intro{color:var(--muted);margin:0 0 32px;max-width:48em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.head{padding:20px 20px 16px}
+.head h2{font-size:1.375rem;line-height:1.35;margin:0}
+.head p{margin:6px 0 0;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;padding:0;list-style:none}
+.chips li{display:flex;align-items:center;gap:6px;font-size:.875rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.chips span{width:20px;height:20px;border-radius:4px;border:1px solid var(--line)}
+.frame{position:relative;aspect-ratio:4/5;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;background:var(--card)}
+.frame iframe{position:absolute;top:0;left:0;width:250%;height:250%;transform:scale(.4);transform-origin:top left;border:0}
+.foot{padding:14px 20px 18px;display:flex;flex-wrap:wrap;gap:16px;font-size:1rem}
+.foot .type{color:var(--muted);width:100%;margin:0}
+.note{margin-top:32px;color:var(--muted);font-size:.9375rem}
+code{font-size:.9em}
+@media (max-width:1100px){.grid{grid-template-columns:minmax(0,1fr)}.frame{aspect-ratio:3/4}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>주의나라교회 디자인 후보 3안</h1>
+  <p class="intro">같은 랜딩 내용(첫 화면, 바로가기 4개, 예배 안내, 오시는 길, 푸터)을 세 가지 토큰으로 만들었습니다. 각 미리보기는 데스크톱 폭(약 1100px)을 40% 크기로 보여 줍니다. 운영체제를 다크 모드로 바꾸면 다크 토큰도 볼 수 있습니다.</p>
+
+  <div class="grid">
+    <article class="card">
+      <div class="head">
+        <h2>A안 주보</h2>
+        <p>재생지 바탕에 소나무색 잉크 하나, 명조로 읽는 종이 주보.</p>
+        <ul class="chips" aria-label="A안 팔레트">
+          <li><span style="background:#F2F3EE"></span>#F2F3EE</li>
+          <li><span style="background:#1F2622"></span>#1F2622</li>
+          <li><span style="background:#2C5A4A"></span>#2C5A4A</li>
+          <li><span style="background:#C5CBC3"></span>#C5CBC3</li>
+          <li><span style="background:#A23B2A"></span>#A23B2A</li>
+        </ul>
+      </div>
+      <div class="frame"><iframe src="A-jubo/preview.html" title="A안 주보 미리보기" loading="lazy"></iframe></div>
+      <div class="foot">
+        <p class="type">Noto Serif KR + Pretendard</p>
+        <a href="A-jubo/preview.html">미리보기 새 창으로 보기</a>
+        <a href="A-jubo/DESIGN.md">DESIGN.md</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <h2>B안 마당</h2>
+        <p>흰 바탕에 금잔화 노랑 하나, 둥근 고운돋움으로 맞이하는 마당.</p>
+        <ul class="chips" aria-label="B안 팔레트">
+          <li><span style="background:#FFFFFF"></span>#FFFFFF</li>
+          <li><span style="background:#1E2430"></span>#1E2430</li>
+          <li><span style="background:#F2B11B"></span>#F2B11B</li>
+          <li><span style="background:#FFF5DB"></span>#FFF5DB</li>
+          <li><span style="background:#2F69A8"></span>#2F69A8</li>
+        </ul>
+      </div>
+      <div class="frame"><iframe src="B-madang/preview.html" title="B안 마당 미리보기" loading="lazy"></iframe></div>
+      <div class="foot">
+        <p class="type">Gowun Dodum + Pretendard</p>
+        <a href="B-madang/preview.html">미리보기 새 창으로 보기</a>
+        <a href="B-madang/DESIGN.md">DESIGN.md</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <h2>C안 기록</h2>
+        <p>서늘한 흰 바탕에 청색 잉크 하나, 연도별 인화지로 쌓는 10년의 기록.</p>
+        <ul class="chips" aria-label="C안 팔레트">
+          <li><span style="background:#F6F7F5"></span>#F6F7F5</li>
+          <li><span style="background:#17191C"></span>#17191C</li>
+          <li><span style="background:#1F4D7A"></span>#1F4D7A</li>
+          <li><span style="background:#D9DCE0"></span>#D9DCE0</li>
+          <li><span style="background:#A9501C"></span>#A9501C</li>
+        </ul>
+      </div>
+      <div class="frame"><iframe src="C-girok/preview.html" title="C안 기록 미리보기" loading="lazy"></iframe></div>
+      <div class="foot">
+        <p class="type">IBM Plex Sans KR</p>
+        <a href="C-girok/preview.html">미리보기 새 창으로 보기</a>
+        <a href="C-girok/DESIGN.md">DESIGN.md</a>
+      </div>
+    </article>
+  </div>
+
+  <p class="note">팔레트 칩 순서: 배경, 전경, 주색, 보조, 강조. 비교표와 추천안은 <a href="README.md">README.md</a>에 있습니다. 브라우저가 파일 iframe을 막으면 이 폴더에서 <code>python -m http.server 8770</code>을 실행한 뒤 <code>http://localhost:8770/</code>을 여세요.</p>
+</div>
+</body>
+</html>
