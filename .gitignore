@@ -29,3 +29,4 @@ media/**
 !media/.gitkeep
 landing/node_modules/
 .claude/worktrees/
+.wrangler/
