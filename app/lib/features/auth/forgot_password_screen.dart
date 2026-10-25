@@ -95,7 +95,7 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
           Center(
             child: CloudflareTurnstile(
               siteKey: AppConfig.turnstileSiteKey,
-              baseUrl: 'https://makingax.com/',
+              baseUrl: AppConfig.turnstileBaseUrl,
               onTokenReceived: (token) =>
                   setState(() => _turnstileToken = token),
               onTokenExpired: () => setState(() => _turnstileToken = null),

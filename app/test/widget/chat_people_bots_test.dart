@@ -114,14 +114,14 @@ void main() {
         ],
         child: L10nApp(
           // 라우터로 받은 정적 title이 옛 이름이어도 헤더는 최신 conv.title을 우선해야 한다.
-          home: const ChatRoomScreen(conversationId: 'c-bot', title: '세바스찬'),
+          home: const ChatRoomScreen(conversationId: 'c-bot', title: '도우미'),
         ),
       ),
     );
     await tester.pumpAndSettle();
 
     expect(find.text('나만의 건강 비서'), findsOneWidget);
-    expect(find.text('세바스찬'), findsNothing);
+    expect(find.text('도우미'), findsNothing);
   });
 }
 

@@ -444,7 +444,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     Center(
                       child: CloudflareTurnstile(
                         siteKey: AppConfig.turnstileSiteKey,
-                        baseUrl: 'https://makingax.com/',
+                        baseUrl: AppConfig.turnstileBaseUrl,
                         controller: _turnstileController,
                         onTokenReceived: (token) =>
                             setState(() => _turnstileToken = token),

@@ -124,7 +124,7 @@ class AppLockController extends Notifier<AppLockState> {
   Future<bool> tryBiometricUnlock() async {
     if (!state.shouldGate || !state.biometricEnabled) return false;
     if (!await _bio.isAvailable()) return false;
-    final ok = await _bio.authenticate(reason: 'Famulus 잠금 해제');
+    final ok = await _bio.authenticate(reason: '주의나라교회 잠금 해제');
     if (ok) state = state.copyWith(locked: false);
     return ok;
   }

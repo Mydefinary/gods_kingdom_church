@@ -92,9 +92,9 @@ BEGIN
             VALUE "CompanyName", "kr.godskingdom" "\0"
             VALUE "FileDescription", "church_app" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
-            VALUE "InternalName", "sebastian" "\0"
+            VALUE "InternalName", "church_app" "\0"
             VALUE "LegalCopyright", "Copyright (C) 2026 kr.godskingdom. All rights reserved." "\0"
-            VALUE "OriginalFilename", "sebastian.exe" "\0"
+            VALUE "OriginalFilename", "church_app.exe" "\0"
             VALUE "ProductName", "church_app" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END

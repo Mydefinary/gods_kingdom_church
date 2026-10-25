@@ -40,17 +40,17 @@ void main() {
           AppConfig.kakaoJsKey.isNotEmpty ? AppConfig.kakaoJsKey : null,
     );
   }
-  runApp(const ProviderScope(child: SebastianApp()));
+  runApp(const ProviderScope(child: ChurchApp()));
 }
 
-class SebastianApp extends ConsumerStatefulWidget {
-  const SebastianApp({super.key});
+class ChurchApp extends ConsumerStatefulWidget {
+  const ChurchApp({super.key});
 
   @override
-  ConsumerState<SebastianApp> createState() => _SebastianAppState();
+  ConsumerState<ChurchApp> createState() => _ChurchAppState();
 }
 
-class _SebastianAppState extends ConsumerState<SebastianApp> with WidgetsBindingObserver {
+class _ChurchAppState extends ConsumerState<ChurchApp> with WidgetsBindingObserver {
   @override
   void initState() {
     super.initState();

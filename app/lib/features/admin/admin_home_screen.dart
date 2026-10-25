@@ -44,7 +44,7 @@ class AdminHomeScreen extends ConsumerWidget {
           const Divider(),
           // 세바스찬에서 가져온 AI 도우미 템플릿 관리(Phase 3 AI 행정 도우미 때 재검토).
           if (access.has(Role.sysadmin))
-            item(Icons.smart_toy_outlined, 'AI 도우미 템플릿', '세바스찬 비서 템플릿 관리(후속 재검토)',
+            item(Icons.smart_toy_outlined, 'AI 도우미 템플릿', 'AI 행정 도우미 템플릿(Phase 3 재검토)',
                 onTap: () => context.push('/admin/templates')),
         ],
       ),

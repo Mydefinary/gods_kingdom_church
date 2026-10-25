@@ -74,10 +74,10 @@ void main() {
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.resetPhysicalSize);
 
-    await tester.pumpWidget(buildWidget(notes: [], title: '세바스찬'));
+    await tester.pumpWidget(buildWidget(notes: [], title: '도우미'));
     await tester.pumpAndSettle();
 
-    expect(find.text('세바스찬 · 노트'), findsOneWidget);
+    expect(find.text('도우미 · 노트'), findsOneWidget);
   });
 
   testWidgets('ExpansionTile 렌더 — 노트 아이콘 표시', (tester) async {

@@ -12,7 +12,7 @@ void main() {
   final fakeTemplates = [
     {
       'key': 'main',
-      'name': '세바스찬',
+      'name': '도우미',
       'emoji': '🤵',
       'description': '메인',
       'category': 'general',
@@ -77,7 +77,7 @@ void main() {
 
   testWidgets('운영자는 미게시 포함 전체 템플릿과 상태 칩을 본다', (tester) async {
     await pump(tester, build(isAdmin: true));
-    expect(find.text('세바스찬'), findsOneWidget);
+    expect(find.text('도우미'), findsOneWidget);
     expect(find.text('금융 비서'), findsOneWidget);
     // 게시 상태 칩
     expect(find.text('게시됨'), findsOneWidget); // main

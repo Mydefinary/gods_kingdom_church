@@ -19,7 +19,7 @@ void main() {
       final s = Sender.fromJson({
         'id': 'bot-1',
         'kind': 'bot',
-        'nickname': '세바스찬',
+        'nickname': '도우미',
       });
       expect(s.isBot, true);
     });

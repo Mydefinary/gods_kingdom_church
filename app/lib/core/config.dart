@@ -1,12 +1,21 @@
 /// 서버 주소: 빌드 시 --dart-define=API_BASE=... 로 교체 가능.
+/// 기본값은 이 프로젝트의 로컬 API 포트 8900(PRD 10.2, 세바스찬 8800과 충돌 금지).
+/// WebSocket 주소([wsBase])는 같은 호스트에서 http→ws로 바꿔 만든다(경로는 세바스찬과 동일).
 class AppConfig {
   static const apiBase = String.fromEnvironment(
     'API_BASE',
-    defaultValue: 'http://127.0.0.1:8800',
+    defaultValue: 'http://127.0.0.1:8900',
   );
 
   /// Cloudflare Turnstile 공개 site key. 공개값이라 default 가능.
   /// 빈 문자열이면 가입/재설정 화면에서 위젯을 렌더하지 않음(graceful).
+  /// Turnstile 위젯이 도메인 검증에 쓰는 기준 URL(사이트 키에 등록한 호스트와 같아야 함).
+  /// TODO_REPLACE: 교회 도메인 확정 후 --dart-define=TURNSTILE_BASE_URL=https://app.<도메인>/
+  static const turnstileBaseUrl = String.fromEnvironment(
+    'TURNSTILE_BASE_URL',
+    defaultValue: 'http://localhost/',
+  );
+
   static const turnstileSiteKey = String.fromEnvironment(
     'TURNSTILE_SITE_KEY',
     defaultValue: '', // TODO_REPLACE: 교회용 Turnstile site key(--dart-define)

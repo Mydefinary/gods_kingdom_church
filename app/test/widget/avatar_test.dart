@@ -72,7 +72,7 @@ void main() {
       MaterialApp(
         theme: Krds.light(),
         home: const Scaffold(
-          body: Center(child: Avatar(name: '세바스찬', isBot: true)),
+          body: Center(child: Avatar(name: '도우미', isBot: true)),
         ),
       ),
     );

@@ -335,7 +335,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                 trailing: const Icon(Icons.chevron_right),
                 onTap: () => showLicensePage(
                   context: context,
-                  applicationName: 'Famulus',
+                  applicationName: '주의나라교회',
                   applicationVersion: '1.0.0',
                   applicationLegalese: l10n.licenseKrdsAttribution,
                 ),
