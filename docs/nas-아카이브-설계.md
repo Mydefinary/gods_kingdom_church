@@ -30,8 +30,8 @@
 
 | 제약 / 사실 | 설계 결정 |
 |---|---|
-| DS218은 ARM(Realtek RTD1296), RAM 2GB | 가벼운 작업만 NAS에서 수행 |
-| Docker 패키지는 설치돼 있으나(2026-10-25 확인) 메모리 2GB·ARM CPU라 교회 앱 서버(FastAPI+PostgreSQL+Redis+Ollama)를 올리기엔 부족 | NAS는 **저장, 아카이브, 백업 전용**. 앱 서버는 Mac mini에서 구동 |
+| DS218은 ARM(Realtek RTD1296), RAM 10GB(기본 2GB+증설 8GB, Docker 사용량 1.37GB/10GB·CPU 8%, 2026-10-25 확인) | 가벼운 작업만 NAS에서 수행 |
+| Docker 패키지는 설치돼 있으나(2026-10-25 확인) NAS가 간헐적으로 꺼져 상시 호스트로 부적합, ARM CPU라 Ollama Gemma 4 12B 등 AI 워커 불가·x86/arm64 이미지 호환·DSM Docker 업데이트 지연 위험, 3-2-1 원칙상 서버(정본)와 백업 저장소 분리 필요 | NAS는 **저장, 아카이브, 백업 전용**. 앱 서버는 Mac mini에서 구동. RAM 10GB·Docker 가용이므로 후속에 Uptime Kuma 2차 인스턴스나 읽기 전용 미러 같은 보조 역할은 검토 가능 |
 | RAID1은 디스크 고장 대비일 뿐 백업이 아님 (삭제, 랜섬웨어, 화재에 무방비) | 3-2-1 원칙 적용 (6장 참조) |
 | NAS가 가끔 꺼짐 | 홈페이지·앱이 NAS에 의존하지 않는 구조로 설계 (NAS는 보관소, 서비스는 서버 스토리지가 담당. 5장 참조) |
 

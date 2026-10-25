@@ -30,7 +30,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - 로그인: Kakao·Google·Apple 소셜 로그인(iOS는 Apple 필수) + 관리자 승인 큐(pending/approved/rejected). 승인 전에는 방문자 권한.
 - 웹 비로그인은 공개 메뉴 5개(교회 소개 / 10년의 기록 / 예배와 말씀 / 공동체 / 소식), 로그인 후 "교인 공간". 앱은 로그인 게이트이고 승인 교인만 탭 5개. 메신저는 앱 전용. 권한은 서버가 최종 판단한다.
 - 백엔드: `C:\개발\세바스찬`(Famulus) 포크 — FastAPI + PostgreSQL 16(pgvector) + Redis, API+워커 2프로세스, 모듈러 모놀리스. 앱: 세바스찬 Flutter 앱 포크. AI: Ollama Gemma 4 12B 기본 + Claude API 폴백(제공자 추상화).
-- NAS(Synology DS218, ARM, RAM 2GB; Docker 패키지는 설치돼 있으나 앱 서버를 올리기엔 부족)는 **저장·백업 전용**. 정본은 서버 스토리지+DB, NAS는 워커가 미러링하는 사본. NAS 외부 접속(DSM 웹)은 유지하되 통제한다. 초기 자료는 외장하드로 받아 일괄 적재.
+- NAS(Synology DS218, ARM, RAM 10GB[기본 2GB+증설 8GB]; Docker 패키지 설치됨)는 **저장·백업 전용**. 근거: (a) 간헐적으로 꺼져 상시 서비스 호스트로 부적합, (b) ARM CPU(RTD1296)라 Ollama Gemma 4 12B 등 AI 워커 불가·x86/arm64 이미지 호환·DSM Docker 패키지 업데이트 지연 위험, (c) 3-2-1 백업 원칙상 서버(정본)와 백업 저장소 분리. RAM 10GB·Docker 가용이므로 후속에 Uptime Kuma 2차 인스턴스나 읽기 전용 미러 같은 보조 역할은 검토 가능하다. 정본은 서버 스토리지+DB, NAS는 워커가 미러링하는 사본. NAS 외부 접속(DSM 웹)은 유지하되 통제한다. 초기 자료는 외장하드로 받아 일괄 적재.
 - 모니터링 필수: Uptime Kuma + 외부 모니터, Telegram·Slack 알림.
 
 ## 4. 아키텍처 큰 그림
