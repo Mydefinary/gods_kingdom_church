@@ -1,0 +1,24 @@
+# Cloudflare Tunnel 설정 예시 (구조만). 실제 값은 infra/cloudflared/config.yml 로 복사해 채운다(git 제외).
+#
+# 토큰 방식(권장): TUNNEL_TOKEN 환경변수 + Cloudflare 대시보드의 Public Hostname 설정만으로 동작하며
+#   이 파일이 필요 없다. 아래는 파일 방식 또는 대시보드 설정 시 참고용 구조다.
+# 터널 ID·credentials·토큰·실제 도메인은 커밋 금지.
+#
+# cloudflared 를 컨테이너로 돌리면 127.0.0.1 은 컨테이너 자신이다.
+#   그 경우 service 를 http://host.docker.internal:<포트> 로 바꾼다.
+#   호스트에서 직접 실행(launchd)하면 아래 127.0.0.1 그대로 사용.
+
+tunnel: <TUNNEL_ID>
+credentials-file: <CREDENTIALS_JSON_PATH>
+
+ingress:
+  # API (REST + WebSocket). 앱은 Access 를 거칠 수 없으므로 API 경로는 Access 예외 + 자체 JWT.
+  - hostname: api.<도메인>
+    service: http://127.0.0.1:8900
+
+  # Uptime Kuma 상태 페이지. Cloudflare Access(이메일 OTP 등)로 반드시 보호 권장.
+  - hostname: status.<도메인>
+    service: http://127.0.0.1:3901
+
+  # 나머지는 404
+  - service: http_status:404
