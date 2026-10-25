@@ -1,0 +1,63 @@
+name: sebastian
+description: "Famulus — 가족을 위한 AI 비서 메신저"
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.12.1
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  flutter_web_plugins:
+    sdk: flutter
+  cloudflare_turnstile: ^3.7.1
+  # 기기 로컬 캘린더(iOS EventKit / Android Calendar) 읽기 — BL-24(로컬만).
+  # 웹 미지원이라 호출은 kIsWeb 가드 + 추상화(DeviceCalendarSource)로 격리.
+  device_calendar: ^4.3.3
+  flutter_riverpod: ^3.3.2
+  go_router: ^17.3.0
+  http: ^1.6.0
+  http_parser: ^4.1.2  # multipart 업로드 Content-Type(MediaType) 지정용
+  image_picker: ^1.1.2
+  image_picker_for_web: ^3.0.6
+  intl: ^0.20.2
+  flutter_secure_storage: ^9.2.4
+  google_sign_in: ^7.0.0
+  # 웹 GIS 렌더 버튼(web_only.renderButton) 직접 사용 — google_sign_in의
+  # 웹 페더레이션 구현. 조건부 import로 웹에서만 참조한다.
+  google_sign_in_web: ^1.1.0
+  sign_in_with_apple: ^7.0.1
+  kakao_flutter_sdk_user: ^1.9.7
+  local_auth: ^2.3.0
+  crypto: ^3.0.6
+  mobile_scanner: ^7.1.2
+  qr_flutter: ^4.1.0
+  share_handler: ^0.0.25
+  flutter_local_notifications: ^17.2.3
+  shared_preferences: ^2.5.5
+  table_calendar: ^3.1.2
+  # Google 캘린더 OAuth 동의 URL을 외부 브라우저로 여는 데 사용(LaunchMode.externalApplication).
+  url_launcher: ^6.3.2
+  uuid: ^4.5.3
+  web_socket_channel: ^3.0.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  # 위젯 테스트에서 갤러리 선택(ImagePickerPlatform)을 모킹하기 위해 직접 의존.
+  image_picker_platform_interface: ^2.11.1
+
+flutter:
+  uses-material-design: true
+  # ARB → AppLocalizations 코드 자동 생성(flutter gen-l10n). l10n.yaml 설정 사용.
+  generate: true
+  assets:
+    - assets/licenses/
+  fonts:
+    - family: Pretendard
+      fonts:
+        - asset: assets/fonts/PretendardVariable.ttf

@@ -1,0 +1,39 @@
+# Cloudflare Pages 캐시·보안 헤더 설정
+# 재배포 후 브라우저가 옛 빌드를 캐시하는 문제 방지:
+#   - 엔트리/부트스트랩/메인JS/매니페스트/서비스워커 → no-cache(재검증)
+#   - 해시된 정적 에셋(assets/, canvaskit/) → immutable(장기 캐시, 성능 유지)
+# Flutter 웹은 플러그인이 동일 출처 iframe 을 쓸 수 있어 DENY 대신 SAMEORIGIN.
+# 검색 노출은 비목표(PRD FR-WEB-08) → X-Robots-Tag noindex.
+
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Robots-Tag: noindex
+
+/index.html
+  Cache-Control: no-cache
+
+/flutter_bootstrap.js
+  Cache-Control: no-cache
+
+/main.dart.js
+  Cache-Control: no-cache
+
+/flutter.js
+  Cache-Control: no-cache
+
+/flutter_service_worker.js
+  Cache-Control: no-cache
+
+/manifest.json
+  Cache-Control: no-cache
+
+/version.json
+  Cache-Control: no-cache
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/canvaskit/*
+  Cache-Control: public, max-age=31536000, immutable
