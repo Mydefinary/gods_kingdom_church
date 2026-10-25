@@ -10,9 +10,7 @@ import '../../core/auth/google_sign_in_service.dart';
 import '../../core/auth/kakao_sign_in_service.dart';
 import '../../core/i18n/locale_controller.dart';
 import '../admin/admin_providers.dart';
-import '../contacts/dm_request_providers.dart';
 import '../onboarding/onboarding.dart';
-import '../schedule/google_calendar_tile.dart';
 import 'language_picker.dart';
 
 /// 설정 화면 — 프로필(내 정보)에서 분리한 앱 설정 모음.
@@ -39,17 +37,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   Future<void> _setAllowAllDm(bool value) async {
     try {
       await ref.read(apiClientProvider).patch('/me', {'allow_all_dm': value});
-      ref.invalidate(meProvider);
-    } catch (e) {
-      if (mounted) _snack(context.l10n.profileSettingsSaveFailed('$e'));
-    }
-  }
-
-  /// 봇 발화 이모지 사용 정도(BL-43) — 'minimal'/'balanced'/'rich'.
-  /// Family 등급 이상에서만 변경 가능(서버가 게이트, 앱은 UI로 잠금).
-  Future<void> _setEmojiLevel(String value) async {
-    try {
-      await ref.read(apiClientProvider).patch('/me', {'emoji_level': value});
       ref.invalidate(meProvider);
     } catch (e) {
       if (mounted) _snack(context.l10n.profileSettingsSaveFailed('$e'));
@@ -271,20 +258,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         data: (d) {
           final nickname = (d['nickname'] as String?) ?? '';
           final allowAllDm = d['allow_all_dm'] == true;
-          // 봇 발화 이모지 사용 정도(BL-43). Family 등급 이상만 변경 가능.
-          final emojiLevel = d['emoji_level'] as String? ?? 'minimal';
-          final plan = d['plan'] as String? ?? 'free';
-          const familyOrAbove = {'family', 'clan', 'house', 'enterprise'};
-          final emojiUnlocked = familyOrAbove.contains(plan);
           return ListView(
             children: [
-              ListTile(
-                leading: const Icon(Icons.monitor_heart_outlined),
-                title: Text(l10n.profileMonitoringTitle),
-                subtitle: Text(l10n.profileMonitoringSubtitle),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: () => context.push('/me/dashboard'),
-              ),
               // 운영자에게만 노출 — 비서 템플릿 제작·게시 어드민(BL-16).
               if (ref.watch(isAdminProvider))
                 ListTile(
@@ -303,78 +278,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                 onChanged: _setAllowAllDm,
               ),
               const Divider(),
-              // 봇 발화 이모지 사용 정도(BL-43) — Family 이상만 변경 가능.
-              ListTile(
-                leading: const Icon(Icons.emoji_emotions_outlined),
-                title: Text(l10n.profileEmojiLevelTitle),
-                subtitle: Text(l10n.profileEmojiLevelSubtitle),
-              ),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
-                child: SegmentedButton<String>(
-                  segments: [
-                    ButtonSegment(
-                      value: 'minimal',
-                      label: Text(l10n.profileEmojiLevelMinimal),
-                    ),
-                    ButtonSegment(
-                      value: 'balanced',
-                      label: Text(l10n.profileEmojiLevelBalanced),
-                    ),
-                    ButtonSegment(
-                      value: 'rich',
-                      label: Text(l10n.profileEmojiLevelRich),
-                    ),
-                  ],
-                  selected: {
-                    // 잠금 상태에서는 항상 minimal로 표시.
-                    emojiUnlocked && {'minimal', 'balanced', 'rich'}.contains(emojiLevel)
-                        ? emojiLevel
-                        : 'minimal'
-                  },
-                  // Family 미만이면 비활성(선택 콜백 null).
-                  onSelectionChanged: emojiUnlocked
-                      ? (sel) => _setEmojiLevel(sel.first)
-                      : null,
-                ),
-              ),
-              // 잠금 안내 — Family 미만이면 업그레이드 유도 카드.
-              if (!emojiUnlocked)
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(12, 0, 12, 4),
-                  child: Card(
-                    color: Theme.of(context).colorScheme.secondaryContainer,
-                    child: ListTile(
-                      leading: const Icon(Icons.lock_outline),
-                      title: Text(l10n.profileEmojiLevelLocked),
-                      trailing: const Icon(Icons.chevron_right),
-                      onTap: () => context.push('/billing'),
-                    ),
-                  ),
-                ),
-              const Divider(),
-              Consumer(builder: (context, ref, _) {
-                final count = ref.watch(incomingRequestCountProvider);
-                final n = count.maybeWhen(data: (v) => v, orElse: () => 0);
-                return ListTile(
-                  leading: const Icon(Icons.mark_email_unread_outlined),
-                  title: Text(l10n.profileDmRequestTitle),
-                  subtitle: Text(n > 0
-                      ? l10n.profileDmRequestCount(n)
-                      : l10n.profileDmRequestManage),
-                  trailing: n > 0
-                      ? Badge(label: Text('$n'))
-                      : const Icon(Icons.chevron_right),
-                  onTap: () => context.push('/dm-requests'),
-                );
-              }),
-              ListTile(
-                leading: const Icon(Icons.qr_code_2),
-                title: Text(l10n.profileQrTitle),
-                subtitle: Text(l10n.profileQrSubtitle),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: () => context.push('/qr'),
-              ),
               ListTile(
                 leading: const Icon(Icons.block),
                 title: Text(l10n.profileBlocksTitle),
@@ -411,18 +314,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                 trailing: const Icon(Icons.chevron_right),
                 onTap: () => showLanguagePicker(context),
               ),
-              const Divider(),
-              // 캘린더 — Google 캘린더 연결(유료 게이트는 서버 status.allowed로 판정).
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
-                child: Text(
-                  l10n.calendarSectionTitle,
-                  style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                        color: Theme.of(context).colorScheme.onSurfaceVariant,
-                      ),
-                ),
-              ),
-              const GoogleCalendarTile(),
               const Divider(),
               // 약관 — 이용약관·개인정보처리방침 전문(BL-39/IMP-47).
               ListTile(

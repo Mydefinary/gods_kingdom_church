@@ -111,14 +111,9 @@ class _ChatListScreenState extends ConsumerState<ChatListScreen> {
   Widget build(BuildContext context) {
     final conversations = ref.watch(conversationsProvider);
 
+    // TODO(church): 새 대화 시작 FAB는 세바스찬 contacts(연락처·QR) 기반이라 제거했다.
+    // 교인 명부(members)·조 편성 기반 대화 생성(FR-MSG-01·02)으로 대체 예정.
     return Scaffold(
-      floatingActionButton: _showArchived
-          ? null
-          : FloatingActionButton(
-              tooltip: context.l10n.chatListNewChat,
-              onPressed: () => context.push('/new-chat'),
-              child: const Icon(Icons.add_comment_outlined),
-            ),
       appBar: AppBar(
         title: Text(_showArchived
             ? context.l10n.chatListArchived
@@ -134,29 +129,12 @@ class _ChatListScreenState extends ConsumerState<ChatListScreen> {
               )
             : null,
         actions: [
-          // '비서' 탭에서는 비서 마켓(추가)으로 바로 들어가는 동선을 강조한다(IMP-26).
-          if (!_showArchived && _filter == ChatListMode.bots)
-            IconButton(
-              tooltip: context.l10n.chatListBotAddMarket,
-              icon: const Icon(Icons.add_business_outlined),
-              onPressed: () => context.push('/assistants/market'),
-            ),
-          IconButton(
-            tooltip: context.l10n.chatListBotDirectory,
-            icon: const Icon(Icons.smart_toy_outlined),
-            onPressed: () => context.push('/assistants'),
-          ),
           if (widget.mode != ChatListMode.bots)
             IconButton(
               tooltip: context.l10n.chatListMyProfile,
               icon: const Icon(Icons.account_circle_outlined),
               onPressed: () => context.go('/profile'),
             ),
-          IconButton(
-            tooltip: context.l10n.chatListRecordsHub,
-            icon: const Icon(Icons.folder_shared_outlined),
-            onPressed: () => context.go('/records'),
-          ),
         ],
       ),
       body: Column(
@@ -236,15 +214,6 @@ class _ChatListScreenState extends ConsumerState<ChatListScreen> {
                     padding: const EdgeInsets.fromLTRB(24, 80, 24, 16),
                     child: Center(child: Text(_emptyMessage(context), textAlign: TextAlign.center)),
                   ),
-                  // 비서 탭 빈 상태: 비서 마켓 진입 CTA(IMP-26).
-                  if (!_showArchived && _filter == ChatListMode.bots)
-                    Center(
-                      child: FilledButton.icon(
-                        icon: const Icon(Icons.storefront_outlined),
-                        label: Text(context.l10n.chatListMarketBrowse),
-                        onPressed: () => context.push('/assistants/market'),
-                      ),
-                    ),
                 ],
               ),
             );

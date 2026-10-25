@@ -224,9 +224,6 @@ class _ChatRoomScreenState extends ConsumerState<ChatRoomScreen> {
           );
       return;
     }
-    if (action.kind == 'deeplink' && (action.uri ?? '').startsWith('sebastian://records')) {
-      context.go('/records');
-    }
   }
 
   Conversation? get _conv => ref.watch(conversationsProvider).value?.cast<Conversation?>().firstWhere(

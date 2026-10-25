@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../core/i18n/locale_controller.dart';
@@ -7,10 +6,7 @@ import '../../core/i18n/locale_controller.dart';
 /// 첫 진입 온보딩(IMP-01).
 ///
 /// 최초 1회만(SharedPreferences `onboarding_seen_v1`) 가벼운 인트로 카드를
-/// 보여주고, 핵심 사용법 3가지를 안내한다:
-///   ① 사람과의 채팅과 비서와의 채팅이 '비서' 탭으로 분리돼 있다는 점
-///   ② 비서에게 무엇을 시킬 수 있는지(기록·요약·일정 등)
-///   ③ 비서 마켓에서 새 비서를 추가할 수 있다는 점(IMP-26)
+/// 보여주고, 교인 앱의 핵심 탭 3가지(메신저·기도·조 모임)를 안내한다.
 ///
 /// 다시보기는 [showOnboarding]을 직접 호출하면 된다(설정 등에서 연결 가능).
 const onboardingSeenKey = 'onboarding_seen_v1';
@@ -48,9 +44,9 @@ class _OnboardingPage {
 
 /// 페이지 아이콘은 로케일 무관(const). title/body는 build 시점에 l10n으로 해석.
 const _pageIcons = <IconData>[
-  Icons.smart_toy_outlined,
-  Icons.checklist_rtl_outlined,
-  Icons.storefront_outlined,
+  Icons.chat_bubble_outline,
+  Icons.volunteer_activism_outlined,
+  Icons.groups_outlined,
 ];
 
 List<_OnboardingPage> _buildPages(BuildContext context) {
@@ -102,14 +98,6 @@ class _OnboardingDialogState extends State<_OnboardingDialog> {
       duration: const Duration(milliseconds: 250),
       curve: Curves.easeOut,
     );
-  }
-
-  /// "비서 추가하러 가기" — 온보딩을 닫고 비서 마켓으로 이동(IMP-26 동선과 연결).
-  /// 팝 이후 이 위젯의 context는 비활성화되므로 라우터를 미리 잡아 사용한다.
-  void _goMarket() {
-    final router = GoRouter.of(context);
-    Navigator.of(context).pop();
-    router.go('/assistants/market');
   }
 
   @override
@@ -184,12 +172,6 @@ class _OnboardingDialogState extends State<_OnboardingDialog> {
                     child: Text(context.l10n.onboardingSkip),
                   ),
                   const Spacer(),
-                  // 마지막 장에서는 비서 마켓으로 바로 진입하는 보조 동선 제공.
-                  if (_isLast)
-                    TextButton(
-                      onPressed: _goMarket,
-                      child: Text(context.l10n.onboardingAddAssistant),
-                    ),
                   FilledButton(
                     onPressed: _next,
                     child: Text(_isLast

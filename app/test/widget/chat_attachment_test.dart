@@ -127,7 +127,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('첨부는 유료 기능이에요'), findsOneWidget);
-    expect(find.text('요금제 보기'), findsOneWidget);
+    expect(find.text('요금제 보기'), findsNothing);
   });
 
   testWidgets('413 응답 → 저장 공간 부족 안내 다이얼로그', (tester) async {

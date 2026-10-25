@@ -34,9 +34,9 @@
 		<string>kakaolink</string>
 	</array>
 	<key>NSCameraUsageDescription</key>
-	<string>QR 코드를 스캔해 연락처를 추가하기 위해 카메라 접근이 필요합니다.</string>
+	<string>프로필·대화 사진을 촬영하기 위해 카메라 접근이 필요합니다.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>프로필·비서·가계도 구성원 사진을 선택하기 위해 사진 라이브러리 접근이 필요합니다.</string>
+	<string>프로필·대화에 첨부할 사진을 선택하기 위해 사진 라이브러리 접근이 필요합니다.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>편집한 사진을 사진 라이브러리에 저장하기 위해 접근이 필요합니다.</string>
 	<key>CFBundleDevelopmentRegion</key>

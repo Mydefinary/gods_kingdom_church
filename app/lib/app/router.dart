@@ -4,40 +4,20 @@ import 'package:go_router/go_router.dart';
 
 import '../core/auth/auth_controller.dart';
 import '../features/admin/admin_templates_screen.dart';
-import '../features/assistants/assistant_directory_screen.dart';
-import '../features/assistants/assistant_market_screen.dart';
-import '../features/assistants/assistant_settings_screen.dart';
-import '../features/assistants/connections_screen.dart';
 import '../features/auth/app_lock_settings_screen.dart';
 import '../features/auth/forgot_password_screen.dart';
 import '../features/auth/login_screen.dart';
 import '../features/auth/reset_password_screen.dart';
-import '../features/billing/billing_screen.dart';
 import '../features/chat/chat_list_screen.dart';
 import '../features/chat/chat_room_screen.dart';
+import '../features/chat/group_members_screen.dart';
 import '../features/chat/message_search_screen.dart';
 import '../features/chat/notes_screen.dart';
-import '../features/contacts/card_edit_screen.dart';
-import '../features/contacts/dm_requests_screen.dart';
-import '../features/contacts/group_members_screen.dart';
-import '../features/contacts/group_create_screen.dart';
-import '../features/contacts/new_chat_screen.dart';
-import '../features/contacts/qr_card_screen.dart';
-import '../features/dashboard/dashboard_screen.dart';
-import '../features/home/home_dashboard_screen.dart';
+import '../features/home/home_screen.dart';
 import '../features/legal/legal_screen.dart';
 import '../features/profile/blocks_screen.dart';
 import '../features/profile/profile_screen.dart';
 import '../features/profile/settings_screen.dart';
-import '../features/records/family_screen.dart';
-import '../features/records/family_share_screen.dart';
-import '../features/records/family_tree_screen.dart';
-import '../features/records/health_screen.dart';
-import '../features/records/records_hub_screen.dart';
-import '../features/records/vehicles_screen.dart';
-import '../features/schedule/calendar_screen.dart';
-import '../features/schedule/schedule_screen.dart';
-import '../features/schedule/standing_tasks_screen.dart';
 import 'root_nav.dart';
 import 'shell.dart';
 
@@ -76,9 +56,6 @@ final _rootNavKey = GlobalKey<NavigatorState>();
 // 사람 채팅 탭 브랜치의 Navigator 키 — 채팅방/새 대화 등 세부 화면을
 // 이 Navigator에 push하여 하단 NavigationBar를 유지한다.
 final _chatNavKey = GlobalKey<NavigatorState>();
-// 비서 채팅 탭 브랜치의 Navigator 키 — 비서 디렉터리/마켓/연결/설정 화면을
-// 이 Navigator에 push하여 하단 NavigationBar를 유지한다.
-final _assistantNavKey = GlobalKey<NavigatorState>();
 
 final routerProvider = Provider<GoRouter>((ref) {
   final refresh = _AuthRefresh(ref);
@@ -164,7 +141,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           StatefulShellBranch(routes: [
             GoRoute(
               path: '/home',
-              builder: (_, _) => const HomeDashboardScreen(),
+              builder: (_, _) => const HomeScreen(),
             ),
           ]),
           // 사람 채팅 탭 — dm·group 대화 목록(!isBotDm). 채팅방·새 대화 등
@@ -175,107 +152,8 @@ final routerProvider = Provider<GoRouter>((ref) {
               path: '/chat',
               builder: (_, _) => const HomeShell(mode: ChatListMode.people),
             ),
-            GoRoute(
-              path: '/new-chat',
-              builder: (_, _) => const NewChatScreen(),
-              routes: [
-                GoRoute(
-                  path: 'group',
-                  builder: (_, _) => const GroupCreateScreen(),
-                ),
-              ],
-            ),
           ]),
-          // 비서 채팅 탭 — bot_dm 대화 목록(isBotDm). 비서 디렉터리·마켓·연결·
-          // 설정 화면을 이 브랜치 Navigator에 push하여 하단 탭을 유지한다.
-          // ('/assistant-chat'는 비서 목록, '/assistants'(+하위)는 기존 절대경로 유지)
-          StatefulShellBranch(navigatorKey: _assistantNavKey, routes: [
-            GoRoute(
-              path: '/assistant-chat',
-              builder: (_, _) => const HomeShell(mode: ChatListMode.bots),
-            ),
-            GoRoute(
-              path: '/assistants',
-              builder: (_, _) => const AssistantDirectoryScreen(),
-              routes: [
-                GoRoute(
-                  path: 'market',
-                  builder: (_, _) => const AssistantMarketScreen(),
-                ),
-                GoRoute(
-                  path: 'connections',
-                  builder: (_, _) => const ConnectionsScreen(),
-                ),
-                GoRoute(
-                  path: ':key/settings',
-                  builder: (context, state) => AssistantSettingsScreen(
-                      assistant: state.extra as Map<String, dynamic>),
-                ),
-              ],
-            ),
-          ]),
-          StatefulShellBranch(routes: [
-            GoRoute(
-              path: '/records',
-              builder: (_, _) => const RecordsHubScreen(),
-              routes: [
-                GoRoute(
-                  path: 'family',
-                  // owner 쿼리 파라미터가 있으면 공유받은 가계도(읽기 전용) 열람(BL-11).
-                  builder: (_, state) {
-                    final owner = state.uri.queryParameters['owner'];
-                    final name = state.uri.queryParameters['name'];
-                    return FamilyTreeScreen(ownerId: owner, ownerName: name);
-                  },
-                  routes: [
-                    GoRoute(
-                      path: 'list',
-                      builder: (_, _) => const FamilyScreen(),
-                    ),
-                    // 가계도 열람 공유 관리(받은/보낸 신청, 공유받은 목록).
-                    GoRoute(
-                      path: 'shares',
-                      builder: (_, _) => const FamilyShareScreen(),
-                    ),
-                  ],
-                ),
-                GoRoute(
-                  path: 'vehicles',
-                  builder: (_, _) => const VehiclesScreen(),
-                  routes: [
-                    GoRoute(
-                      path: ':id',
-                      builder: (context, state) {
-                        final name = state.extra as String? ?? '차량';
-                        return VehicleDetailScreen(
-                            vehicleId: state.pathParameters['id']!, name: name);
-                      },
-                    ),
-                  ],
-                ),
-                GoRoute(
-                  path: 'schedule',
-                  builder: (_, _) => const ScheduleScreen(),
-                  routes: [
-                    GoRoute(
-                      path: 'standing',
-                      builder: (_, _) => const StandingTasksScreen(),
-                    ),
-                    GoRoute(
-                      path: 'calendar',
-                      builder: (_, _) => const CalendarScreen(),
-                    ),
-                  ],
-                ),
-                GoRoute(
-                  path: 'health',
-                  builder: (_, _) => const HealthScreen(),
-                ),
-              ],
-            ),
-          ]),
-          // 프로필 탭 — 결제 화면을 이 브랜치에 push하여 하단 탭 유지.
-          // 경로는 기존 절대경로 '/billing' 유지.
+          // 프로필 탭 — 내 정보·설정·관리자 화면.
           StatefulShellBranch(routes: [
             GoRoute(
               path: '/profile',
@@ -285,32 +163,10 @@ final routerProvider = Provider<GoRouter>((ref) {
               path: '/settings',
               builder: (_, _) => const SettingsScreen(),
             ),
-            GoRoute(
-              path: '/billing',
-              builder: (_, _) => const BillingScreen(),
-            ),
-            GoRoute(
-              path: '/me/dashboard',
-              builder: (_, _) => const DashboardScreen(),
-            ),
             // 운영자 전용 — 비서 템플릿 제작·게시(BL-16). 화면 자체가 is_admin 가드.
             GoRoute(
               path: '/admin/templates',
               builder: (_, _) => const AdminTemplatesScreen(),
-            ),
-            GoRoute(
-              path: '/qr',
-              builder: (_, _) => const QrCardScreen(),
-              routes: [
-                GoRoute(
-                  path: 'edit',
-                  builder: (_, _) => const CardEditScreen(),
-                ),
-              ],
-            ),
-            GoRoute(
-              path: '/dm-requests',
-              builder: (_, _) => const DmRequestsScreen(),
             ),
             GoRoute(
               path: '/blocks',

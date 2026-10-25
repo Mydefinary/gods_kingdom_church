@@ -71,13 +71,6 @@ void main() {
       expect(field.decoration?.hintText, isNull);
     });
 
-    testWidgets('비서 DM은 짧은 요약 안내를 노출한다', (tester) async {
-      await tester.pumpWidget(build('bot_dm'));
-      await tester.pumpAndSettle();
-
-      final field = tester.widget<TextField>(find.byType(TextField));
-      expect(field.decoration?.hintText, '링크를 보내면 요약해 드려요');
-    });
   });
 }
 

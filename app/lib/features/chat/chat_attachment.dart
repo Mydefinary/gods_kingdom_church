@@ -17,7 +17,6 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../../core/api/api_client.dart';
@@ -229,7 +228,7 @@ class _ChatAttachButtonState extends ConsumerState<ChatAttachButton> {
         .showSnackBar(SnackBar(content: Text(msg), duration: const Duration(seconds: 2)));
   }
 
-  /// 402: 무료 요금제 — 업그레이드 유도. 결제 화면(/billing) 진입점 연결.
+  /// 402: 서버가 첨부를 허용하지 않음(세바스찬 요금제 게이트 잔재 — 교회 앱은 결제 없음).
   void _showUpgradeDialog() {
     if (!mounted) return;
     showDialog(
@@ -239,13 +238,6 @@ class _ChatAttachButtonState extends ConsumerState<ChatAttachButton> {
         content: Text(context.l10n.chatAttachPaidBody),
         actions: [
           TextButton(onPressed: () => Navigator.pop(dCtx), child: Text(context.l10n.commonClose)),
-          FilledButton(
-            onPressed: () {
-              Navigator.pop(dCtx);
-              context.push('/billing');
-            },
-            child: Text(context.l10n.chatAttachViewPlan),
-          ),
         ],
       ),
     );
@@ -261,13 +253,6 @@ class _ChatAttachButtonState extends ConsumerState<ChatAttachButton> {
         content: Text(context.l10n.chatAttachQuotaBody),
         actions: [
           TextButton(onPressed: () => Navigator.pop(dCtx), child: Text(context.l10n.commonClose)),
-          FilledButton(
-            onPressed: () {
-              Navigator.pop(dCtx);
-              context.push('/billing');
-            },
-            child: Text(context.l10n.chatAttachViewPlan),
-          ),
         ],
       ),
     );

@@ -11,7 +11,6 @@ import '../../core/widgets/avatar.dart';
 import '../../core/widgets/error_retry.dart';
 import '../../core/widgets/timezones.dart';
 import 'image_crop_util.dart';
-import '../records/records_providers.dart';
 import 'profile_photo_editor.dart';
 import 'profile_photo_viewer.dart';
 
@@ -55,9 +54,6 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
         'timezone': _timezone,
       });
       ref.invalidate(meProvider);
-      // 본명 저장 시 서버가 가계도 본인노드 표시명을 동기화하므로 즉시 반영.
-      ref.invalidate(familyTreeProvider);
-      ref.invalidate(upcomingBirthdaysProvider);
       if (mounted) setState(() => _editing = false);
     } catch (e) {
       if (mounted) {
@@ -383,7 +379,6 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
           final legalName = (d['legal_name'] as String?) ?? '';
           final email = (d['email'] as String?) ?? '';
           final bio = (d['bio'] as String?) ?? '';
-          final plan = (d['plan'] as String?) ?? 'free';
           final tz = (d['timezone'] as String?) ?? 'Asia/Seoul';
           final avatarUrl = d['avatar_url'] as String?;
           final originalUrl = d['avatar_original_url'] as String?;
@@ -486,13 +481,6 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                   subtitle: Text(l10n.profileTimezoneSubtitle(timezoneLabel(tz))),
                   trailing: const Icon(Icons.chevron_right),
                   onTap: () => _changeTimezone(normalizeTimezone(tz)),
-                ),
-                ListTile(
-                  leading: const Icon(Icons.workspace_premium_outlined),
-                  title: Text(l10n.profilePlanTitle),
-                  subtitle: Text(plan),
-                  trailing: const Icon(Icons.chevron_right),
-                  onTap: () => context.push('/billing'),
                 ),
                 ListTile(
                   leading: const Icon(Icons.settings),

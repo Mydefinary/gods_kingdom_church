@@ -9,17 +9,8 @@ import 'google_sign_in_service.dart';
 import 'kakao_sign_in_service.dart';
 import 'secure_token_store.dart';
 import '../config.dart';
-import '../../features/assistants/assistant_directory_screen.dart';
-import '../../features/billing/billing_screen.dart';
 import '../../features/chat/chat_providers.dart';
-import '../../features/contacts/dm_request_providers.dart';
-import '../../features/contacts/new_chat_screen.dart';
-import '../../features/contacts/qr_providers.dart';
-import '../../features/dashboard/dashboard_screen.dart';
 import '../../features/profile/block_providers.dart';
-import '../../features/records/family_share_providers.dart';
-import '../../features/records/records_providers.dart';
-import '../../features/schedule/schedule_providers.dart';
 import '../api/api_client.dart';
 import '../widgets/timezones.dart';
 import '../ws/ws_client.dart';
@@ -474,27 +465,7 @@ class AuthController extends Notifier<AuthState> {
     ref.invalidate(replyTargetProvider);
     ref.invalidate(editingTargetProvider);
     ref.invalidate(botStatusProvider);
-
-    // 연락처·대화요청·일정·기록·결제 등 계정 종속 데이터.
-    ref.invalidate(contactsProvider);
-    ref.invalidate(incomingRequestsProvider);
-    ref.invalidate(outgoingRequestsProvider);
-    ref.invalidate(incomingRequestCountProvider);
     ref.invalidate(blocksProvider);
-    ref.invalidate(assistantsProvider);
-    ref.invalidate(tasksProvider);
-    ref.invalidate(eventsProvider);
-    ref.invalidate(familyTreeProvider);
-    ref.invalidate(upcomingBirthdaysProvider);
-    // 가계도 열람 공유(BL-11) — 받은/보낸 신청·공유받은 목록 캐시.
-    ref.invalidate(incomingSharesProvider);
-    ref.invalidate(outgoingSharesProvider);
-    ref.invalidate(grantedOwnersProvider);
-    ref.invalidate(vehiclesProvider);
-    ref.invalidate(subscriptionProvider);
-    ref.invalidate(plansProvider);
-    ref.invalidate(dashboardProvider);
-    ref.invalidate(myQrProvider);
-    ref.invalidate(myCardProvider);
+
   }
 }

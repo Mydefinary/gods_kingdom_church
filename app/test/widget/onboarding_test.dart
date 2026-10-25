@@ -29,11 +29,6 @@ void main() {
               return const Scaffold(body: Center(child: Text('홈')));
             },
           ),
-          GoRoute(
-            path: '/assistants/market',
-            builder: (_, _) =>
-                const Scaffold(body: Center(child: Text('마켓 화면'))),
-          ),
         ],
       );
 
@@ -66,22 +61,4 @@ void main() {
     expect(find.text('홈'), findsOneWidget);
   });
 
-  testWidgets('마지막 장의 "비서 추가"는 비서 마켓으로 이동한다', (tester) async {
-    SharedPreferences.setMockInitialValues({});
-
-    await tester.pumpWidget(host(buildRouter()));
-    await tester.pumpAndSettle();
-
-    // 마지막 장까지 진행.
-    await tester.tap(find.text('다음'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('다음'));
-    await tester.pumpAndSettle();
-
-    expect(find.text('비서 추가'), findsOneWidget);
-    await tester.tap(find.text('비서 추가'));
-    await tester.pumpAndSettle();
-
-    expect(find.text('마켓 화면'), findsOneWidget);
-  });
 }
