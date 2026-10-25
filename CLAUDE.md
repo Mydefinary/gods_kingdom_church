@@ -7,13 +7,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 주의나라교회(성인 약 20명·학생 약 10명, 창립 약 10년)의 10주년 기념 홈페이지·모바일 앱·AI 행정 도우미. 마감 2027-06. PM 김호아.
 
 - 2026-10-25 현재 **문서 전용 단계**다. 코드·빌드·테스트 명령이 없다.
-- `web/ server/ app/ infra/`가 생기면 이 파일에 빌드·테스트·실행 명령 절을 추가할 것.
+- `landing/ server/ app/ infra/`가 생기면 이 파일에 빌드·테스트·실행 명령 절을 추가할 것.
 - `새 폴더/`는 빈 잔여 폴더다.
 
 ## 2. 문서 정본 순서 (충돌 시 앞이 이김)
 
-1. `docs/PRD.md` (v0.3) — 범위·FR/NFR·데이터 모델·일정·미결 사항(14장). 결정을 바꾸면 1장 변경 이력에 행을 추가한다.
-2. `docs/adr/` — 기술 결정 기록(ADR). 0001 확정, 0002는 "제안" 상태(공개 웹 프론트 재검토, PM 확정 대기). 확정 전에는 0001의 스택을 전제로 작업한다.
+1. `docs/PRD.md` (v0.4) — 범위·FR/NFR·데이터 모델·일정·미결 사항(14장). 결정을 바꾸면 1장 변경 이력에 행을 추가한다.
+2. `docs/adr/` — 기술 결정 기록(ADR). 0001 확정(단 공개 웹 프론트 항목은 0002로 대체), 0002 **채택**(2026-10-25, 정적 랜딩 1페이지 + Flutter 단일 코드베이스).
 3. `docs/security-네트워크-설계.md` — 보안·네트워크 요건(최우선).
 4. `docs/nas-아카이브-설계.md` — NAS·자료 흐름.
 5. `docs/benchmark-교회홈페이지.md` — 메뉴·역할·화면 적용안.
@@ -28,23 +28,25 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - 교적부는 **선택 모듈(P2)**. 전화번호·주소 등 민감 정보는 저장하지 않는다. 시스템 관리자도 교적부를 관리한다(서로 아는 공동체).
 - 역할: 방문자 / 성도 / 집사 / 담임목사 / 시스템 관리자 + 보조 조장·서기. 다중 역할 가능. 정회원은 역할이 아니라 `members.is_full_member` 플래그.
 - 로그인: Kakao·Google·Apple 소셜 로그인(iOS는 Apple 필수) + 관리자 승인 큐(pending/approved/rejected). 승인 전에는 방문자 권한.
-- 웹 비로그인은 공개 메뉴 5개(교회 소개 / 10년의 기록 / 예배와 말씀 / 공동체 / 소식), 로그인 후 "교인 공간". 앱은 로그인 게이트이고 승인 교인만 탭 5개. 메신저는 앱 전용. 권한은 서버가 최종 판단한다.
-- 백엔드: `C:\개발\세바스찬`(Famulus) 포크 — FastAPI + PostgreSQL 16(pgvector) + Redis, API+워커 2프로세스, 모듈러 모놀리스. 앱: 세바스찬 Flutter 앱 포크. AI: Ollama Gemma 4 12B 기본 + Claude API 폴백(제공자 추상화).
+- 프론트(ADR 0002): 루트 도메인은 **정적 랜딩 1페이지**(순수 HTML/CSS, `landing/`, Cloudflare Pages, 서버·API 호출 없음, 변경은 PR). `app.<도메인>`은 **Flutter 웹 빌드**(`app/` 단일 코드베이스로 iOS·Android·웹). 관리자 콘솔도 Flutter 앱 안(역할별 노출). Next.js·shadcn/ui·`small-church-homepage-template`은 쓰지 않는다. 배포는 세바스찬 `deploy-web` 방식(Flutter 웹 → Pages, `--branch=main`) 재사용.
+- Flutter 웹 비로그인은 공개 메뉴 5개(교회 소개 / 10년의 기록 / 예배와 말씀 / 공동체 / 소식), 로그인·승인 후 "교인 공간"(교인 기능). 네이티브 앱은 로그인 게이트이고 승인 교인만 탭 5개. 메신저는 앱 전용(웹 노출은 PRD Q18 미결). 권한은 Flutter 라우터 가드(UI)와 API 의존성(최종)에서 검사하며 서버가 최종 판단한다.
+- 백엔드: `C:\개발\세바스찬`(Famulus) 포크 — FastAPI + PostgreSQL 16(pgvector) + Redis, API+워커 2프로세스, 모듈러 모놀리스. 앱·웹: 세바스찬 Flutter 앱 포크(iOS·Android·웹). AI: Ollama Gemma 4 12B 기본 + Claude API 폴백(제공자 추상화).
 - NAS(Synology DS218, ARM, RAM 10GB[기본 2GB+증설 8GB]; Docker 패키지 설치됨)는 **저장·백업 전용**. 근거: (a) 간헐적으로 꺼져 상시 서비스 호스트로 부적합, (b) ARM CPU(RTD1296)라 Ollama Gemma 4 12B 등 AI 워커 불가·x86/arm64 이미지 호환·DSM Docker 패키지 업데이트 지연 위험, (c) 3-2-1 백업 원칙상 서버(정본)와 백업 저장소 분리. RAM 10GB·Docker 가용이므로 후속에 Uptime Kuma 2차 인스턴스나 읽기 전용 미러 같은 보조 역할은 검토 가능하다. 정본은 서버 스토리지+DB, NAS는 워커가 미러링하는 사본. NAS 외부 접속(DSM 웹)은 유지하되 통제한다. 초기 자료는 외장하드로 받아 일괄 적재.
+- NAS DSM은 <DSM외부포트> 유지, 자동 차단·기본 admin 비활성화 적용, **2FA 설정: 비공개(운영 메모 참조)(PM 결정, 재제안 금지)**. 보완은 긴 고유 비밀번호, 국가 규칙은 선택(security 6.2·6.3).
 - 모니터링 필수: Uptime Kuma + 외부 모니터, Telegram·Slack 알림.
 
 ## 4. 아키텍처 큰 그림
 
 계획된 모노레포:
 
-- `web/` 공개 웹(Cloudflare Pages) · `server/` FastAPI(`app/modules/*`에 도메인 모듈) · `app/` Flutter
+- `landing/` 정적 랜딩 1페이지(Cloudflare Pages) · `server/` FastAPI(`app/modules/*`에 도메인 모듈) · `app/` Flutter(iOS·Android·웹 — 공개 메뉴·교인 기능·관리자 콘솔, 웹 빌드는 Cloudflare Pages)
 - `infra/` compose·PORTS.md·터널·백업·Uptime Kuma·적재 스크립트
 - `design/` `content/` `docs/` `작업내역/`, `media/`(원본 파일 커밋 금지)
 
-연동 원칙 5가지(PRD 7.5): 단일 API `/api/v1`, 단일 DB, 단일 인증(JWT·역할), OpenAPI에서 웹 TS 타입·앱 Dart 클라이언트 자동 생성, 실시간·비동기는 Redis pub/sub·Stream 경유.
+연동 원칙 5가지(PRD 7.5): 단일 API `/api/v1`, 단일 DB, 단일 인증(JWT·역할), OpenAPI에서 Dart 클라이언트 자동 생성(Flutter 웹·앱 공용, 랜딩은 API 호출 없음), 실시간·비동기는 Redis pub/sub·Stream 경유.
 
 **세바스찬 재활용 표(PRD 7.6)를 새 모듈 작성 전에 반드시 확인한다.**
-- 재사용: `auth/jwt`·`passwords`, `services/oauth_*`·`turnstile`, `ws/gateway`·`fanout`, `worker/main`·`scheduler`, `push/fcm`, `storage`, `agent/llm`·`embeddings`·`quota`, 메신저 테이블
+- 재사용: `auth/jwt`·`passwords`, `services/oauth_*`·`turnstile`, `ws/gateway`·`fanout`, `worker/main`·`scheduler`, `push/fcm`, `storage`, `agent/llm`·`embeddings`·`quota`, 메신저 테이블, 스킬 `restart-services`·`deploy-ios`·`deploy-web`(Flutter 웹 → Cloudflare Pages)
 - 제거: family·vehicles·health·billing·초대코드
 
 포트는 세바스찬(8800·5433·6380)과 충돌 금지: 이 프로젝트는 API 8900, PostgreSQL 5434, Redis 6381, Uptime Kuma 3901(PRD 10.2, 전부 127.0.0.1 바인드). 포트를 바꾸려면 `infra/PORTS.md`를 먼저 갱신한다.
@@ -63,7 +65,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 |---|---|---|
 | 김호아 | PM·호스팅·시스템 개발 | `server/` `app/` `infra/` `docs/` |
 | 박정훈 | 백엔드·자료 수집 | `server/` `content/` |
-| 박정민 | UI/UX | `web/` `design/` |
+| 박정민 | UI/UX | `app/`(화면 설계) `landing/` |
 | 박혜빈 | 이미지 디자인 | `design/` |
 | 최영균 | 영상·이미지 취합 | `media/` 목록표(원본은 외장하드 → NAS) |
 
@@ -71,4 +73,5 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 - 세바스찬: `C:\개발\세바스찬\README.md`, `CLAUDE.md`, `docs/data-model.md`, `infra/PORTS.md`
 - PRD 형식 레퍼런스: `C:\개발\모두의 성경\PRD.md`
-- 홈페이지 템플릿 후보: GitHub `poohjyen/small-church-homepage-template`
+- 세바스찬 웹 배포 절차: `C:\개발\세바스찬\.claude\skills\deploy-web\SKILL.md`
+- (참고만) 홈페이지 템플릿 GitHub `poohjyen/small-church-homepage-template` — ADR 0002로 미사용, 콘텐츠 구조만 참고
