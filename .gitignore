@@ -30,3 +30,5 @@ media/**
 landing/node_modules/
 .claude/worktrees/
 .wrangler/
+.claude/data/
+.omd/
