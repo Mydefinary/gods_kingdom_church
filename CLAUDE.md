@@ -7,7 +7,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 주의나라교회(성인 약 20명·학생 약 10명, 창립 약 10년)의 10주년 기념 홈페이지·모바일 앱·AI 행정 도우미. 마감 2027-06. PM 김호아.
 
 - **틀 세팅 완료(2026-10-25)**: `landing/ server/ app/ infra/` 골격이 main에 병합됐다(서버 테스트 315·앱 테스트 176 통과, `flutter analyze` 0 오류, `flutter build web` 성공). 기능 구현은 이제부터다.
-- 데모 배포 절차·수행 기록은 `docs/ops/데모-배포-절차.md`. 데모 URL(2026-10-25 배포): 랜딩 `https://church-landing-dp7.pages.dev`, 앱 `https://church-app-40k.pages.dev`(API 호스트네임 `church-api.makingax.com`은 터널 등록 전까지 미연결).
+- 데모 배포 절차·수행 기록은 `docs/ops/데모-배포-절차.md`. 데모 URL(2026-10-25 완성): 랜딩 `https://church.makingax.com`, 앱 `https://church-app.makingax.com`, API `https://church-api.makingax.com`(세바스찬 터널 경유, 헬스 200). 보조로 pages.dev(`church-landing-dp7`, `church-app-40k`)도 유효. 남은 것은 OAuth·Turnstile 키와 Uptime Kuma 설정.
 - `새 폴더/`는 빈 잔여 폴더다.
 
 ## 명령
