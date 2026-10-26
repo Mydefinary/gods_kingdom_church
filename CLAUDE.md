@@ -61,7 +61,7 @@ npx -y wrangler@3 pages deploy landing --project-name church-landing --branch ma
 5. `docs/benchmark-교회홈페이지.md` — 메뉴·역할·화면 적용안.
 6. `docs/ops/*.txt` — 사람이 따라 하는 운영 절차서(순수 텍스트). 집 네트워크 전용 절차서는 `docs/ops/private/`에 두며 커밋하지 않는다(로컬·NAS 백업만).
 
-`작업내역/작업내역.md`는 작업 누적 기록이며 전역 규칙대로 갱신한다.
+`작업내역/작업내역.md`는 작업 누적 기록이며 전역 규칙대로 갱신한다. `docs/백로그.md`는 지금 하는 일·앞으로 할 일의 현황판이며 작업을 시작/끝낼 때 갱신한다(끝난 항목은 삭제하고 작업내역에 기록).
 
 ## 3. 확정된 결정 (다시 제안하지 말 것)
 
