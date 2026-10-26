@@ -6,6 +6,7 @@ import '../core/auth/auth_controller.dart';
 import '../core/auth/roles.dart';
 import '../core/platform.dart';
 import '../core/widgets/placeholder_screen.dart';
+import '../features/assistant/ask_church_entry.dart';
 import '../features/public/public_menu.dart';
 
 /// 더보기 탭(benchmark 5.4) — 신청하기·공동의회·정회원·교적부·내 정보·설정 입구.
@@ -40,6 +41,8 @@ class MoreScreen extends ConsumerWidget {
             tile(Icons.verified_user_outlined, '정회원 모임', null, () => context.push('/full-members')),
           if (canManageDirectory(access))
             tile(Icons.contacts_outlined, '교인 명부', '후속 선택 모듈', () => context.push('/members')),
+          tile(Icons.chat_bubble_outline, '교회에 물어보기', '예배 시간 · 오시는 길 등 AI 안내',
+              () => context.push(askChurchPath)),
           const Divider(),
           tile(Icons.account_circle_outlined, '내 정보', null, () => context.push('/profile')),
           tile(Icons.settings_outlined, '설정', null, () => context.push('/settings')),

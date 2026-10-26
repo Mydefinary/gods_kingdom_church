@@ -24,6 +24,7 @@
   "loginToggleToLogin": "すでにアカウントがあります → ログイン",
   "loginToggleToRegister": "招待コードで登録する",
   "loginForgotPassword": "パスワードをお忘れですか？",
+  "loginAskChurch": "教会について質問する",
   "loginOrDivider": "または",
   "loginRegisterSuccess": "登録が完了しました！メールでお送りした認証リンクをご確認ください。",
   "loginRegisterFailed": "登録に失敗しました：入力内容または招待コードをご確認ください",

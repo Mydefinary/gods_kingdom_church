@@ -43,6 +43,15 @@ void main() {
     }
   });
 
+  test('교회에 물어보기(/ask)는 웹·앱 모든 상태에서 공개', () {
+    for (final a in [out, pending, member, sysadmin]) {
+      expect(go(a, '/ask'), isNull);
+      expect(go(a, '/ask', web: true), isNull);
+    }
+    // 하위 경로는 공개 예외가 아니다(정확히 /ask만).
+    expect(go(out, '/ask/x'), '/login?from=%2Fask%2Fx');
+  });
+
   group('비로그인', () {
     test('앱: 루트·공개 메뉴·교인 경로 모두 로그인', () {
       expect(go(out, '/'), '/login');

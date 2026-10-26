@@ -10,6 +10,8 @@ import 'package:church_app/core/platform.dart';
 import 'package:church_app/core/theme/krds_theme.dart';
 import 'package:church_app/core/widgets/placeholder_screen.dart';
 import 'package:church_app/features/admin/admin_home_screen.dart';
+import 'package:church_app/features/assistant/ask_church_entry.dart';
+import 'package:church_app/features/assistant/ask_church_screen.dart';
 import 'package:church_app/features/auth/approval_status_screen.dart';
 import 'package:church_app/features/auth/login_screen.dart';
 import 'package:church_app/features/home/home_screen.dart';
@@ -235,6 +237,46 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byType(MoreScreen), findsOneWidget);
       expect(find.text('공개 메뉴 보기'), findsOneWidget);
+    });
+  });
+
+  group('교회에 물어보기(/ask) — 공개', () {
+    testWidgets('앱 비로그인: 딥링크로 바로 열린다(로그인 게이트 예외)', (tester) async {
+      final r = await pump(tester, _loggedOut, isWeb: false);
+      r.go('/ask');
+      await tester.pumpAndSettle();
+      expect(find.byType(AskChurchScreen), findsOneWidget);
+      expect(find.byType(LoginScreen), findsNothing);
+    });
+
+    testWidgets('앱 비로그인: 로그인 화면의 입구 버튼으로 진입', (tester) async {
+      await pump(tester, _loggedOut, isWeb: false);
+      await tester.tap(find.text('궁금한 점 물어보기'));
+      await tester.pumpAndSettle();
+      expect(find.byType(AskChurchScreen), findsOneWidget);
+    });
+
+    testWidgets('웹 비로그인: 공개 첫 화면 카드로 진입', (tester) async {
+      await pump(tester, _loggedOut, isWeb: true);
+      expect(find.byType(AskChurchEntryCard), findsOneWidget);
+      await tester.tap(find.byType(AskChurchEntryCard));
+      await tester.pumpAndSettle();
+      expect(find.byType(AskChurchScreen), findsOneWidget);
+    });
+
+    testWidgets('승인 대기 앱: 가입 상태 화면에 갇히지 않는다', (tester) async {
+      final r = await pump(tester, _pending, isWeb: false);
+      r.go('/ask');
+      await tester.pumpAndSettle();
+      expect(find.byType(AskChurchScreen), findsOneWidget);
+    });
+
+    testWidgets('승인 교인: 홈 카드·더보기 메뉴에 입구가 있다', (tester) async {
+      await pump(tester, _member, isWeb: false);
+      expect(find.byType(AskChurchEntryCard), findsOneWidget);
+      await tester.tap(find.descendant(of: find.byType(NavigationBar), matching: find.text('더보기')));
+      await tester.pumpAndSettle();
+      expect(find.text('교회에 물어보기'), findsOneWidget);
     });
   });
 }

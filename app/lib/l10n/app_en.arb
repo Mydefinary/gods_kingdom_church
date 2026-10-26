@@ -24,6 +24,7 @@
   "loginToggleToLogin": "Already have an account? → Log in",
   "loginToggleToRegister": "Sign up with an invite code",
   "loginForgotPassword": "Forgot your password?",
+  "loginAskChurch": "Ask about our church",
   "loginOrDivider": "or",
   "loginRegisterSuccess": "Signed up! Please check the verification link we emailed you.",
   "loginRegisterFailed": "Sign-up failed: check your details or invite code",
