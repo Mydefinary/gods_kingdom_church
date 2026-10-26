@@ -36,6 +36,7 @@
   "loginToggleToLogin": "이미 계정이 있어요 → 로그인",
   "loginToggleToRegister": "초대코드로 가입하기",
   "loginForgotPassword": "비밀번호를 잊으셨나요?",
+  "loginAskChurch": "궁금한 점 물어보기",
   "loginOrDivider": "또는",
   "loginRegisterSuccess": "가입 완료! 이메일로 보낸 인증 링크를 확인해 주세요.",
   "loginRegisterFailed": "가입 실패: 입력값 또는 초대코드를 확인하세요",

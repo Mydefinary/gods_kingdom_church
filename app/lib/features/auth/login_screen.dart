@@ -15,6 +15,7 @@ import '../../core/auth/kakao_sign_in_service.dart';
 import '../../core/config.dart';
 import '../../core/i18n/locale_controller.dart';
 import '../../core/widgets/timezones.dart';
+import '../assistant/ask_church_entry.dart';
 
 const _kRememberedEmail = 'remembered_email';
 
@@ -530,6 +531,13 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   TextButton(
                     onPressed: () => context.push('/forgot-password'),
                     child: Text(l10n.loginForgotPassword),
+                  ),
+                // 로그인 전에도 쓸 수 있는 공개 챗봇(네이티브 앱은 이 화면이 첫 화면).
+                if (!_registerMode)
+                  TextButton.icon(
+                    onPressed: () => context.push(askChurchPath),
+                    icon: const Icon(Icons.chat_bubble_outline),
+                    label: Text(l10n.loginAskChurch),
                   ),
                 if (!_registerMode) ...[
                   const SizedBox(height: 8),

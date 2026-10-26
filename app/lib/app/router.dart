@@ -7,6 +7,8 @@ import '../core/platform.dart';
 import '../features/admin/admin_home_screen.dart';
 import '../features/admin/admin_templates_screen.dart';
 import '../features/assembly/assembly_screen.dart';
+import '../features/assistant/ask_church_entry.dart';
+import '../features/assistant/ask_church_screen.dart';
 import '../features/auth/app_lock_settings_screen.dart';
 import '../features/auth/approval_status_screen.dart';
 import '../features/auth/forgot_password_screen.dart';
@@ -118,6 +120,12 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/legal/privacy',
         parentNavigatorKey: _rootNavKey,
         builder: (_, _) => const LegalScreen(doc: LegalDoc.privacy),
+      ),
+      // 교회에 물어보기(공개 AI 챗봇) — 로그인 없이 웹·앱 모두 진입. 랜딩이 직접 링크한다.
+      GoRoute(
+        path: askChurchPath,
+        parentNavigatorKey: _rootNavKey,
+        builder: (_, _) => const AskChurchScreen(),
       ),
       // 가입 승인 상태 안내(대기·거절).
       GoRoute(path: '/approval', builder: (_, _) => const ApprovalStatusScreen()),
