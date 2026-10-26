@@ -74,6 +74,23 @@ class Settings(BaseSettings):
     llm_verify_tls: bool = True
     llm_monthly_token_limit_default: int = 2_000_000
 
+    # ===== 공개 교회 안내 챗봇 (POST /api/v1/ai-admin/chat, FR-AI-04 단순 버전) =====
+    # 수치는 전부 가정값(초기 운영 후 조정). 한도 0이면 해당 축 비활성.
+    chatbot_enabled: bool = True
+    # 지식 파일 경로. 비우면 레포의 content/교회-기본정보.md. 상대 경로는 실행 디렉터리 기준.
+    chatbot_knowledge_path: str = ""
+    # Ollama 모델. 비우면 ollama_model.
+    chatbot_model: str = ""
+    chatbot_rate_per_ip_min: int = 5
+    chatbot_rate_per_ip_day: int = 30
+    chatbot_rate_global_day: int = 500
+    chatbot_max_concurrency: int = 2          # 동시 LLM 호출 수(Mac mini 보호)
+    chatbot_queue_wait_seconds: float = 5.0   # 빈 자리 대기 한도 → 초과 시 503 busy
+    chatbot_timeout_seconds: float = 60.0     # LLM 호출 타임아웃 → 초과 시 503
+    chatbot_max_output_tokens: int = 400
+    # Claude API 폴백 허용(비용 발생). 기본 끔 — 공개 엔드포인트라 비용 통제.
+    chatbot_allow_claude_fallback: bool = False
+
     # ===== RAG 임베딩 (bge-m3, 1024차원) =====
     # base_url 미설정이면 임베딩 비활성(색인·검색 스킵).
     embedding_provider: str = "ollama"        # ollama | openai
