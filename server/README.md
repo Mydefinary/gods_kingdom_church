@@ -40,6 +40,17 @@ app/
 
 `GET /api/v1/me`(별칭 `GET /api/v1/auth/me`)는 `approval_status`(pending/approved/rejected), `roles`(문자열 배열, 미승인은 `["visitor"]`), `is_full_member`(bool)를 항상 포함한다(`tests/test_members.py`가 고정). 가입(이메일·소셜 최초 로그인)은 `approval_status=pending`으로 시작하고, 승인 전에는 메신저·교인 기능 API가 403이다. 승인/거절은 `POST /api/v1/members/{user_id}/approve|reject`(담임목사·시스템 관리자)다. 경로의 id는 계정(users.id)이다. 승인 전에는 교인(members) 행이 없기 때문이다.
 
+## 가입 → 승인 흐름(이메일+비밀번호)
+
+소셜 로그인(Kakao·Google·Apple) 키 발급 전에는 이메일+비밀번호 가입이 기본 경로다. 초대코드는 없다.
+
+1. `POST /api/v1/auth/register` `{email, password(8~128자), nickname, timezone?, turnstile_token?}` → 201 `{user, bot_conversation_id}`. `nickname`은 **교회에서 부르는 이름(표시 이름)** 이고, 승인 때 교인 이름의 기본값이 된다(필드명은 API 호환용으로 유지). 계정은 `approval_status=pending`(방문자 권한)으로 시작한다.
+2. `POST /api/v1/auth/login` `{email, password, device:{platform}, use_cookie?}` → `{access_token, device_id, user, refresh_token}`(웹 `use_cookie=true`면 refresh는 HttpOnly 쿠키). **이메일 미인증이어도 로그인은 된다** — 권한은 승인 상태가 가른다(`tests/test_signup_flow.py`가 고정).
+3. 승인 전 `GET /api/v1/auth/me`는 `approval_status: "pending"`, `roles: ["visitor"]`, `is_full_member: false`이고 교인 기능 API(메신저·기도 등)는 403이다.
+4. 시스템 관리자·담임목사가 `GET /api/v1/members/pending`(id·nickname·email·created_at, 이메일은 sysadmin만 전체·담임목사는 마스킹)으로 대기 목록을 보고 `POST /api/v1/members/{id}/approve`(body `{}` 또는 `{member_id|name, roles}`)로 승인한다. 승인되면 교인(members) 행이 생기고 `/me`가 `approved`·`["member"]`로 바뀐다.
+
+데모처럼 `TURNSTILE_SECRET`이 비어 있으면 봇 검증을 건너뛰고, `RESEND_API_KEY`가 비어 있으면 인증 메일은 보내지 않는다(경고 로그만, 가입은 성공). 가입 로그에는 계정 id와 메일 발송 여부만 남긴다(이메일·이름 미기록).
+
 ## 세바스찬에서 제거·유지한 것
 
 | 구분 | 유지(재사용) | 제거 |

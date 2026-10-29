@@ -148,8 +148,17 @@ class DeviceIn(BaseModel):
 
 
 class RegisterIn(BaseModel):
+    """이메일+비밀번호 가입 요청(소셜 로그인 키 발급 전 기본 가입 경로).
+
+    - `nickname`은 **교회에서 부르는 이름(표시 이름)** 이다. 승인 시 교인(members.name)을
+      새로 만들면 이 값이 기본 이름이 된다. 필드명은 세바스찬·앱 API 호환을 위해 유지한다.
+    - 가입 직후 계정은 approval_status=pending(방문자 권한)이고, 이메일 미인증이어도
+      로그인은 된다(승인 여부가 권한을 가른다 — 아래 login 참고).
+    """
+
     email: EmailStr
     password: str = Field(min_length=8, max_length=128)
+    # 교회에서 부르는 이름(표시 이름). 필드명은 API 호환용.
     nickname: str = Field(min_length=1, max_length=50)
     # 가입 시 선택한 IANA 타임존(예: Asia/Seoul). 미지정 시 모델 기본값(Asia/Seoul).
     timezone: str | None = Field(default=None, max_length=40)
@@ -282,10 +291,8 @@ async def register(body: RegisterIn, session: SessionDep, settings: SettingsDep)
     sent = send_verification_email(
         user.email, user.nickname, _verify_url(settings, raw), settings
     )
-    log.info(
-        "register user_id=%s email=%s mail_sent=%s",
-        user.id, user.email[:4] + "***", sent,
-    )
+    # 데이터 최소화: 로그에는 계정 id와 메일 발송 여부만 남긴다(이메일·이름은 남기지 않음).
+    log.info("register user_id=%s mail_sent=%s", user.id, sent)
     return {"user": _user_out(user), "bot_conversation_id": conv.id}
 
 
@@ -502,6 +509,9 @@ async def login(
     user = (await session.execute(select(User).where(User.email == body.email))).scalars().first()
     if user is None or user.is_bot or not verify_password(body.password, user.password_hash):
         raise HTTPException(status_code=401, detail="invalid credentials")
+    # 결정: 이메일 미인증(email_verified=false)이어도 로그인은 막지 않는다. 권한은 가입 승인
+    # (approval_status)이 가르며, 승인 전에는 방문자 권한이라 교인 기능 API가 403이다.
+    # 데모처럼 메일(RESEND_API_KEY) 미설정 환경에서도 가입→승인 흐름이 끊기지 않게 하기 위함.
 
     device, refresh = _issue_session(session, settings, user, body.device)
     await session.commit()
