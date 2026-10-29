@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>랜딩 v2 시안 비교</title>
+<style>
+:root{--paper:#f6f4ef;--ink:#16140f;--sub:#57534a;--rule:#16140f;--hair:#c9c4b8;--link:#1d3f6b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.0625rem/1.65 "Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;word-break:keep-all}
+a{color:var(--link);text-underline-offset:.2em}
+a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+code{font-size:.88em}
+.wrap{max-width:1180px;margin:0 auto;padding:32px 20px 56px}
+h1{font-size:1.75rem;line-height:1.35;margin:0 0 8px;border-top:4px solid var(--rule);padding-top:14px}
+.lead{margin:0 0 28px;max-width:44em;color:var(--sub)}
+.tablewrap{overflow-x:auto;border-top:2px solid var(--rule);border-bottom:2px solid var(--rule)}
+table{border-collapse:collapse;width:100%;min-width:900px;font-size:.9375rem;line-height:1.5}
+th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--hair)}
+thead th{border-bottom:1px solid var(--rule);font-weight:700}
+tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
+article{margin-top:48px;border-top:4px solid var(--rule);padding-top:14px}
+article header{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}
+.no{font-size:1.75rem;font-weight:800;font-variant-numeric:tabular-nums}
+article h2{font-size:1.375rem;margin:0;line-height:1.35}
+.meta{margin:0;color:var(--sub);font-size:.9375rem}
+.shots{display:grid;grid-template-columns:minmax(0,3.3fr) minmax(0,1fr);gap:16px;margin:16px 0}
+.shots a{display:block;color:var(--ink);text-decoration:none}
+.shots img{display:block;width:100%;height:auto;aspect-ratio:760/470;object-fit:cover;object-position:top;border:1px solid var(--rule);background:#fff}
+.shots .mob img{aspect-ratio:230/470}
+.shots span{display:block;font-size:.875rem;color:var(--sub);margin-top:4px}
+.text{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 32px}
+h3{font-size:.9375rem;margin:16px 0 4px;padding-top:6px;border-top:1px solid var(--hair)}
+h3:first-child{margin-top:0}
+ul,ol{margin:0;padding-left:1.2em}
+li{margin:2px 0}
+.menu{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:2px 14px;counter-reset:m}
+.menu li{counter-increment:m;margin:0}
+.menu li::before{content:counter(m) ". ";color:var(--sub);font-variant-numeric:tabular-nums}
+section p{margin:0}
+.more{margin:16px 0 0}
+.note{margin-top:48px;border-top:1px solid var(--hair);padding-top:12px;color:var(--sub);font-size:.9375rem}
+@media (max-width:760px){
+  .shots{grid-template-columns:minmax(0,1fr) minmax(0,.5fr)}
+  .text{grid-template-columns:minmax(0,1fr)}
+  .text section + section{margin-top:16px}
+}
+@media (max-width:480px){.shots{grid-template-columns:minmax(0,1fr)} .shots .mob{max-width:200px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>랜딩 v2 시안 5안 비교</h1>
+<p class="lead">같은 교회 기본정보(값이 없는 곳은 모두 “확인 중”)로 만든 랜딩 1페이지 5안입니다. 안마다 디자인 팩과 메뉴 구성이 다릅니다. 이미지는 페이지 위쪽만 잘라 보여 주며, 눌러서 전체 시안을 열 수 있습니다. 자바스크립트는 쓰지 않았습니다.</p>
+<div class="tablewrap">
+<table>
+<thead><tr><th scope="col">안</th><th scope="col">디자인 팩</th><th scope="col">메뉴 구성</th><th scope="col">분위기 한 줄</th><th scope="col">약신호 수</th><th scope="col">폰트/CSP 추가 필요</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="#v01">01 웜 워크스페이스</a></th><td><code>web-warm-workspace</code></td><td>새가족 중심: 처음 오신 분께 / 예배 안내 / 오시는 길 / 교회 이야기 / 교인 공간(앱)</td><td>오프화이트 종이에 인디고와 살구 두 점, 좌정렬 새가족 안내</td><td>1</td><td>Fraunces·Gowun Batang·Pretendard (3종). CSP 추가 필요</td></tr>
+<tr><th scope="row"><a href="#v02">02 주보 1면</a></th><td><code>web-news-journal-grid</code></td><td>주보형: 이번 주 / 예배 / 말씀 / 소식 / 교회 소개</td><td>흰 종이, 검은 활자, 붉은 잉크 한 점. 신문 1면 문법의 주보</td><td>2(여지)</td><td>Noto Serif KR·Pretendard (2종). CSP 추가 필요</td></tr>
+<tr><th scope="row"><a href="#v03">03 롱폼 기사형</a></th><td><code>web-editorial-longform</code></td><td>기록형: 10년의 기록 / 사람들 / 예배 / 함께하는 일 / 찾아오기</td><td>따뜻한 종이와 벽돌색, 폭 680px 한 단으로 읽는 명조 롱폼</td><td>1</td><td>Noto Serif KR·Pretendard (2종). CSP 추가 필요</td></tr>
+<tr><th scope="row"><a href="#v04">04 리소 인쇄 소식지</a></th><td><code>web-risograph-print</code></td><td>한 주의 리듬: 주일 / 주중 / 공동체 / 소개 / 소식</td><td>청록·벽돌·겨자 3도 인쇄. 판이 어긋난 게시판 소식지</td><td>2</td><td>Do Hyeon·Pretendard (2종). CSP 추가 필요</td></tr>
+<tr><th scope="row"><a href="#v05">05 택타일 에디토리얼</a></th><td><code>web-tactile-luxury-editorial</code></td><td>현행 5메뉴: 교회 소개 / 10년의 기록 / 예배와 말씀 / 공동체 / 소식</td><td>크림·샌드 종이에 그레인, 단 폭이 다른 잡지식 소식지</td><td>2</td><td>Noto Serif KR·Pretendard (2종). CSP 추가 필요</td></tr>
+</tbody>
+</table>
+</div>
+
+<article id="v01">
+  <header><span class="no">01</span><h2>웜 워크스페이스</h2><p class="meta">디자인 팩 <code>web-warm-workspace</code> · 메뉴 새가족 중심</p></header>
+  <div class="shots">
+    <a class="desk" href="01-warm-workspace/index.html"><img src="01-warm-workspace/preview-desktop.jpg" alt="01 웜 워크스페이스 데스크톱 미리보기(첫 부분)" width="760" height="470"><span>데스크톱 · 눌러서 페이지 열기</span></a>
+    <a class="mob" href="01-warm-workspace/index.html"><img src="01-warm-workspace/preview-mobile.jpg" alt="01 웜 워크스페이스 모바일 미리보기(첫 부분)" width="230" height="470"><span>모바일 390px</span></a>
+  </div>
+  <div class="text">
+    <section><h3>메뉴 5개</h3><ol class="menu"><li>처음 오신 분께</li>
+<li>예배 안내</li>
+<li>오시는 길</li>
+<li>교회 이야기</li>
+<li>교인 공간(앱)</li></ol>
+      <h3>특징</h3><ul><li>첫 화면 제목이 “처음 오셨다면, 6층으로 올라오세요”. 좌정렬, 버튼 1개와 글 링크 1개, 오른쪽에 6층이 표시된 건물 라인 그림.</li>
+<li>처음 오신 분 4단계(참석, 인사, 새가족 모임, 조 연결)를 번호 목록으로 앞에 둠. 예배 시간은 표.</li>
+<li>아이콘 카드 그리드 없음. 직접 그린 1.5px 라인 아이콘 한 세트, 모서리 2단계(14px·10px).</li></ul></section>
+    <section><h3>자체 검수</h3><p>결과: 강신호 0개, 약신호 1개(C2 인디고). 합격선(강 0, 약 2 이하) 안.</p>
+      <h3>교회 확인 필요</h3><ul><li>예배 시간 4종과 예배 종류, 대중교통, 주차, 전화, 이메일, 창립일</li>
+<li>“미리 등록하지 않아도 됩니다” 등 새가족 문구가 실제 운영과 맞는지</li>
+<li>건물에 엘리베이터가 있는지, 건물 그림의 층 수</li>
+<li>사진 3장(예배당, 처음 예배 무렵, 건물 입구)</li></ul></section>
+  </div>
+  <p class="more"><a href="01-warm-workspace/index.html">시안 열기</a> · <a href="01-warm-workspace/README.md">README</a></p>
+</article>
+<article id="v02">
+  <header><span class="no">02</span><h2>주보 1면</h2><p class="meta">디자인 팩 <code>web-news-journal-grid</code> · 메뉴 주보형</p></header>
+  <div class="shots">
+    <a class="desk" href="02-jubo-journal/index.html"><img src="02-jubo-journal/preview-desktop.jpg" alt="02 주보 1면 데스크톱 미리보기(첫 부분)" width="760" height="470"><span>데스크톱 · 눌러서 페이지 열기</span></a>
+    <a class="mob" href="02-jubo-journal/index.html"><img src="02-jubo-journal/preview-mobile.jpg" alt="02 주보 1면 모바일 미리보기(첫 부분)" width="230" height="470"><span>모바일 390px</span></a>
+  </div>
+  <div class="text">
+    <section><h3>메뉴 5개</h3><ol class="menu"><li>이번 주</li>
+<li>예배</li>
+<li>말씀</li>
+<li>소식</li>
+<li>교회 소개</li></ol>
+      <h3>특징</h3><ul><li>제호 “주의나라교회 주보”와 호수 틀, 메뉴마다 1면~5면 지면 번호를 붙임.</li>
+<li>12열 밀집 그리드와 굵기가 다른 괘선으로만 칸을 나눔. 직각, 그림자 0, 카드 배경 없음.</li>
+<li>“이번 주 주보 칸”(설교 제목·본문·순서)은 모두 확인 중. 매주 바뀌는 내용이라 앱 링크로 돌릴지 검토 필요.</li></ul></section>
+    <section><h3>자체 검수</h3><p>결과: 20/20, 강신호 0개. 약신호로 볼 여지 2개: “확인 중” 네모 칸 반복(U8 근처), 기사마다 키커+제목+본문 틀 반복(L7 근처).</p>
+      <h3>교회 확인 필요</h3><ul><li>예배 시간 4개와 예배 종류</li>
+<li>이번 주 주보 내용, 호수(“제 ○호”)를 붙일지 여부</li>
+<li>창립일, 교단 표기, 대표 전화·이메일 공개 여부</li>
+<li>사진 2장, 학생부 소식을 랜딩에 둘지</li></ul></section>
+  </div>
+  <p class="more"><a href="02-jubo-journal/index.html">시안 열기</a> · <a href="02-jubo-journal/README.md">README</a></p>
+</article>
+<article id="v03">
+  <header><span class="no">03</span><h2>롱폼 기사형</h2><p class="meta">디자인 팩 <code>web-editorial-longform</code> · 메뉴 기록형</p></header>
+  <div class="shots">
+    <a class="desk" href="03-editorial-longform/index.html"><img src="03-editorial-longform/preview-desktop.jpg" alt="03 롱폼 기사형 데스크톱 미리보기(첫 부분)" width="760" height="470"><span>데스크톱 · 눌러서 페이지 열기</span></a>
+    <a class="mob" href="03-editorial-longform/index.html"><img src="03-editorial-longform/preview-mobile.jpg" alt="03 롱폼 기사형 모바일 미리보기(첫 부분)" width="230" height="470"><span>모바일 390px</span></a>
+  </div>
+  <div class="text">
+    <section><h3>메뉴 5개</h3><ol class="menu"><li>10년의 기록</li>
+<li>사람들</li>
+<li>예배</li>
+<li>함께하는 일</li>
+<li>찾아오기</li></ol>
+      <h3>특징</h3><ul><li>좁은 단일 컬럼(680px), 큰 세리프 본문, 드롭캡. 카드와 그리드 없음.</li>
+<li>“10년의 기록”을 맨 앞에 둠. 연표 9칸은 틀만 있고 값은 비어 있음.</li>
+<li>모바일은 번호 달린 “이 글의 차례”가 햄버거를 대신함(자바스크립트 없음).</li></ul></section>
+    <section><h3>자체 검수</h3><p>점수: 20/20, 강신호 0개, 약신호 1개(W5: 사진 캡션 3곳의 em dash).</p>
+      <h3>교회 확인 필요</h3><ul><li>창립일, 첫 모임 장소, 해마다 있었던 일(연표 9칸)</li>
+<li>담임목사 이름·소개 글(본인 동의), 명단 공개 여부</li>
+<li>예배, 조 모임, 기도 모임, 학생부 시간</li>
+<li>사진 3장, “작은 교회라 하는 일도 많지 않습니다” 어조가 괜찮은지</li></ul></section>
+  </div>
+  <p class="more"><a href="03-editorial-longform/index.html">시안 열기</a> · <a href="03-editorial-longform/README.md">README</a></p>
+</article>
+<article id="v04">
+  <header><span class="no">04</span><h2>리소 인쇄 소식지</h2><p class="meta">디자인 팩 <code>web-risograph-print</code> · 메뉴 한 주의 리듬</p></header>
+  <div class="shots">
+    <a class="desk" href="04-risograph-print/index.html"><img src="04-risograph-print/preview-desktop.jpg" alt="04 리소 인쇄 소식지 데스크톱 미리보기(첫 부분)" width="760" height="470"><span>데스크톱 · 눌러서 페이지 열기</span></a>
+    <a class="mob" href="04-risograph-print/index.html"><img src="04-risograph-print/preview-mobile.jpg" alt="04 리소 인쇄 소식지 모바일 미리보기(첫 부분)" width="230" height="470"><span>모바일 390px</span></a>
+  </div>
+  <div class="text">
+    <section><h3>메뉴 5개</h3><ol class="menu"><li>주일</li>
+<li>주중</li>
+<li>공동체</li>
+<li>소개</li>
+<li>소식</li></ol>
+      <h3>특징</h3><ul><li>일~토 7칸 띠를 두고 확정된 것만 칠하고 나머지는 비워 둠.</li>
+<li>잉크 3도, 판 어긋남 2~3px, 종이 결(그레인). 형광 핑크·보라는 쓰지 않음.</li>
+<li>메뉴 이름이 짧아 390px에서 5칸이 한 줄에 들어감(칸 높이 56px).</li></ul></section>
+    <section><h3>자체 검수</h3><p>결과: 강신호 0개. 약신호로 볼 여지 2개: 메뉴 띠 아래 14px 보조 글자(T4 근처), 섹션마다 큰 제목+한 줄 반복(L7 근처).</p>
+      <h3>교회 확인 필요</h3><ul><li>예배 시간 4개와 새벽 기도회 요일</li>
+<li>수요 예배가 실제로 있는지(제목 문장이 수요일을 말함)</li>
+<li>조 모임이 모이는 때, 학생부의 다른 모임</li>
+<li>사진 2장, 정회원 모임 설명 문장</li></ul></section>
+  </div>
+  <p class="more"><a href="04-risograph-print/index.html">시안 열기</a> · <a href="04-risograph-print/README.md">README</a></p>
+</article>
+<article id="v05">
+  <header><span class="no">05</span><h2>택타일 에디토리얼</h2><p class="meta">디자인 팩 <code>web-tactile-luxury-editorial</code> · 메뉴 현행 5메뉴</p></header>
+  <div class="shots">
+    <a class="desk" href="05-tactile-editorial/index.html"><img src="05-tactile-editorial/preview-desktop.jpg" alt="05 택타일 에디토리얼 데스크톱 미리보기(첫 부분)" width="760" height="470"><span>데스크톱 · 눌러서 페이지 열기</span></a>
+    <a class="mob" href="05-tactile-editorial/index.html"><img src="05-tactile-editorial/preview-mobile.jpg" alt="05 택타일 에디토리얼 모바일 미리보기(첫 부분)" width="230" height="470"><span>모바일 390px</span></a>
+  </div>
+  <div class="text">
+    <section><h3>메뉴 5개</h3><ol class="menu"><li>교회 소개</li>
+<li>10년의 기록</li>
+<li>예배와 말씀</li>
+<li>공동체</li>
+<li>소식</li></ol>
+      <h3>특징</h3><ul><li>메뉴를 바꾸지 않은 대조군. 다른 안과 비교할 때 차이가 메뉴 때문인지 만듦새 때문인지 가려 줌.</li>
+<li>잡지 차례처럼 01~05 번호와 한 줄 설명으로 메뉴를 다시 보여 줌.</li>
+<li>장식은 그레인, 사진 자리 사선 무늬, 시간표 그림자 3개가 상한.</li></ul></section>
+    <section><h3>자체 검수</h3><p>결과: 강신호 0개, 약신호 2개(W5 em dash 반복, T6/R3 경계 장식 상한). 합격선 이내.</p>
+      <h3>교회 확인 필요</h3><ul><li>예배 4종 시간, 창립일, 해마다 행사 이름</li>
+<li>담임목사 인사말 원고</li>
+<li>사진 5~6장, 조 모임 요일·장소를 공개해도 되는지</li>
+<li>“처음 오시는 분께” 3단계, 층 그림이 실제와 맞는지</li></ul></section>
+  </div>
+  <p class="more"><a href="05-tactile-editorial/index.html">시안 열기</a> · <a href="05-tactile-editorial/README.md">README</a></p>
+</article>
+<p class="note">검수 기준은 <code>design/anti-ai-checklist.md</code> 20항목입니다(합격선: 강신호 0개, 약신호 2개 이하). 5안 모두 서체를 Google Fonts·jsDelivr에서 불러오므로 채택 시 <code>landing/_headers</code>의 CSP에 두 호스트를 허용해야 합니다. 이전 3안(A·B·C)은 <a href="../index.html">상위 갤러리</a>에 있고, 메뉴 제안과 다음 단계는 <a href="README.md">README.md</a>에 있습니다.</p>
+</div>
+</body>
+</html>
