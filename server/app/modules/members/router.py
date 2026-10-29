@@ -4,6 +4,7 @@ GET  /api/v1/members                                — 교인 목록(담임목�
 GET  /api/v1/members/me                             — 내 교인 정보·역할
 GET  /api/v1/members/roles                          — 역할 코드표
 GET  /api/v1/members/signup-queue                   — 승인 대기 계정(담임목사·시스템 관리자)
+GET  /api/v1/members/pending                        — 승인 대기 계정 최소 목록(이메일은 sysadmin만 전체)
 POST /api/v1/members/signup-queue/{user_id}/approve — 승인(교인 연결/생성 + 역할 부여)
 POST /api/v1/members/signup-queue/{user_id}/reject  — 거절
 POST /api/v1/members/{user_id}/approve | reject     — 위와 동일(앱 계약용 별칭, pastor/sysadmin 전용)
@@ -78,6 +79,44 @@ async def signup_queue(session: SessionDep, _admin: AdminDep):
                 "nickname": u.nickname,
                 "email": u.email,
                 "oauth_provider": u.oauth_provider,
+                "created_at": u.created_at.isoformat() if u.created_at else None,
+            }
+            for u in rows
+        ]
+    }
+
+
+def _mask_email(email: str | None) -> str | None:
+    """이메일 마스킹 — 로컬파트 첫 글자만 남긴다(예: k***@example.com)."""
+    if not email or "@" not in email:
+        return None if not email else "***"
+    local, domain = email.split("@", 1)
+    return f"{local[:1]}***@{domain}"
+
+
+@router.get("/pending")
+async def pending_list(session: SessionDep, admin: AdminDep):
+    """승인 대기 계정 최소 목록(데이터 최소화).
+
+    필드: id(=user_id, users.id), nickname(교회에서 부르는 이름), email, created_at.
+    email은 시스템 관리자에게만 전체, 담임목사에게는 마스킹해 보여준다(본인 확인은 이름으로 충분).
+    승인/거절은 `POST /api/v1/members/{id}/approve|reject`.
+    """
+    is_sysadmin = "sysadmin" in await get_user_roles(session, admin)
+    rows = (
+        await session.execute(
+            select(User)
+            .where(User.approval_status == "pending", User.is_bot.is_(False))
+            .order_by(User.created_at)
+        )
+    ).scalars().all()
+    return {
+        "items": [
+            {
+                "id": u.id,
+                "user_id": u.id,
+                "nickname": u.nickname,
+                "email": u.email if is_sysadmin else _mask_email(u.email),
                 "created_at": u.created_at.isoformat() if u.created_at else None,
             }
             for u in rows
