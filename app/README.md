@@ -85,7 +85,7 @@ C:\dev\flutter\bin\flutter.bat build apk          # Android SDK 필요
 - [ ] **macOS**: 번들 ID만 바꿈. `PRODUCT_NAME = sebastian`과 `sebastian.app` 참조는 Xcode 프로젝트 변경 위험으로 그대로 둠(macOS 빌드는 범위 밖).
 - [ ] **OAuth 식별자**: `ios/Runner/Info.plist` URL Scheme(구글 reversed client ID, `kakao<앱키>`)와 `web/index.html`의 `google-signin-client_id`는 `TODO_REPLACE`. 교회용 구글·카카오 앱 등록 후 교체.
 - [ ] **Firebase**: 원본에 `firebase_options.dart`·`google-services.json`·`GoogleService-Info.plist`가 없었다(푸시 FCM은 서버 쪽). 앱 푸시 도입 시 새로 생성.
-- [ ] **서버 계약**: `approval_status`·`roles`·`is_full_member` 필드, 가입 시 이름·동의(14세 미만 보호자 동의) 입력 단계, 초대코드 게이트(`invite_required`) 제거 — 앱에는 아직 초대코드 흐름 코드가 남아 있다.
+- [ ] **서버 계약**: `approval_status`·`roles`·`is_full_member` 필드, 14세 미만 보호자 동의 단계. 앱의 초대코드 흐름은 제거했고 이메일 회원가입(이름·이메일·비밀번호·필수 동의 2개 → 자동 로그인 → `/approval`)이 들어갔다. 소셜 신규 가입의 필수 동의 수집은 초대코드 다이얼로그와 함께 빠졌으므로 OAuth 키 발급 시 다시 설계한다.
 - [ ] **메신저 새 대화**: contacts 제거로 1:1·그룹 대화 시작 버튼이 없다. 교인 명부·조 편성 기반 생성으로 대체(FR-MSG-01·02).
 - [ ] **약관·개인정보처리방침** 정식 문안(PRD NFR-06).
 - [ ] **로고**: `assets/images/logo_placeholder.png`(임시 십자가) → 박혜빈 시안으로 같은 파일명 교체. 런처·웹 아이콘은 Flutter 기본 아이콘 그대로.

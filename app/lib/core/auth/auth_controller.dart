@@ -1,4 +1,3 @@
-import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:flutter/foundation.dart' show kIsWeb;
@@ -15,42 +14,6 @@ import '../../features/profile/block_providers.dart';
 import '../api/api_client.dart';
 import '../widgets/timezones.dart';
 import '../ws/ws_client.dart';
-
-/// 초대제 서비스: 소셜 신규 가입에는 초대코드가 필요하다.
-/// 서버 `/auth/oauth/{provider}`가 신규 사용자에게 초대코드 없이 오면
-/// `403 {"detail":{"code":"invite_required",...}}`를 반환하는데,
-/// 그 응답을 일반 실패와 구분하기 위해 이 예외로 변환한다.
-/// 호출 측(로그인 화면)은 이걸 잡아 초대코드 입력 다이얼로그를 띄우고,
-/// **같은 소셜 토큰을 재사용**해 invite_code와 함께 재요청한다.
-class InviteRequiredException implements Exception {
-  /// 서버가 준 안내 메시지(없으면 null). 화면 안내에 활용 가능.
-  final String? message;
-  const InviteRequiredException([this.message]);
-
-  @override
-  String toString() => 'InviteRequiredException(${message ?? ''})';
-}
-
-/// [ApiException]이 초대코드 필요(403 + detail.code=="invite_required") 응답인지
-/// 판별해 그렇다면 [InviteRequiredException]으로 변환한다. 아니면 null.
-/// 서버 메시지 본문은 `{"detail":{"code":...,"message":...}}` 형태를 가정하되,
-/// 파싱 실패·형태 불일치 시에는 변환하지 않는다(일반 실패로 처리).
-InviteRequiredException? _asInviteRequired(ApiException e) {
-  if (e.status != 403) return null;
-  try {
-    final decoded = jsonDecode(e.message);
-    if (decoded is Map && decoded['detail'] is Map) {
-      final detail = decoded['detail'] as Map;
-      if (detail['code'] == 'invite_required') {
-        final msg = detail['message'];
-        return InviteRequiredException(msg is String ? msg : null);
-      }
-    }
-  } catch (_) {
-    // 본문이 JSON이 아니거나 형태가 다르면 초대 필요 신호로 보지 않는다.
-  }
-  return null;
-}
 
 class AuthState {
   final bool loading;
@@ -251,7 +214,6 @@ class AuthController extends Notifier<AuthState> {
     required String email,
     required String password,
     required String nickname,
-    required String inviteCode,
     String? timezone,
     String? turnstileToken,
   }) async {
@@ -259,7 +221,6 @@ class AuthController extends Notifier<AuthState> {
       'email': email,
       'password': password,
       'nickname': nickname,
-      'invite_code': inviteCode,
       'timezone': timezone ?? kDefaultTimezone,
       if (turnstileToken != null) 'turnstile_token': turnstileToken,
     });
@@ -282,57 +243,41 @@ class AuthController extends Notifier<AuthState> {
   /// google_sign_in으로 받은 idToken을 서버 OAuth 엔드포인트로 보내고,
   /// 응답을 일반 로그인과 **동일한** 성공 흐름으로 처리한다.
   /// 서버 미설정 시 503을 던지며, 호출 측에서 안내 처리한다.
-  ///
-  /// 초대제: 신규 가입에는 초대코드가 필요하다. [inviteCode]가 있으면 함께 보내고,
-  /// 없거나 서버가 초대 필요(403 invite_required)를 주면 [InviteRequiredException]을
-  /// 던져 호출 측이 코드 입력을 받게 한다(같은 idToken 재사용).
-  Future<void> loginWithGoogle(String idToken, {String? inviteCode}) async {
-    await _oauthLogin('google', {'id_token': idToken}, inviteCode);
+  Future<void> loginWithGoogle(String idToken) async {
+    await _oauthLogin('google', {'id_token': idToken});
   }
 
   /// Apple identity 토큰으로 로그인.
   /// sign_in_with_apple로 받은 identityToken을 서버 OAuth 엔드포인트로 보내고,
   /// 응답을 일반 로그인과 **동일한** 성공 흐름으로 처리한다.
   /// 서버 미설정 시 503을 던지며, 호출 측에서 안내 처리한다.
-  /// 초대제 흐름은 [loginWithGoogle] 참고.
-  Future<void> loginWithApple(String identityToken, {String? inviteCode}) async {
-    await _oauthLogin('apple', {'identity_token': identityToken}, inviteCode);
+  Future<void> loginWithApple(String identityToken) async {
+    await _oauthLogin('apple', {'identity_token': identityToken});
   }
 
   /// Kakao access 토큰으로 로그인.
   /// kakao_flutter_sdk_user로 받은 accessToken을 서버 OAuth 엔드포인트로 보내고,
   /// 응답을 일반 로그인과 **동일한** 성공 흐름으로 처리한다.
   /// 서버 미설정 시 503을 던지며, 호출 측에서 안내 처리한다.
-  /// 초대제 흐름은 [loginWithGoogle] 참고.
-  Future<void> loginWithKakao(String accessToken, {String? inviteCode}) async {
-    await _oauthLogin('kakao', {'access_token': accessToken}, inviteCode);
+  Future<void> loginWithKakao(String accessToken) async {
+    await _oauthLogin('kakao', {'access_token': accessToken});
   }
 
   /// 소셜 OAuth 로그인 공용 헬퍼.
   /// [tokenBody]는 provider별 토큰 키(예: {'id_token': ...}).
-  /// [inviteCode]가 비어있지 않으면 본문에 `invite_code`를 추가해 신규 가입을 허용.
-  /// 서버가 초대 필요(403 invite_required)를 주면 [InviteRequiredException]으로
-  /// 변환해 던진다(틀린 코드 재전송 시에도 동일 — 호출 측이 재입력 유도).
+  /// 신규 사용자는 서버가 승인 대기(pending)로 만든다(초대코드 없음 — 관리자 승인 큐).
   Future<void> _oauthLogin(
     String provider,
     Map<String, dynamic> tokenBody,
-    String? inviteCode,
   ) async {
     _wireApi();
     final body = {
       ...tokenBody,
-      if (inviteCode != null && inviteCode.isNotEmpty) 'invite_code': inviteCode,
       // BL-47: 웹은 refresh 토큰을 HttpOnly 쿠키로 받는다(XSS 방어).
       if (kIsWeb) 'use_cookie': true,
     };
-    try {
-      final res = await _api.post('/auth/oauth/$provider', body);
-      await _applyLoginResult(res);
-    } on ApiException catch (e) {
-      final invite = _asInviteRequired(e);
-      if (invite != null) throw invite;
-      rethrow;
-    }
+    final res = await _api.post('/auth/oauth/$provider', body);
+    await _applyLoginResult(res);
   }
 
   /// 로그인 응답(access/refresh/user)을 토큰 저장·상태 갱신·WS 연결로 반영.

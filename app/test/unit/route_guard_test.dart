@@ -30,9 +30,67 @@ void main() {
     return churchRedirect(auth: a, isWeb: web, uri: uri, location: uri.path);
   }
 
-  test('복원 중에는 스플래시', () {
-    expect(go(loading, '/home'), '/splash');
+  test('복원 중에는 스플래시(원래 주소는 from에 보존)', () {
+    expect(go(loading, '/home'), '/splash?from=%2Fhome');
+    expect(go(loading, '/prayer?tab=2'), '/splash?from=%2Fprayer%3Ftab%3D2');
+    expect(go(loading, '/'), '/splash');
     expect(go(loading, '/splash'), isNull);
+    expect(go(loading, '/splash?from=%2Fhome'), isNull);
+  });
+
+  group('딥링크는 auth 복원(loading)을 거쳐도 사라지지 않는다', () {
+    test('loading + /ask → 그대로(웹·앱)', () {
+      expect(go(loading, '/ask'), isNull);
+      expect(go(loading, '/ask', web: true), isNull);
+    });
+
+    test('loading + /login(쿼리 포함) → 그대로', () {
+      expect(go(loading, '/login'), isNull);
+      expect(go(loading, '/login', web: true), isNull);
+      expect(go(loading, '/login?from=%2Fprayer', web: true), isNull);
+    });
+
+    test('loading + 약관·비밀번호 재설정·(웹)공개 메뉴 → 그대로', () {
+      expect(go(loading, '/legal/privacy'), isNull);
+      expect(go(loading, '/forgot-password'), isNull);
+      expect(go(loading, '/auth/reset-password?token=t'), isNull);
+      expect(go(loading, '/history', web: true), isNull);
+      // 앱은 공개 메뉴가 로그인 게이트 뒤 → 스플래시에 보존.
+      expect(go(loading, '/history'), '/splash?from=%2Fhistory');
+    });
+
+    test('loading + /home(웹) → 복원 후 비로그인이면 예전처럼 로그인', () {
+      final splash = go(loading, '/home', web: true);
+      expect(splash, '/splash?from=%2Fhome');
+      // 복원 완료(비로그인): 스플래시가 보존 주소로 이어가고, 그 주소가 다시 가드를 거친다.
+      expect(go(out, splash!, web: true), '/home');
+      expect(go(out, '/home', web: true), '/login');
+    });
+
+    test('loading + /home(앱) → 복원 후 비로그인이면 로그인, 승인 교인이면 /home', () {
+      final splash = go(loading, '/home')!;
+      expect(go(out, splash), '/home');
+      expect(go(out, '/home'), '/login');
+      expect(go(member, splash), '/home');
+      expect(go(member, '/home'), isNull);
+    });
+
+    test('loading + 교인 경로 → 복원 후 승인 교인이면 그 경로(쿼리 포함)로', () {
+      final splash = go(loading, '/settings?x=1')!;
+      expect(go(member, splash), '/settings?x=1');
+    });
+
+    test('from 없는 스플래시는 예전처럼 공개 홈·로그인·홈', () {
+      expect(go(out, '/splash', web: true), '/about');
+      expect(go(out, '/splash'), '/login');
+      expect(go(member, '/splash'), '/home');
+    });
+
+    test('스플래시 from이 외부 주소·스플래시면 무시', () {
+      expect(go(out, '/splash?from=%2F%2Fevil.example'), '/login');
+      expect(go(out, '/splash?from=https%3A%2F%2Fevil.example'), '/login');
+      expect(go(out, '/splash?from=%2Fsplash'), '/login');
+    });
   });
 
   test('약관·비밀번호 재설정은 항상 허용', () {

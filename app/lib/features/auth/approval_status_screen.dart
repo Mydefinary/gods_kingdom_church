@@ -6,16 +6,19 @@ import '../../core/auth/auth_controller.dart';
 import '../../core/auth/roles.dart';
 import '../../core/platform.dart';
 import '../../core/widgets/church_logo.dart';
+import '../assistant/ask_church_entry.dart';
 import '../public/public_menu.dart';
 
 /// 가입 승인 상태 안내(FR-AUTH-02, FR-APP-01) — 승인 대기·거절 사용자가 보는 유일한 화면(앱).
 ///
-/// - pending: "관리자 승인을 기다리고 있어요" + 상태 새로고침
+/// - pending: "가입이 접수되었습니다" + 승인 전에 쓸 수 있는 것(공개 메뉴·교회에 물어보기)
+///   + 상태 새로고침. 회원가입 직후 라우터 가드가 이 화면으로 보낸다.
 /// - rejected: 거절 안내 + 문의 방법(placeholder)
 /// - approved: 정상 흐름에서는 라우터가 /home으로 보내므로 보이지 않는다(안전망으로 버튼만).
 /// 웹은 방문자 권한으로 공개 메뉴를 계속 볼 수 있어 "공개 메뉴 보기"를 함께 둔다.
+/// 이메일 인증 메일이 안 나가도(데모) 이 화면은 막히지 않는다(미인증 배너는 별도).
 ///
-/// TODO(church): 이름·동의(14세 미만 보호자 동의) 입력 단계는 서버 가입 API 확정 후 추가.
+/// TODO(church): 14세 미만 보호자 동의 단계는 정책 확정 후 추가.
 class ApprovalStatusScreen extends ConsumerStatefulWidget {
   const ApprovalStatusScreen({super.key});
 
@@ -51,7 +54,7 @@ class _ApprovalStatusScreenState extends ConsumerState<ApprovalStatusScreen> {
       ApprovalStatus.pending => (
           Icons.hourglass_top_outlined,
           '승인 대기 중',
-          '가입 신청이 접수되었어요.\n관리자(담임목사·시스템 관리자)가 확인한 뒤 승인하면 교인 기능을 쓸 수 있어요.',
+          '가입이 접수되었습니다.\n교회 관리자가 확인한 뒤 교인 공간이 열립니다.',
         ),
       ApprovalStatus.rejected => (
           Icons.block_outlined,
@@ -84,6 +87,10 @@ class _ApprovalStatusScreenState extends ConsumerState<ApprovalStatusScreen> {
                 const SizedBox(height: 12),
                 Text('계정: ${auth.nickname}', style: theme.textTheme.bodySmall),
               ],
+              if (status == ApprovalStatus.pending) ...[
+                const SizedBox(height: 20),
+                _MeanwhileCard(isWeb: isWeb),
+              ],
               const SizedBox(height: 24),
               if (status == ApprovalStatus.pending)
                 FilledButton.icon(
@@ -104,12 +111,62 @@ class _ApprovalStatusScreenState extends ConsumerState<ApprovalStatusScreen> {
                 ),
               ],
               const SizedBox(height: 8),
+              OutlinedButton.icon(
+                onPressed: () => context.push(askChurchPath),
+                icon: const Icon(Icons.chat_bubble_outline),
+                label: const Text('교회에 물어보기'),
+              ),
+              const SizedBox(height: 8),
               TextButton(
                 onPressed: () => ref.read(authProvider.notifier).logout(),
                 child: const Text('로그아웃'),
               ),
             ],
           ),
+        ),
+      ),
+    );
+  }
+}
+
+/// 승인 전에도 쓸 수 있는 것 안내(방문자 권한).
+/// 웹은 공개 메뉴 5개를 계속 볼 수 있고, 앱·웹 모두 "교회에 물어보기"를 쓸 수 있다.
+class _MeanwhileCard extends StatelessWidget {
+  const _MeanwhileCard({required this.isWeb});
+  final bool isWeb;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final items = <String>[
+      if (isWeb) '공개 메뉴(교회 소개 · 10년의 기록 · 예배와 말씀 · 공동체 · 소식)',
+      '교회에 물어보기(예배 시간 · 오시는 길 · 처음 오시는 분 안내)',
+    ];
+    return Card(
+      key: const Key('approval-meanwhile'),
+      margin: EdgeInsets.zero,
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('승인 전에도 이용할 수 있어요', style: theme.textTheme.titleMedium),
+            const SizedBox(height: 8),
+            for (final t in items)
+              Padding(
+                padding: const EdgeInsets.only(top: 4),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.only(top: 4, right: 8),
+                      child: Icon(Icons.check, size: 18, color: theme.colorScheme.primary),
+                    ),
+                    Expanded(child: Text(t, style: theme.textTheme.bodyLarge)),
+                  ],
+                ),
+              ),
+          ],
         ),
       ),
     );

@@ -19,25 +19,35 @@ import '../assistant/ask_church_entry.dart';
 
 const _kRememberedEmail = 'remembered_email';
 
+/// 로그인 / 회원가입 화면.
+///
+/// - 상단 전환(로그인 | 회원가입)과 하단 링크("아직 계정이 없으신가요? 회원가입")로 모드를 바꾼다.
+/// - 회원가입: 이름(교회에서 부르는 이름)·이메일·비밀번호(8자 이상)+확인·필수 동의 2개(IMP-47).
+///   성공하면 바로 로그인되고, 승인 전 상태라 라우터 가드가 가입 상태 화면(/approval)으로 보낸다.
+/// - 초대코드는 쓰지 않는다(소셜 로그인 + 관리자 승인 큐, PRD·CLAUDE.md §3).
+/// - 이메일 인증 메일이 안 나가도(데모: 메일 키 없음) 가입을 막지 않는다 — 미인증 배너만 남는다.
 class LoginScreen extends ConsumerStatefulWidget {
-  const LoginScreen({super.key});
+  const LoginScreen({super.key, this.initialRegister = false});
+
+  /// true면 회원가입 모드로 연다(테스트·직접 진입용).
+  final bool initialRegister;
 
   @override
   ConsumerState<LoginScreen> createState() => _LoginScreenState();
 }
 
 class _LoginScreenState extends ConsumerState<LoginScreen> {
+  final _formKey = GlobalKey<FormState>();
   final _email = TextEditingController();
   final _password = TextEditingController();
+  final _passwordConfirm = TextEditingController();
   final _nickname = TextEditingController();
-  final _invite = TextEditingController();
-  bool _registerMode = false;
+  late bool _registerMode = widget.initialRegister;
   bool _busy = false;
   bool _remember = true;
   // 회원가입 필수 동의(IMP-47) — 둘 다 체크해야 가입 버튼 활성.
   bool _agreeTerms = false;
   bool _agreePrivacy = false;
-  String _timezone = kDefaultTimezone;
   String? _error;
   // 409(이미 가입된 이메일)일 때만 true → "로그인하기" 액션을 노출한다.
   bool _emailExists = false;
@@ -76,8 +86,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     _turnstileController.dispose();
     _email.dispose();
     _password.dispose();
+    _passwordConfirm.dispose();
     _nickname.dispose();
-    _invite.dispose();
     super.dispose();
   }
 
@@ -101,7 +111,20 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     }
   }
 
+  /// 로그인/회원가입 모드 전환 — 오류 안내와 검증 표시를 지운다(입력한 이메일은 유지).
+  void _setMode(bool register) {
+    if (register == _registerMode) return;
+    setState(() {
+      _registerMode = register;
+      _emailExists = false;
+      _error = null;
+    });
+    _formKey.currentState?.reset();
+  }
+
   Future<void> _submit() async {
+    // 회원가입은 입력 검증(이름·이메일·비밀번호 8자·확인 일치)을 먼저 통과해야 한다.
+    if (_registerMode && !(_formKey.currentState?.validate() ?? false)) return;
     // 안내·오류 문구는 비동기 전에 캡처(BuildContext 교차 참조 회피).
     final l10n = context.l10n;
     setState(() {
@@ -112,30 +135,33 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     try {
       final auth = ref.read(authProvider.notifier);
       if (_registerMode) {
+        // 가입 성공 시 컨트롤러가 곧바로 로그인한다 → 승인 전이므로 라우터 가드가
+        // 가입 상태 화면(/approval)으로 보낸다. 인증 메일 발송 여부와 무관하게 진행.
         await auth.register(
           email: _email.text.trim(),
           password: _password.text,
           nickname: _nickname.text.trim(),
-          inviteCode: _invite.text.trim(),
-          timezone: _timezone,
+          timezone: kDefaultTimezone,
           turnstileToken: _turnstileToken,
         );
-        if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(l10n.loginRegisterSuccess),
-              duration: const Duration(seconds: 4),
-            ),
-          );
-        }
       } else {
         await auth.login(email: _email.text.trim(), password: _password.text);
       }
       await _persistRememberedEmail();
+      // 라우터 밖(단독 위젯)에서 쓰일 때를 대비한 안전망 — 가드가 이미 옮겼으면 무시된다.
+      if (_registerMode && mounted) {
+        final router = GoRouter.maybeOf(context);
+        final st = ref.read(authProvider);
+        if (router != null && st.loggedIn && !st.approvedMember) {
+          final here = router.routerDelegate.currentConfiguration.uri.path;
+          if (here != '/approval') router.go('/approval');
+        }
+      }
     } catch (e) {
       // 가입 모드에서 409면 "이미 가입된 이메일" — 명확한 안내 + 로그인 전환 유도.
       final emailExists =
           _registerMode && e is ApiException && e.status == 409;
+      if (!mounted) return;
       setState(() {
         _emailExists = emailExists;
         if (emailExists) {
@@ -168,13 +194,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
   /// 409(이미 가입된 이메일) 안내에서 "로그인하기"를 눌렀을 때:
   /// 입력한 이메일은 그대로 두고 로그인 모드로 전환해 비밀번호만 입력받게 한다.
-  void _switchToLogin() {
-    setState(() {
-      _registerMode = false;
-      _emailExists = false;
-      _error = null;
-    });
-  }
+  void _switchToLogin() => _setMode(false);
 
   /// Google 로그인(모바일): 커스텀 버튼 탭 → ID 토큰 획득 → 서버 OAuth 로그인.
   /// 웹은 GIS 렌더 버튼을 쓰므로 이 경로 대신 [_googleLoginWithToken]이
@@ -185,14 +205,13 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       cancelType: GoogleSignInCancelled,
       obtainToken: () =>
           ref.read(googleSignInServiceProvider).obtainIdToken(),
-      submit: (token, invite) => ref
-          .read(authProvider.notifier)
-          .loginWithGoogle(token, inviteCode: invite),
+      submit: (token) =>
+          ref.read(authProvider.notifier).loginWithGoogle(token),
     );
   }
 
   /// 웹 GIS 버튼에서 idToken이 도착했을 때: 서버 OAuth 로그인으로 연결.
-  /// (모바일 [_googleLogin]과 동일한 서버 흐름·초대코드 흐름·에러 처리를 공유)
+  /// (모바일 [_googleLogin]과 동일한 서버 흐름·에러 처리를 공유)
   /// 토큰은 이미 스트림으로 받았으므로 obtainToken은 그 토큰을 그대로 돌려준다.
   Future<void> _googleLoginWithToken(String idToken) {
     if (!mounted) return Future.value();
@@ -200,55 +219,47 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       label: context.l10n.providerGoogle,
       cancelType: GoogleSignInCancelled,
       obtainToken: () async => idToken,
-      submit: (token, invite) => ref
-          .read(authProvider.notifier)
-          .loginWithGoogle(token, inviteCode: invite),
+      submit: (token) =>
+          ref.read(authProvider.notifier).loginWithGoogle(token),
     );
   }
 
   /// Apple 로그인: identity 토큰 획득 → 서버 OAuth 로그인 → 일반 로그인과 동일 흐름.
-  /// 취소는 조용히 무시, 서버 미설정(503)·기타 실패는 안내, 신규 가입은 초대코드 흐름.
+  /// 취소는 조용히 무시, 서버 미설정(503)·기타 실패는 안내.
   Future<void> _appleLogin() {
     return _socialLogin(
       label: context.l10n.providerApple,
       cancelType: AppleSignInCancelled,
       obtainToken: () =>
           ref.read(appleSignInServiceProvider).obtainIdentityToken(),
-      submit: (token, invite) => ref
-          .read(authProvider.notifier)
-          .loginWithApple(token, inviteCode: invite),
+      submit: (token) =>
+          ref.read(authProvider.notifier).loginWithApple(token),
     );
   }
 
   /// 카카오 로그인: access 토큰 획득 → 서버 OAuth 로그인 → 일반 로그인과 동일 흐름.
-  /// 취소는 조용히 무시, 서버 미설정(503)·기타 실패는 안내, 신규 가입은 초대코드 흐름.
+  /// 취소는 조용히 무시, 서버 미설정(503)·기타 실패는 안내.
   Future<void> _kakaoLogin() {
     return _socialLogin(
       label: context.l10n.providerKakao,
       cancelType: KakaoSignInCancelled,
       obtainToken: () =>
           ref.read(kakaoSignInServiceProvider).obtainAccessToken(),
-      submit: (token, invite) => ref
-          .read(authProvider.notifier)
-          .loginWithKakao(token, inviteCode: invite),
+      submit: (token) =>
+          ref.read(authProvider.notifier).loginWithKakao(token),
     );
   }
 
   /// 소셜 로그인 공용 흐름(Google/Apple/Kakao).
   ///
   /// 1) 소셜 토큰을 받는다([obtainToken]). 사용자가 취소하면([cancelType]) 조용히 종료.
-  /// 2) [submit](token, inviteCode)로 서버 OAuth 로그인. register 모드에 초대코드가
-  ///    입력돼 있으면 처음부터 함께 보낸다.
-  /// 3) 서버가 초대 필요([InviteRequiredException])를 주면 → 초대코드 입력 다이얼로그를
-  ///    띄우고, **같은 토큰을 재사용**해 invite_code와 함께 재요청. 코드가 틀려 다시
-  ///    invite_required면 "초대코드가 올바르지 않아요" 안내와 함께 재입력을 받는다.
-  ///    사용자가 취소하면 조용히 종료.
-  /// 4) 503(미설정)·기타 실패는 안내 문구 표시.
+  /// 2) [submit](token)으로 서버 OAuth 로그인. 신규 사용자는 서버가 승인 대기로 만든다.
+  /// 3) 503(미설정)·기타 실패는 안내 문구 표시.
   Future<void> _socialLogin({
     required String label,
     required Type cancelType,
     required Future<String> Function() obtainToken,
-    required Future<void> Function(String token, String? inviteCode) submit,
+    required Future<void> Function(String token) submit,
   }) async {
     // 오류 문구는 비동기 전에 캡처(BuildContext 교차 참조 회피).
     final l10n = context.l10n;
@@ -258,345 +269,323 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     });
     try {
       final token = await obtainToken();
-      // register 모드에 이미 입력된 초대코드가 있으면 우선 함께 전송.
-      String? invite =
-          _registerMode && _invite.text.trim().isNotEmpty ? _invite.text.trim() : null;
-      bool retried = false; // 다이얼로그 재입력 후의 invite_required = 코드 오류.
-      while (true) {
-        try {
-          await submit(token, invite);
-          break; // 성공 → 기존 로그인 성공 흐름.
-        } on InviteRequiredException {
-          if (!mounted) return;
-          final entered = await _promptInviteCode(wrongCode: retried);
-          if (entered == null) return; // 취소 → 조용히 종료.
-          invite = entered;
-          retried = true;
-        }
-      }
+      await submit(token);
     } on ApiException catch (e) {
+      if (!mounted) return;
       setState(() => _error = e.status == 503
           ? l10n.socialPending(label)
           : l10n.socialFailed(label));
     } catch (e) {
       // 사용자 취소(GoogleSignInCancelled 등)는 에러 아님 — 조용히 종료.
       if (e.runtimeType == cancelType) return;
+      if (!mounted) return;
       setState(() => _error = l10n.socialFailed(label));
     } finally {
       if (mounted) setState(() => _busy = false);
     }
   }
 
-  /// 초대코드 입력 다이얼로그(소셜 신규 가입 경로). 확인 시 입력값(trim, 빈 값이면
-  /// 다시 받기 위해 닫지 않음), 취소/닫기 시 null을 반환한다. [wrongCode]면 코드
-  /// 오류 안내를 함께 표시.
-  ///
-  /// 소셜 로그인의 신규 가입 경로도 회원가입과 동일한 필수 동의(이용약관·개인정보
-  /// 수집·이용, 민감정보 포함)를 받아야 하므로(IMP-47), 이 다이얼로그에 동의
-  /// 체크박스를 함께 두고 둘 다 체크해야 확인 버튼을 활성화한다.
-  Future<String?> _promptInviteCode({required bool wrongCode}) {
-    final controller = TextEditingController();
-    final l10n = context.l10n;
-    return showDialog<String>(
-      context: context,
-      barrierDismissible: false,
-      builder: (ctx) {
-        String? fieldError = wrongCode ? l10n.inviteCodeInvalid : null;
-        bool agreeTerms = false;
-        bool agreePrivacy = false;
-        return StatefulBuilder(
-          builder: (ctx, setLocal) {
-            final consented = agreeTerms && agreePrivacy;
-            return AlertDialog(
-              title: Text(l10n.inviteDialogTitle),
-              content: SingleChildScrollView(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(l10n.inviteDialogBody),
-                    const SizedBox(height: 12),
-                    TextField(
-                      controller: controller,
-                      autofocus: true,
-                      decoration: InputDecoration(
-                        labelText: l10n.loginInviteCodeLabel,
-                        errorText: fieldError,
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    // 소셜 신규 가입에도 필수 동의를 받는다(IMP-47).
-                    _ConsentCheckbox(
-                      value: agreeTerms,
-                      onChanged: (v) =>
-                          setLocal(() => agreeTerms = v ?? false),
-                      label: l10n.consentTerms,
-                      onView: () => context.push('/legal/terms'),
-                      viewLabel: l10n.consentView,
-                    ),
-                    _ConsentCheckbox(
-                      value: agreePrivacy,
-                      onChanged: (v) =>
-                          setLocal(() => agreePrivacy = v ?? false),
-                      label: l10n.consentPrivacy,
-                      onView: () => context.push('/legal/privacy'),
-                      viewLabel: l10n.consentView,
-                    ),
-                  ],
-                ),
-              ),
-              actions: [
-                TextButton(
-                  onPressed: () => Navigator.of(ctx).pop(),
-                  child: Text(l10n.commonCancel),
-                ),
-                FilledButton(
-                  // 동의 둘 다 체크해야 활성.
-                  onPressed: consented
-                      ? () {
-                          final v = controller.text.trim();
-                          if (v.isEmpty) {
-                            setLocal(
-                                () => fieldError = l10n.inviteCodeRequired);
-                            return;
-                          }
-                          Navigator.of(ctx).pop(v);
-                        }
-                      : null,
-                  child: Text(l10n.commonConfirm),
-                ),
-              ],
-            );
-          },
-        );
-      },
-    );
+  String? _validateName(String? v) =>
+      (v == null || v.trim().isEmpty) ? context.l10n.loginNameRequired : null;
+
+  String? _validateEmail(String? v) {
+    final t = v?.trim() ?? '';
+    // 형식은 서버(EmailStr)가 최종 검사 — 여기선 흔한 실수만 거른다.
+    final ok = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(t);
+    return ok ? null : context.l10n.loginEmailInvalid;
   }
+
+  String? _validatePassword(String? v) =>
+      (v == null || v.length < 8) ? context.l10n.loginPasswordTooShort : null;
+
+  String? _validatePasswordConfirm(String? v) =>
+      v != _password.text ? context.l10n.loginPasswordMismatch : null;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final consented = _agreeTerms && _agreePrivacy;
+    final bodyStyle = theme.textTheme.bodyLarge;
     return Scaffold(
       body: Center(
         child: SingleChildScrollView(
           child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 380),
+            constraints: const BoxConstraints(maxWidth: 420),
             child: Padding(
               padding: const EdgeInsets.all(24),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  const Icon(Icons.assistant, size: 56),
-                const SizedBox(height: 8),
-                Text(l10n.appTitle,
-                    textAlign: TextAlign.center,
-                    style: Theme.of(context).textTheme.headlineMedium),
-                Text(l10n.appTagline,
-                    textAlign: TextAlign.center,
-                    style: Theme.of(context).textTheme.bodyMedium),
-                const SizedBox(height: 24),
-                TextField(
-                  controller: _email,
-                  decoration: InputDecoration(
-                    labelText: l10n.loginEmailLabel,
-                    helperText: l10n.loginEmailHelper,
-                  ),
-                  keyboardType: TextInputType.emailAddress,
-                ),
-                TextField(
-                  controller: _password,
-                  decoration: InputDecoration(labelText: l10n.loginPasswordLabel),
-                  obscureText: true,
-                  onSubmitted: (_) => _registerMode ? null : _submit(),
-                ),
-                if (_registerMode) ...[
-                  TextField(
-                    controller: _nickname,
-                    decoration: InputDecoration(labelText: l10n.loginNicknameLabel),
-                  ),
-                  TextField(
-                    controller: _invite,
-                    decoration: InputDecoration(labelText: l10n.loginInviteCodeLabel),
-                    onSubmitted: (_) => _submit(),
-                  ),
-                  const SizedBox(height: 8),
-                  InkWell(
-                    onTap: () async {
-                      final picked = await showTimezonePicker(context,
-                          selected: _timezone);
-                      if (picked != null) setState(() => _timezone = picked);
-                    },
-                    child: InputDecorator(
-                      decoration: InputDecoration(
-                        labelText: l10n.loginTimezoneLabel,
-                        helperText: l10n.loginTimezoneHelper,
+              child: Form(
+                key: _formKey,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    const Icon(Icons.assistant, size: 56),
+                    const SizedBox(height: 8),
+                    Text(l10n.appTitle,
+                        textAlign: TextAlign.center,
+                        style: theme.textTheme.headlineMedium),
+                    Text(l10n.appTagline,
+                        textAlign: TextAlign.center,
+                        style: theme.textTheme.bodyMedium),
+                    const SizedBox(height: 20),
+                    // 로그인 | 회원가입 전환(48px 높이 탭 대상).
+                    SegmentedButton<bool>(
+                      key: const Key('login-mode-switch'),
+                      showSelectedIcon: false,
+                      style: SegmentedButton.styleFrom(
+                        minimumSize: const Size(0, 48),
+                        textStyle: theme.textTheme.titleMedium,
                       ),
-                      child: Row(
+                      segments: [
+                        ButtonSegment(
+                            value: false, label: Text(l10n.loginTabLogin)),
+                        ButtonSegment(
+                            value: true, label: Text(l10n.loginTabRegister)),
+                      ],
+                      selected: {_registerMode},
+                      onSelectionChanged:
+                          _busy ? null : (s) => _setMode(s.first),
+                    ),
+                    const SizedBox(height: 16),
+                    if (_registerMode) ...[
+                      Text(l10n.loginRegisterIntro,
+                          style: bodyStyle, textAlign: TextAlign.center),
+                      const SizedBox(height: 12),
+                      TextFormField(
+                        key: const Key('register-name'),
+                        controller: _nickname,
+                        style: bodyStyle,
+                        textInputAction: TextInputAction.next,
+                        maxLength: 50,
+                        decoration: InputDecoration(
+                          labelText: l10n.loginNicknameLabel,
+                          helperText: l10n.loginNameHelper,
+                          counterText: '',
+                        ),
+                        validator: _validateName,
+                      ),
+                      const SizedBox(height: 8),
+                    ],
+                    TextFormField(
+                      key: const Key('login-email'),
+                      controller: _email,
+                      style: bodyStyle,
+                      textInputAction: TextInputAction.next,
+                      autofillHints: const [AutofillHints.email],
+                      decoration: InputDecoration(
+                        labelText: l10n.loginEmailLabel,
+                        helperText: l10n.loginEmailHelper,
+                      ),
+                      keyboardType: TextInputType.emailAddress,
+                      validator: _registerMode ? _validateEmail : null,
+                    ),
+                    const SizedBox(height: 8),
+                    TextFormField(
+                      key: const Key('login-password'),
+                      controller: _password,
+                      style: bodyStyle,
+                      decoration:
+                          InputDecoration(labelText: l10n.loginPasswordLabel),
+                      obscureText: true,
+                      textInputAction: _registerMode
+                          ? TextInputAction.next
+                          : TextInputAction.done,
+                      onFieldSubmitted: (_) => _registerMode ? null : _submit(),
+                      validator: _registerMode ? _validatePassword : null,
+                    ),
+                    if (_registerMode) ...[
+                      const SizedBox(height: 8),
+                      TextFormField(
+                        key: const Key('register-password-confirm'),
+                        controller: _passwordConfirm,
+                        style: bodyStyle,
+                        decoration: InputDecoration(
+                            labelText: l10n.loginPasswordConfirmLabel),
+                        obscureText: true,
+                        validator: _validatePasswordConfirm,
+                      ),
+                      if (AppConfig.turnstileSiteKey.isNotEmpty) ...[
+                        const SizedBox(height: 12),
+                        Center(
+                          child: CloudflareTurnstile(
+                            siteKey: AppConfig.turnstileSiteKey,
+                            baseUrl: AppConfig.turnstileBaseUrl,
+                            controller: _turnstileController,
+                            onTokenReceived: (token) =>
+                                setState(() => _turnstileToken = token),
+                            onTokenExpired: () =>
+                                setState(() => _turnstileToken = null),
+                          ),
+                        ),
+                      ],
+                      const SizedBox(height: 12),
+                      // 필수 동의(IMP-47) — 이용약관 + 개인정보 수집·이용(민감정보 포함).
+                      _ConsentCheckbox(
+                        key: const Key('consent-terms'),
+                        value: _agreeTerms,
+                        onChanged: (v) =>
+                            setState(() => _agreeTerms = v ?? false),
+                        label: l10n.consentTerms,
+                        onView: () => context.push('/legal/terms'),
+                        viewLabel: l10n.consentView,
+                      ),
+                      _ConsentCheckbox(
+                        key: const Key('consent-privacy'),
+                        value: _agreePrivacy,
+                        onChanged: (v) =>
+                            setState(() => _agreePrivacy = v ?? false),
+                        label: l10n.consentPrivacy,
+                        onView: () => context.push('/legal/privacy'),
+                        viewLabel: l10n.consentView,
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.only(left: 12, top: 2),
+                        child: Text(
+                          l10n.consentPrivacySensitiveNote,
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: theme.colorScheme.onSurfaceVariant,
+                          ),
+                        ),
+                      ),
+                    ],
+                    if (!_registerMode)
+                      CheckboxListTile(
+                        contentPadding: EdgeInsets.zero,
+                        controlAffinity: ListTileControlAffinity.leading,
+                        title: Text(l10n.loginRememberEmail, style: bodyStyle),
+                        value: _remember,
+                        onChanged: (v) =>
+                            setState(() => _remember = v ?? false),
+                      ),
+                    const SizedBox(height: 16),
+                    if (_error != null)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 8),
+                        child: Semantics(
+                          liveRegion: true,
+                          child: Text(_error!,
+                              style: bodyStyle?.copyWith(
+                                  color: theme.colorScheme.error)),
+                        ),
+                      ),
+                    // 이미 가입된 이메일(409)일 때만 로그인 전환 액션을 노출.
+                    if (_emailExists)
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: TextButton(
+                          onPressed: _switchToLogin,
+                          child: Text(l10n.loginRegisterEmailExistsAction),
+                        ),
+                      ),
+                    // 가입 모드에서 필수 동의가 빠졌으면 이유를 함께 보여 준다.
+                    if (_registerMode && !consented)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 8),
+                        child: Text(
+                          l10n.loginConsentRequired,
+                          key: const Key('consent-required-hint'),
+                          textAlign: TextAlign.center,
+                          style: theme.textTheme.bodyMedium?.copyWith(
+                              color: theme.colorScheme.onSurfaceVariant),
+                        ),
+                      ),
+                    FilledButton(
+                      key: const Key('login-submit'),
+                      style: FilledButton.styleFrom(
+                          minimumSize: const Size(0, 52)),
+                      // 가입 모드에서는 필수 동의(약관·개인정보) 둘 다 체크해야 활성.
+                      onPressed: (_busy || (_registerMode && !consented))
+                          ? null
+                          : _submit,
+                      child: _busy
+                          ? const SizedBox(
+                              width: 18,
+                              height: 18,
+                              child: CircularProgressIndicator(strokeWidth: 2))
+                          : Text(_registerMode
+                              ? l10n.loginSubmitRegister
+                              : l10n.loginSubmitLogin),
+                    ),
+                    const SizedBox(height: 4),
+                    TextButton(
+                      key: const Key('login-mode-link'),
+                      onPressed: _busy ? null : () => _setMode(!_registerMode),
+                      child: Text(_registerMode
+                          ? l10n.loginToggleToLogin
+                          : l10n.loginToggleToRegister),
+                    ),
+                    if (!_registerMode)
+                      TextButton(
+                        onPressed: () => context.push('/forgot-password'),
+                        child: Text(l10n.loginForgotPassword),
+                      ),
+                    // 로그인 전에도 쓸 수 있는 공개 챗봇(네이티브 앱은 이 화면이 첫 화면).
+                    TextButton.icon(
+                      onPressed: () => context.push(askChurchPath),
+                      icon: const Icon(Icons.chat_bubble_outline),
+                      label: Text(l10n.loginAskChurch),
+                    ),
+                    if (!_registerMode) ...[
+                      const SizedBox(height: 8),
+                      Row(
                         children: [
-                          Expanded(child: Text(timezoneLabel(_timezone))),
-                          const Icon(Icons.arrow_drop_down),
+                          const Expanded(child: Divider()),
+                          Padding(
+                            padding:
+                                const EdgeInsets.symmetric(horizontal: 12),
+                            child: Text(l10n.loginOrDivider,
+                                style: theme.textTheme.bodySmall),
+                          ),
+                          const Expanded(child: Divider()),
                         ],
                       ),
-                    ),
-                  ),
-                  if (AppConfig.turnstileSiteKey.isNotEmpty) ...[
-                    const SizedBox(height: 12),
-                    Center(
-                      child: CloudflareTurnstile(
-                        siteKey: AppConfig.turnstileSiteKey,
-                        baseUrl: AppConfig.turnstileBaseUrl,
-                        controller: _turnstileController,
-                        onTokenReceived: (token) =>
-                            setState(() => _turnstileToken = token),
-                        onTokenExpired: () =>
-                            setState(() => _turnstileToken = null),
-                      ),
-                    ),
-                  ],
-                  const SizedBox(height: 8),
-                  // 필수 동의(IMP-47) — 이용약관 + 개인정보 수집·이용(민감정보 포함).
-                  _ConsentCheckbox(
-                    value: _agreeTerms,
-                    onChanged: (v) => setState(() => _agreeTerms = v ?? false),
-                    label: l10n.consentTerms,
-                    onView: () => context.push('/legal/terms'),
-                    viewLabel: l10n.consentView,
-                  ),
-                  _ConsentCheckbox(
-                    value: _agreePrivacy,
-                    onChanged: (v) =>
-                        setState(() => _agreePrivacy = v ?? false),
-                    label: l10n.consentPrivacy,
-                    onView: () => context.push('/legal/privacy'),
-                    viewLabel: l10n.consentView,
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.only(left: 12, top: 2),
-                    child: Text(
-                      l10n.consentPrivacySensitiveNote,
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                            color: Theme.of(context)
-                                .colorScheme
-                                .onSurfaceVariant,
-                          ),
-                    ),
-                  ),
-                ],
-                if (!_registerMode)
-                  CheckboxListTile(
-                    contentPadding: EdgeInsets.zero,
-                    controlAffinity: ListTileControlAffinity.leading,
-                    dense: true,
-                    title: Text(l10n.loginRememberEmail),
-                    value: _remember,
-                    onChanged: (v) => setState(() => _remember = v ?? false),
-                  ),
-                const SizedBox(height: 16),
-                if (_error != null)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 8),
-                    child: Text(_error!,
-                        style: TextStyle(color: Theme.of(context).colorScheme.error)),
-                  ),
-                // 이미 가입된 이메일(409)일 때만 로그인 전환 액션을 노출.
-                if (_emailExists)
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: TextButton(
-                      onPressed: _switchToLogin,
-                      child: Text(l10n.loginRegisterEmailExistsAction),
-                    ),
-                  ),
-                FilledButton(
-                  // 가입 모드에서는 필수 동의(약관·개인정보) 둘 다 체크해야 활성.
-                  onPressed: (_busy ||
-                          (_registerMode && !(_agreeTerms && _agreePrivacy)))
-                      ? null
-                      : _submit,
-                  child: _busy
-                      ? const SizedBox(
-                          width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
-                      : Text(_registerMode ? l10n.loginSubmitRegister : l10n.loginSubmitLogin),
-                ),
-                TextButton(
-                  onPressed: () => setState(() {
-                    _registerMode = !_registerMode;
-                    _emailExists = false;
-                    _error = null;
-                  }),
-                  child: Text(_registerMode ? l10n.loginToggleToLogin : l10n.loginToggleToRegister),
-                ),
-                if (!_registerMode)
-                  TextButton(
-                    onPressed: () => context.push('/forgot-password'),
-                    child: Text(l10n.loginForgotPassword),
-                  ),
-                // 로그인 전에도 쓸 수 있는 공개 챗봇(네이티브 앱은 이 화면이 첫 화면).
-                if (!_registerMode)
-                  TextButton.icon(
-                    onPressed: () => context.push(askChurchPath),
-                    icon: const Icon(Icons.chat_bubble_outline),
-                    label: Text(l10n.loginAskChurch),
-                  ),
-                if (!_registerMode) ...[
-                  const SizedBox(height: 8),
-                  Row(
-                    children: [
-                      const Expanded(child: Divider()),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 12),
-                        child: Text(l10n.loginOrDivider,
-                            style: Theme.of(context).textTheme.bodySmall),
-                      ),
-                      const Expanded(child: Divider()),
+                      const SizedBox(height: 8),
+                      Builder(builder: (context) {
+                        final googleConfigured =
+                            ref.watch(googleSignInConfiguredProvider);
+                        final appleConfigured =
+                            ref.watch(appleSignInConfiguredProvider);
+                        final kakaoConfigured =
+                            ref.watch(kakaoSignInConfiguredProvider);
+                        // 웹은 google_sign_in 7.x가 authenticate()를 지원하지 않아
+                        // GIS가 렌더한 공식 버튼을 노출한다(클릭→idToken 스트림).
+                        // 모바일은 기존 커스텀 버튼 + obtainIdToken() 유지.
+                        final googleSvc = ref.watch(googleSignInServiceProvider);
+                        final useNativeGoogle = googleSvc.usesNativeButton;
+                        return Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            if (useNativeGoogle)
+                              _GoogleSignInButton(
+                                enabled: googleConfigured && !_busy,
+                                onPressed: _googleLogin,
+                              )
+                            else if (googleConfigured)
+                              // GIS 렌더 버튼은 자체 폭을 가지므로 가운데 정렬.
+                              Center(child: googleSvc.buildWebButton()),
+                            if (!googleConfigured)
+                              _PendingNotice(l10n.loginGooglePending),
+                            const SizedBox(height: 10),
+                            _AppleSignInButton(
+                              enabled: appleConfigured && !_busy,
+                              onPressed: _appleLogin,
+                            ),
+                            if (!appleConfigured)
+                              _PendingNotice(l10n.loginApplePending),
+                            const SizedBox(height: 10),
+                            _KakaoSignInButton(
+                              enabled: kakaoConfigured && !_busy,
+                              onPressed: _kakaoLogin,
+                            ),
+                            if (!kakaoConfigured)
+                              _PendingNotice(l10n.loginKakaoPending),
+                          ],
+                        );
+                      }),
                     ],
-                  ),
-                  const SizedBox(height: 8),
-                  Builder(builder: (context) {
-                    final googleConfigured =
-                        ref.watch(googleSignInConfiguredProvider);
-                    final appleConfigured =
-                        ref.watch(appleSignInConfiguredProvider);
-                    final kakaoConfigured =
-                        ref.watch(kakaoSignInConfiguredProvider);
-                    // 웹은 google_sign_in 7.x가 authenticate()를 지원하지 않아
-                    // GIS가 렌더한 공식 버튼을 노출한다(클릭→idToken 스트림).
-                    // 모바일은 기존 커스텀 버튼 + obtainIdToken() 유지.
-                    final googleSvc = ref.watch(googleSignInServiceProvider);
-                    final useNativeGoogle = googleSvc.usesNativeButton;
-                    return Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        if (useNativeGoogle)
-                          _GoogleSignInButton(
-                            enabled: googleConfigured && !_busy,
-                            onPressed: _googleLogin,
-                          )
-                        else if (googleConfigured)
-                          // GIS 렌더 버튼은 자체 폭을 가지므로 가운데 정렬.
-                          Center(child: googleSvc.buildWebButton()),
-                        if (!googleConfigured)
-                          _PendingNotice(l10n.loginGooglePending),
-                        const SizedBox(height: 10),
-                        _AppleSignInButton(
-                          enabled: appleConfigured && !_busy,
-                          onPressed: _appleLogin,
-                        ),
-                        if (!appleConfigured)
-                          _PendingNotice(l10n.loginApplePending),
-                        const SizedBox(height: 10),
-                        _KakaoSignInButton(
-                          enabled: kakaoConfigured && !_busy,
-                          onPressed: _kakaoLogin,
-                        ),
-                        if (!kakaoConfigured)
-                          _PendingNotice(l10n.loginKakaoPending),
-                      ],
-                    );
-                  }),
-                ],
-              ],
+                  ],
+                ),
               ),
             ),
           ),
@@ -665,6 +654,7 @@ class _PendingNotice extends StatelessWidget {
 /// 좌측 체크박스 + 라벨(탭 시 토글) + 우측 "보기" 링크(약관 전문으로 이동).
 class _ConsentCheckbox extends StatelessWidget {
   const _ConsentCheckbox({
+    super.key,
     required this.value,
     required this.onChanged,
     required this.label,
@@ -680,29 +670,39 @@ class _ConsentCheckbox extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // NFR-08: 체크 영역·보기 링크 모두 48px 이상 탭 대상, 본문 크기 라벨.
     return Row(
       children: [
-        Checkbox(
-          value: value,
-          onChanged: onChanged,
-          visualDensity: VisualDensity.compact,
-          materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-        ),
         Expanded(
-          child: InkWell(
-            onTap: () => onChanged(!value),
-            child: Text(label,
-                style: Theme.of(context).textTheme.bodyMedium),
+          child: MergeSemantics(
+            child: InkWell(
+              onTap: () => onChanged(!value),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: 48),
+                child: Row(
+                  children: [
+                    Checkbox(value: value, onChanged: onChanged),
+                    Expanded(
+                      child: Text(label,
+                          style: Theme.of(context).textTheme.bodyLarge),
+                    ),
+                  ],
+                ),
+              ),
+            ),
           ),
         ),
         TextButton(
           onPressed: onView,
           style: TextButton.styleFrom(
-            padding: const EdgeInsets.symmetric(horizontal: 8),
-            minimumSize: const Size(0, 36),
-            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            minimumSize: const Size(48, 48),
           ),
-          child: Text(viewLabel),
+          child: Semantics(
+            label: '$label $viewLabel',
+            excludeSemantics: true,
+            child: Text(viewLabel),
+          ),
         ),
       ],
     );

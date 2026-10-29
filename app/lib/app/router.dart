@@ -84,6 +84,9 @@ final routerProvider = Provider<GoRouter>((ref) {
   final refresh = _AuthRefresh(ref);
   ref.onDispose(refresh.dispose);
   final isWeb = ref.read(isWebProvider);
+  // context.push로 연 화면(예: /ask, /legal/*)도 브라우저 주소창에 그 경로가 보이게 한다.
+  // (기본값 false면 push 후에도 주소가 이전 화면(/about 등)에 머물러 공유·새로고침이 어긋난다)
+  GoRouter.optionURLReflectsImperativeAPIs = true;
 
   return GoRouter(
     navigatorKey: _rootNavKey,
