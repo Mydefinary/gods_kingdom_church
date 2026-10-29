@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>주의나라교회 · 열 해의 기록</title>
+<meta name="description" content="주의나라교회는 2027년에 10주년을 맞습니다. 지난 열 해를 한 편의 글처럼 모으고 있습니다. 예배 안내와 찾아오는 길도 함께 적었습니다.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="주의나라교회">
+<meta property="og:title" content="주의나라교회 · 열 해의 기록">
+<meta property="og:description" content="2027년 10주년을 앞두고 지난 열 해를 한 편의 글처럼 모으고 있습니다.">
+<meta property="og:url" content="https://church.makingax.com/">
+<meta name="theme-color" content="#fbfaf7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fbfaf7'/%3E%3Cpath d='M16 6l5 10-5 10-5-10z' fill='%239a3324'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&amp;display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<style>
+/* ── 디자인 토큰 (팩: web-editorial-longform, 한글 서체로 치환) ──
+   종이 1색 지배 + 먹 글자 + 벽돌빛 강조 1색(링크·드롭캡·구분 글리프에만, 면적 5% 이하).
+   그라디언트·그림자·둥근 모서리 없음. 장식 효과 상한 3개: 드롭캡, 풀퀘이트, 사진 자리 빗금. */
+:root{
+  --paper:#fbfaf7;      /* 배경 */
+  --ink:#1a1a1a;        /* 본문 (대비 16.7:1) */
+  --meta:#655f53;       /* 메타·캡션 (대비 6.1:1, 팩 원색 #8a8578은 3.6:1이라 어둡게 조정) */
+  --accent:#9a3324;     /* 벽돌빛 (대비 7.0:1) */
+  --rule:#dcd8cd;       /* 1px 헤어라인 */
+  --hatch:#ece8de;      /* 사진 자리 빗금 */
+  --serif:"Noto Serif KR","Nanum Myeongjo","AppleMyungjo","Batang",serif;
+  --sans:"Pretendard Variable","Pretendard",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --col:680px;          /* 본문 측정 폭 (한글 약 34자) */
+  --wide:1000px;        /* 컬럼을 깨는 사진·풀퀘이트 폭 */
+  --body:1.25rem;       /* 20px */
+}
+@media (prefers-color-scheme:dark){:root{
+  --paper:#1b1a17;--ink:#ece8df;--meta:#b4ad9f;--accent:#e08a74;--rule:#3a3730;--hatch:#26241f;
+}}
+*{box-sizing:border-box}
+html{font-size:16px;overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:16px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:var(--body);line-height:1.85;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip}
+h1,h2,h3{text-wrap:balance}
+p{margin:0 0 1.5em}
+a{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em;transition:text-decoration-thickness .15s ease}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+svg{display:block}
+.col{max-width:calc(var(--col) + 40px);margin:0 auto;padding:0 20px}
+.wide{max-width:calc(var(--wide) + 40px);margin:0 auto;padding:0 20px}
+.meta{font-family:var(--sans);font-size:.9375rem;line-height:1.6;color:var(--meta);letter-spacing:0}
+.skip{position:absolute;left:12px;top:-80px;background:var(--ink);color:var(--paper);padding:12px 16px;font-family:var(--sans);font-size:1rem;z-index:5}
+.skip:focus{top:12px}
+
+/* ── 마스트헤드 ── */
+.mast{border-bottom:1px solid var(--rule)}
+.mast .wide{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
+.mark{display:inline-flex;align-items:center;gap:10px;min-height:48px;font-family:var(--serif);font-weight:700;font-size:1.2rem;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.mark svg{width:14px;height:14px;color:var(--accent)}
+.mast nav ul{display:flex;align-items:center;gap:4px 22px;margin:0;padding:0;list-style:none}
+.mast nav a{display:inline-flex;align-items:center;min-height:48px;font-family:var(--sans);font-size:1rem;color:var(--ink);text-decoration:none}
+.mast nav a:hover{text-decoration:underline;text-decoration-thickness:2px}
+.mast .member{color:var(--accent);font-weight:600}
+.mast .only-m{display:none}
+
+/* ── 기사 머리 ── */
+.lede{padding-top:72px;padding-bottom:40px}
+.kicker{margin:0 0 20px;font-family:var(--sans);font-size:.9375rem;color:var(--accent);font-weight:600}
+h1{margin:0 0 28px;font-family:var(--serif);font-weight:900;font-size:clamp(2.35rem,6vw,3.75rem);line-height:1.22;letter-spacing:-.025em}
+.stand{font-size:1.375rem;line-height:1.75;margin:0 0 32px;color:var(--ink)}
+.byline{display:flex;flex-wrap:wrap;gap:2px 16px;padding-top:16px;border-top:1px solid var(--rule)}
+.byline b{color:var(--ink);font-weight:600}
+
+/* ── 사진 자리 (의도된 자리 표시) ── */
+figure{margin:0}
+.ph{position:relative;display:grid;place-items:center;width:100%;border:1px solid var(--rule);
+  background:repeating-linear-gradient(135deg,transparent 0 11px,var(--hatch) 11px 12px),var(--paper)}
+.ph span{font-family:var(--sans);font-size:.9375rem;color:var(--meta);background:var(--paper);padding:6px 12px;border:1px solid var(--rule)}
+.ph::before,.ph::after{content:"";position:absolute;width:18px;height:18px;border:0 solid var(--meta)}
+.ph::before{top:10px;left:10px;border-top-width:1px;border-left-width:1px}
+.ph::after{bottom:10px;right:10px;border-bottom-width:1px;border-right-width:1px}
+figcaption{margin-top:12px}
+.r-wide{aspect-ratio:2/1}
+.r-43{aspect-ratio:4/3}
+.r-34{aspect-ratio:3/4}
+.lead-photo{margin-bottom:24px}
+
+/* ── 차례 ── */
+.toc{padding-top:56px;padding-bottom:24px}
+.toc h2{font-family:var(--sans);font-size:1rem;font-weight:600;color:var(--meta);margin:0 0 8px}
+.toc ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.toc li{border-bottom:1px solid var(--rule)}
+.toc a{display:grid;grid-template-columns:2.2rem minmax(0,1fr);gap:4px 12px;padding:16px 0;min-height:48px;color:var(--ink);text-decoration:none}
+.toc a:hover .t{text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:var(--accent)}
+.toc .n{font-family:var(--serif);font-weight:700;color:var(--accent);font-size:1.25rem;line-height:1.5}
+.toc .t{font-weight:700;font-size:1.25rem;line-height:1.5}
+.toc .d{grid-column:2;font-family:var(--sans);font-size:.9375rem;color:var(--meta);line-height:1.55}
+
+/* ── 장 머리 ── */
+.chap{padding-top:88px}
+.chap-label{display:flex;align-items:baseline;gap:12px;margin:0 0 12px;font-family:var(--sans);font-size:.9375rem;color:var(--meta)}
+.chap-label .n{font-family:var(--serif);font-weight:700;font-size:1.25rem;color:var(--accent)}
+h2{margin:0 0 32px;font-family:var(--serif);font-weight:700;font-size:clamp(1.75rem,4vw,2.25rem);line-height:1.35;letter-spacing:-.015em}
+h3{margin:0 0 4px;font-family:var(--serif);font-weight:700;font-size:1.375rem;line-height:1.45}
+.drop::first-letter{float:left;font-family:var(--serif);font-weight:900;color:var(--accent);font-size:5.6rem;line-height:.86;margin:.12em .12em 0 0}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:48px;font-family:var(--sans);font-size:.9375rem;color:var(--meta);text-decoration:none}
+.back:hover{color:var(--ink)}
+.back svg{width:16px;height:16px}
+
+/* ── 연표 (빈 칸 장부) ── */
+.years{list-style:none;margin:8px 0 40px;padding:0;border-top:1px solid var(--ink)}
+.years li{display:grid;grid-template-columns:6.5rem minmax(0,1fr);align-items:baseline;gap:4px 16px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.years .yr{font-family:var(--serif);font-weight:700;font-size:1.125rem}
+.years .tbd{display:flex;align-items:baseline;gap:10px;font-family:var(--sans);font-size:.9375rem;color:var(--meta)}
+.years .tbd::before{content:"";flex:1;border-bottom:1px dotted var(--meta);transform:translateY(-.3em);min-width:24px}
+.years .open .yr,.years .now .yr{font-size:1.25rem}
+.years .open p,.years .now p{margin:0;font-size:1.125rem;line-height:1.7}
+.years .open .meta,.years .now .meta{font-size:.9375rem}
+.years .now{border-bottom:1px solid var(--ink)}
+
+/* ── 풀퀘이트 (이탤릭 없음, 정체 세리프) ── */
+.pull{margin:56px auto;max-width:calc(840px + 40px);padding:0 20px}
+.pull blockquote{margin:0;padding:28px 0 0;border-top:2px solid var(--accent);font-family:var(--serif);font-weight:600;font-size:clamp(1.5rem,3.4vw,1.875rem);line-height:1.55;letter-spacing:-.01em}
+.pull p{margin:0}
+
+/* ── 사람들 ── */
+.roles{margin:8px 0 32px;border-top:1px solid var(--ink)}
+.role{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:22px 0;border-bottom:1px solid var(--rule)}
+.role .who{font-family:var(--sans);font-size:.9375rem;color:var(--meta);white-space:nowrap;align-self:baseline}
+.role p{grid-column:1/-1;margin:6px 0 0;font-size:1.125rem;line-height:1.75}
+
+/* ── 예배 ── */
+.svc{width:100%;border-collapse:collapse;margin:8px 0 20px;border-top:1px solid var(--ink)}
+.svc th,.svc td{text-align:left;padding:16px 0;border-bottom:1px solid var(--rule);vertical-align:baseline}
+.svc thead th{font-family:var(--sans);font-size:.9375rem;font-weight:500;color:var(--meta);padding:10px 0}
+.svc tbody th{font-family:var(--serif);font-weight:700;font-size:1.1875rem;padding-right:16px}
+.svc td{font-family:var(--sans);font-size:1rem}
+.svc td.t{color:var(--meta)}
+.svc td.p{text-align:right}
+
+/* ── 함께하는 일 ── */
+.works{list-style:none;margin:8px 0 24px;padding:0;counter-reset:w}
+.works li{counter-increment:w;padding:24px 0 6px 3rem;position:relative;border-top:1px solid var(--rule)}
+.works li::before{content:counter(w);position:absolute;left:0;top:22px;font-family:var(--serif);font-weight:700;font-size:1.375rem;color:var(--accent)}
+.works p{font-size:1.125rem;line-height:1.75;margin:0 0 1em}
+
+/* ── 찾아오기 ── */
+.addr{font-family:var(--serif);font-weight:900;font-size:clamp(1.75rem,5vw,2.5rem);line-height:1.35;letter-spacing:-.02em;margin:0 0 8px}
+.floor{margin:0 0 28px}
+.maps{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--ink)}
+.maps a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:8px 0;border-bottom:1px solid var(--rule);font-family:var(--sans);font-size:1.0625rem;font-weight:600;text-decoration:none}
+.maps a:hover span{text-decoration:underline;text-decoration-thickness:2px}
+.maps svg{width:20px;height:20px;flex:none}
+.facts{margin:0 0 40px}
+.facts div{display:grid;grid-template-columns:6.5rem minmax(0,1fr);gap:4px 16px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.facts dt{font-family:var(--sans);font-size:.9375rem;color:var(--meta);padding-top:.2em}
+.facts dd{margin:0;font-size:1.125rem;line-height:1.7}
+.entrance{max-width:300px;margin:0 0 40px}
+.ask{margin:56px 0 0;padding:28px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule)}
+.ask h3{margin-bottom:10px}
+.ask p{font-size:1.125rem;line-height:1.75;margin:0 0 16px}
+.ask a{display:inline-flex;align-items:center;gap:8px;min-height:48px;font-family:var(--sans);font-weight:600;font-size:1.0625rem}
+.ask svg{width:18px;height:18px}
+
+/* ── 맺음 ── */
+.end{margin-top:96px;padding:40px 0 64px;border-top:1px solid var(--rule)}
+.fin{display:flex;justify-content:center;margin:0 0 32px;color:var(--accent)}
+.fin svg{width:44px;height:12px}
+.end .sign{font-size:1.125rem;margin:0 0 28px}
+.end ul{list-style:none;margin:0 0 20px;padding:0;display:flex;flex-wrap:wrap;gap:0 24px}
+.end ul a{display:inline-flex;align-items:center;min-height:48px;font-family:var(--sans);font-size:1rem}
+.end .meta p{margin:0 0 4px}
+
+/* ── 데스크톱: 사진·풀퀘이트가 본문 컬럼을 깬다 ── */
+@media (min-width:1100px){
+  .pull blockquote{margin-left:-80px;margin-right:-80px}
+}
+@media (max-width:899px){
+  .mast nav .only-d{display:none}
+  .mast .only-m{display:list-item}
+}
+@media (max-width:719px){
+  :root{--body:1.1875rem} /* 19px */
+  body{line-height:1.8}
+  .lede{padding-top:44px;padding-bottom:28px}
+  .stand{font-size:1.25rem}
+  .chap{padding-top:64px}
+  .mast .wide{min-height:64px;gap:8px}
+  .mark{font-size:1.0625rem}
+  .mast nav ul{gap:0 16px}
+  .r-wide{aspect-ratio:4/3}
+  .years li{grid-template-columns:5.25rem minmax(0,1fr);gap:2px 12px}
+  .facts div{grid-template-columns:5rem minmax(0,1fr)}
+  .svc thead{display:none}
+  .svc,.svc tbody{display:block}
+  .svc tr{display:grid;grid-template-columns:minmax(0,1fr) auto;padding:14px 0;border-bottom:1px solid var(--rule)}
+  .svc th,.svc td{padding:0;border:0}
+  .svc td.p{grid-column:1/-1;text-align:left;color:var(--meta);font-size:.9375rem}
+  .works li{padding-left:2.25rem}
+  .drop::first-letter{font-size:5rem}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}a{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+<symbol id="i-arrow" viewBox="0 0 20 20"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></symbol>
+<symbol id="i-up" viewBox="0 0 20 20"><path d="M10 16V4M5 9l5-5 5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></symbol>
+<symbol id="i-out" viewBox="0 0 20 20"><path d="M8 4H4v12h12v-4M11 3h6v6M17 3l-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></symbol>
+<symbol id="i-diamond" viewBox="0 0 14 14"><path d="M7 1l6 6-6 6-6-6z" fill="currentColor"/></symbol>
+</defs>
+</svg>
+<a class="skip" href="#main">본문 바로가기</a>
+
+<header class="mast">
+<div class="wide">
+<a class="mark" href="#top"><svg aria-hidden="true"><use href="#i-diamond"/></svg>주의나라교회</a>
+<nav aria-label="주 메뉴">
+<ul>
+<li class="only-d"><a href="#record">10년의 기록</a></li>
+<li class="only-d"><a href="#people">사람들</a></li>
+<li class="only-d"><a href="#worship">예배</a></li>
+<li class="only-d"><a href="#together">함께하는 일</a></li>
+<li class="only-d"><a href="#visit">찾아오기</a></li>
+<li class="only-m"><a href="#toc">차례</a></li>
+<li><a class="member" href="https://church-app.makingax.com">교인 공간</a></li>
+</ul>
+</nav>
+</div>
+</header>
+
+<main id="main">
+<article>
+
+<header class="lede col" id="top">
+<p class="kicker">2027년, 창립 10주년을 앞두고</p>
+<h1>작은 교회의 열 해를 한 편의 글로 적어 두려 합니다</h1>
+<p class="stand">주의나라교회는 경기 안산시 단원구 광덕동로 99, 건물 6층에서 모이는 교회입니다. 서로 이름을 아는 사람들이 모입니다. 10주년을 앞두고 지난 일을 차례대로 모으고 있어서, 아직 비어 있는 곳이 많습니다.</p>
+<div class="byline meta"><span>글 <b>주의나라교회 10주년 준비팀</b></span><span>2026년 가을부터 고쳐 쓰는 중</span></div>
+</header>
+
+<figure class="wide lead-photo">
+<div class="ph r-wide" role="img" aria-label="사진 자리. 교회에서 사진을 받으면 이 자리에 넣습니다."><span>사진 자리</span></div>
+<figcaption class="meta">사진 자리 — 교회 제공 예정. 예배당이나 건물 입구처럼 장소가 보이는 사진을 넣을 자리입니다. 얼굴이 보이는 사진은 본인 동의를 받은 뒤에 씁니다.</figcaption>
+</figure>
+
+<nav class="toc col" id="toc" aria-labelledby="h-toc">
+<h2 id="h-toc">이 글의 차례</h2>
+<ol>
+<li><a href="#record"><span class="n">1</span><span class="t">10년의 기록</span><span class="d">해마다 한 칸씩, 아직 빈 칸이 많은 연표</span></a></li>
+<li><a href="#people"><span class="n">2</span><span class="t">사람들</span><span class="d">담임목사, 집사, 조장이 맡는 자리</span></a></li>
+<li><a href="#worship"><span class="n">3</span><span class="t">예배</span><span class="d">주일·학생부·수요·새벽, 6층 예배당</span></a></li>
+<li><a href="#together"><span class="n">4</span><span class="t">함께하는 일</span><span class="d">조 모임, 기도, 학생부, 10주년 준비</span></a></li>
+<li><a href="#visit"><span class="n">5</span><span class="t">찾아오기</span><span class="d">주소와 지도, 궁금한 점 물어보기</span></a></li>
+</ol>
+</nav>
+
+<!-- 1. 10년의 기록 -->
+<section class="chap col" id="record" aria-labelledby="h-record">
+<p class="chap-label"><span class="n">1</span>10년의 기록</p>
+<h2 id="h-record">아직 빈 칸이 많은 연표</h2>
+<p class="drop">열 해의 일을 순서대로 적으려고 보니, 날짜부터 하나씩 다시 맞춰 봐야 했습니다. 창립일을 포함한 연혁은 지금 교회와 함께 확인하고 있습니다. 확인된 것만 적기로 해서, 아래 연표는 아직 대부분 비어 있습니다.</p>
+<p>빈 칸은 앞으로 하나씩 채워 넣겠습니다. 그해에 찍은 사진, 기억나는 예배나 모임, 함께했던 사람의 이야기가 있으면 준비팀에 알려 주세요.</p>
+
+<ol class="years" aria-label="연도별 연표">
+<li class="open"><span class="yr">첫째 해</span><div><p>교회가 처음 모인 해</p><span class="meta">창립일과 첫 모임 장소는 확인 중입니다.</span></div></li>
+<li><span class="yr">둘째 해</span><span class="tbd">연혁은 교회와 확인 중</span></li>
+<li><span class="yr">셋째 해</span><span class="tbd">연혁은 교회와 확인 중</span></li>
+<li><span class="yr">넷째 해</span><span class="tbd">연혁은 교회와 확인 중</span></li>
+<li><span class="yr">다섯째 해</span><span class="tbd">연혁은 교회와 확인 중</span></li>
+<li><span class="yr">여섯째 해</span><span class="tbd">연혁은 교회와 확인 중</span></li>
+<li><span class="yr">일곱째 해</span><span class="tbd">연혁은 교회와 확인 중</span></li>
+<li><span class="yr">여덟째 해</span><span class="tbd">연혁은 교회와 확인 중</span></li>
+<li><span class="yr">아홉째 해</span><span class="tbd">연혁은 교회와 확인 중</span></li>
+<li class="now"><span class="yr">2027년</span><div><p>창립 10주년. 모은 기록을 이 자리에서 함께 펴냅니다.</p><span class="meta">지금은 홈페이지와 교회 앱을 만들며 사진과 기억을 모으고 있습니다.</span></div></li>
+</ol>
+</section>
+
+<aside class="pull" aria-label="본문에서 옮긴 문장">
+<blockquote><p>사진 한 장이나 기억 한 줄이면 빈 칸 하나가 채워집니다.</p></blockquote>
+</aside>
+
+<div class="col">
+<figure>
+<div class="ph r-43" role="img" aria-label="사진 자리. 해마다 한 장씩 고른 사진이 들어갈 자리입니다."><span>사진 자리</span></div>
+<figcaption class="meta">사진 자리 — 교회 제공 예정. 해마다 한 장씩, 그해를 대표하는 사진을 고를 생각입니다. 사진은 올리기 전에 위치 정보(EXIF)를 지웁니다.</figcaption>
+</figure>
+<p style="margin-top:32px">모은 사진과 이야기는 교인 공간(교회 앱)에서 먼저 함께 봅니다. 교인으로 승인받은 분은 <a href="https://church-app.makingax.com">교인 공간</a>에서 확인할 수 있습니다.</p>
+<a class="back" href="#toc"><svg aria-hidden="true"><use href="#i-up"/></svg>차례로</a>
+</div>
+
+<!-- 2. 사람들 -->
+<section class="chap col" id="people" aria-labelledby="h-people">
+<p class="chap-label"><span class="n">2</span>사람들</p>
+<h2 id="h-people">이름보다 자리를 먼저 적습니다</h2>
+<p>교회는 결국 사람으로 기억됩니다. 다만 이름과 사진은 본인에게 묻고 동의를 받은 뒤에 싣기로 했습니다. 그래서 지금은 누가 어떤 자리를 맡는지, 그 자리만 적어 둡니다.</p>
+<div class="roles">
+<div class="role"><h3>담임목사</h3><span class="who">이름 · 확인 중</span><p>주일 말씀을 전하고 교인들을 돌봅니다. 소개 글은 본인과 함께 쓰는 중입니다.</p></div>
+<div class="role"><h3>집사</h3><span class="who">명단 · 확인 중</span><p>교회 살림과 여러 섬김을 맡습니다. 몇 분이 어떤 일을 맡는지는 교회와 확인하고 있습니다.</p></div>
+<div class="role"><h3>조장</h3><span class="who">명단 · 확인 중</span><p>몇 사람씩 모이는 작은 모임(조)을 맡아, 함께 모이고 안부를 챙깁니다.</p></div>
+</div>
+<a class="back" href="#toc"><svg aria-hidden="true"><use href="#i-up"/></svg>차례로</a>
+</section>
+
+<!-- 3. 예배 -->
+<section class="chap col" id="worship" aria-labelledby="h-worship">
+<p class="chap-label"><span class="n">3</span>예배</p>
+<h2 id="h-worship">예배는 6층 예배당에서 드립니다</h2>
+<p>처음 오시는 분도 함께 예배드릴 수 있습니다. 옷차림은 편하게 하고 오세요. 예배 시간은 아직 정리 중이라 비워 두었습니다. 정해지는 대로 이곳과 교회 앱에 적겠습니다.</p>
+<table class="svc">
+<thead><tr><th scope="col">예배</th><th scope="col">시간</th><th scope="col" style="text-align:right">장소</th></tr></thead>
+<tbody>
+<tr><th scope="row">주일 예배</th><td class="t">확인 중</td><td class="p">예배당 (6층)</td></tr>
+<tr><th scope="row">학생부 예배</th><td class="t">확인 중</td><td class="p">예배당 (6층)</td></tr>
+<tr><th scope="row">수요 예배</th><td class="t">확인 중</td><td class="p">예배당 (6층)</td></tr>
+<tr><th scope="row">새벽 기도회</th><td class="t">확인 중</td><td class="p">예배당 (6층)</td></tr>
+</tbody>
+</table>
+<p class="meta">예배 종류도 실제 운영과 다를 수 있어 함께 확인하고 있습니다. 설교 정보도 확인 중입니다.</p>
+<a class="back" href="#toc"><svg aria-hidden="true"><use href="#i-up"/></svg>차례로</a>
+</section>
+
+<!-- 4. 함께하는 일 -->
+<section class="chap col" id="together" aria-labelledby="h-together">
+<p class="chap-label"><span class="n">4</span>함께하는 일</p>
+<h2 id="h-together">주일 예배 말고도 모이는 일들</h2>
+<p>작은 교회라 하는 일도 많지 않습니다. 대신 몇 가지를 꾸준히 합니다. 모이는 날짜와 방식은 확인되는 대로 고쳐 적겠습니다.</p>
+<ol class="works">
+<li><h3>조 모임</h3><p>몇 사람씩 조로 나뉘어 한 주 동안 지낸 이야기와 기도 제목을 나눕니다. 처음 온 분도 원하면 조에 함께할 수 있습니다. 모이는 때는 확인 중입니다.</p></li>
+<li><h3>기도</h3><p>서로의 기도 제목을 모아 함께 기도합니다. 수요 예배와 새벽 기도회도 이 자리입니다.</p></li>
+<li><h3>학생부</h3><p>학생들은 학생부 예배를 따로 드립니다. 시간은 확인 중입니다.</p></li>
+<li><h3>10주년 준비</h3><p>사진과 기억을 모으고, 이 홈페이지와 교회 앱을 교인들이 나눠 맡아 만들고 있습니다.</p></li>
+</ol>
+<a class="back" href="#toc"><svg aria-hidden="true"><use href="#i-up"/></svg>차례로</a>
+</section>
+
+<!-- 5. 찾아오기 -->
+<section class="chap col" id="visit" aria-labelledby="h-visit">
+<p class="chap-label"><span class="n">5</span>찾아오기</p>
+<h2 id="h-visit" class="addr">광덕동로 99, 6층</h2>
+<p class="floor meta">경기 안산시 단원구 광덕동로 99, 건물 6층 주의나라교회</p>
+<ul class="maps">
+<li><a href="https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%20%EC%95%88%EC%82%B0%EC%8B%9C%20%EB%8B%A8%EC%9B%90%EA%B5%AC%20%EA%B4%91%EB%8D%95%EB%8F%99%EB%A1%9C%2099"><span>네이버 지도에서 길 찾기</span><svg aria-hidden="true"><use href="#i-out"/></svg></a></li>
+<li><a href="https://map.kakao.com/?q=%EA%B2%BD%EA%B8%B0%20%EC%95%88%EC%82%B0%EC%8B%9C%20%EB%8B%A8%EC%9B%90%EA%B5%AC%20%EA%B4%91%EB%8D%95%EB%8F%99%EB%A1%9C%2099"><span>카카오맵에서 길 찾기</span><svg aria-hidden="true"><use href="#i-out"/></svg></a></li>
+</ul>
+<dl class="facts">
+<div><dt>대중교통</dt><dd>확인 중. 가까운 정류장을 정리하고 있습니다.</dd></div>
+<div><dt>주차</dt><dd>확인 중. 주차할 수 있는지 알아보고 있습니다.</dd></div>
+<div><dt>전화·메일</dt><dd>확인 중</dd></div>
+</dl>
+<figure class="entrance">
+<div class="ph r-34" role="img" aria-label="사진 자리. 건물 입구 사진이 들어갈 자리입니다."><span>사진 자리</span></div>
+<figcaption class="meta">사진 자리 — 교회 제공 예정. 처음 오는 분이 건물을 알아볼 수 있도록 입구 사진을 넣습니다.</figcaption>
+</figure>
+
+<aside class="ask" aria-labelledby="h-ask">
+<h3 id="h-ask">궁금한 점 물어보기</h3>
+<p>예배나 위치처럼 이 글에 없는 내용이 궁금하면 물어보세요. 교회 기본 정보를 바탕으로 AI가 답합니다. 답이 틀릴 수 있으니 중요한 일은 교회에 한 번 더 확인해 주세요.</p>
+<a href="https://church-app.makingax.com/ask">물어보러 가기<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+</aside>
+<a class="back" href="#toc"><svg aria-hidden="true"><use href="#i-up"/></svg>차례로</a>
+</section>
+
+</article>
+</main>
+
+<footer class="end col">
+<div class="fin" aria-hidden="true"><svg viewBox="0 0 44 12"><use href="#i-diamond" x="0" y="0" width="12" height="12"/><use href="#i-diamond" x="16" y="0" width="12" height="12"/><use href="#i-diamond" x="32" y="0" width="12" height="12"/></svg></div>
+<p class="sign">끝까지 읽어 주셔서 고맙습니다. 이 글은 2027년 10주년까지 계속 고쳐 씁니다.</p>
+<ul>
+<li><a href="https://church-app.makingax.com">교인 공간 (교회 앱)</a></li>
+<li><a href="https://church-app.makingax.com/ask">궁금한 점 물어보기</a></li>
+<li><a href="#privacy" id="privacy">개인정보처리방침 (준비 중)</a></li>
+</ul>
+<div class="meta">
+<p>주의나라교회 · 경기 안산시 단원구 광덕동로 99, 6층</p>
+<p>전화·이메일 확인 중</p>
+<p>&copy; 주의나라교회</p>
+</div>
+</footer>
+</body>
+</html>
