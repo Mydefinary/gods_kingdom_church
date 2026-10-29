@@ -32,6 +32,13 @@ class _FakeAuthController extends AuthController {
   AuthState build() => _initial;
 }
 
+/// 복원(loading)으로 시작해 테스트가 원하는 시점에 결과 상태로 바꾸는 컨트롤러.
+class _LoadingAuthController extends AuthController {
+  @override
+  AuthState build() => const AuthState();
+  void finish(AuthState s) => state = s;
+}
+
 const _loggedOut = AuthState(loading: false);
 const _pending = AuthState(loading: false, userId: 'u1', nickname: '테스터');
 const _rejected = AuthState(
@@ -59,10 +66,10 @@ void main() {
     SharedPreferences.setMockInitialValues({'onboarding_seen_v1': true});
   });
 
-  Widget buildApp(AuthState auth, {required bool isWeb}) {
+  Widget buildApp(AuthState auth, {required bool isWeb, AuthController Function()? controller}) {
     return ProviderScope(
       overrides: [
-        authProvider.overrideWith(() => _FakeAuthController(auth)),
+        authProvider.overrideWith(controller ?? () => _FakeAuthController(auth)),
         isWebProvider.overrideWithValue(isWeb),
         apiClientProvider.overrideWithValue(FakeApiClient(routes: const {
           '/me': {'id': 'u1', 'nickname': '테스터'},
@@ -83,18 +90,30 @@ void main() {
     );
   }
 
-  Future<GoRouter> pump(WidgetTester tester, AuthState auth, {required bool isWeb}) async {
+  Future<GoRouter> pump(WidgetTester tester, AuthState auth,
+      {required bool isWeb, AuthController Function()? controller}) async {
     tester.view.physicalSize = const Size(800, 1400);
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
-    await tester.pumpWidget(buildApp(auth, isWeb: isWeb));
-    await tester.pumpAndSettle();
+    await tester.pumpWidget(buildApp(auth, isWeb: isWeb, controller: controller));
+    // 복원 중이면 스플래시 스피너가 계속 돌아 pumpAndSettle이 끝나지 않는다.
+    if (controller == null) {
+      await tester.pumpAndSettle();
+    } else {
+      await tester.pump(const Duration(milliseconds: 50));
+    }
     final ctx = tester.element(find.byType(Scaffold).first);
     return ProviderScope.containerOf(ctx).read(routerProvider);
   }
 
   String locOf(GoRouter r) => r.routerDelegate.currentConfiguration.uri.toString();
+
+  /// 브라우저 주소창에 반영될 주소(push한 화면 포함).
+  String urlOf(GoRouter r) => r.routeInformationParser
+      .restoreRouteInformation(r.routerDelegate.currentConfiguration)!
+      .uri
+      .toString();
 
   group('네이티브 앱 — 로그인 게이트', () {
     testWidgets('비로그인 첫 화면은 로그인', (tester) async {
@@ -278,5 +297,66 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('교회에 물어보기'), findsOneWidget);
     });
+  });
+
+  group('딥링크 — auth 복원(loading) 동안에도 원래 주소 유지', () {
+    Future<(GoRouter, _LoadingAuthController)> pumpLoading(
+        WidgetTester tester, {required bool isWeb}) async {
+      final c = _LoadingAuthController();
+      final r = await pump(tester, _loggedOut, isWeb: isWeb, controller: () => c);
+      return (r, c);
+    }
+
+    for (final web in [true, false]) {
+      testWidgets('${web ? '웹' : '앱'}: 복원 중 /ask 진입 → 복원 후에도 /ask', (tester) async {
+        final (r, c) = await pumpLoading(tester, isWeb: web);
+        r.go('/ask');
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 500));
+        expect(find.byType(AskChurchScreen), findsOneWidget);
+        c.finish(_loggedOut);
+        await tester.pumpAndSettle();
+        expect(locOf(r), '/ask');
+        expect(find.byType(AskChurchScreen), findsOneWidget);
+      });
+
+      testWidgets('${web ? '웹' : '앱'}: 복원 중 /login 진입 → 복원 후에도 /login', (tester) async {
+        final (r, c) = await pumpLoading(tester, isWeb: web);
+        r.go('/login');
+        await tester.pump(const Duration(milliseconds: 50));
+        c.finish(_loggedOut);
+        await tester.pumpAndSettle();
+        expect(locOf(r), '/login');
+        expect(find.byType(LoginScreen), findsOneWidget);
+      });
+    }
+
+    testWidgets('앱: 복원 중 /settings → 스플래시 보존 → 승인 교인이면 /settings', (tester) async {
+      final (r, c) = await pumpLoading(tester, isWeb: false);
+      r.go('/settings');
+      await tester.pump(const Duration(milliseconds: 50));
+      expect(Uri.parse(locOf(r)).path, '/splash');
+      c.finish(_member);
+      await tester.pumpAndSettle();
+      expect(find.byType(SettingsScreen), findsOneWidget);
+    });
+
+    testWidgets('웹: 복원 중 /home → 비로그인이면 예전처럼 로그인', (tester) async {
+      final (r, c) = await pumpLoading(tester, isWeb: true);
+      r.go('/home');
+      await tester.pump(const Duration(milliseconds: 50));
+      c.finish(_loggedOut);
+      await tester.pumpAndSettle();
+      expect(find.byType(LoginScreen), findsOneWidget);
+    });
+  });
+
+  testWidgets('웹: 챗봇 입구로 열면 주소창도 /ask', (tester) async {
+    final r = await pump(tester, _loggedOut, isWeb: true);
+    expect(urlOf(r), publicHomePath);
+    await tester.tap(find.byType(AskChurchEntryCard));
+    await tester.pumpAndSettle();
+    expect(find.byType(AskChurchScreen), findsOneWidget);
+    expect(urlOf(r), '/ask');
   });
 }

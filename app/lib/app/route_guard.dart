@@ -16,6 +16,9 @@ import '../features/public/public_menu.dart';
 ///
 /// `/ask`(교회에 물어보기)는 모든 상태·웹/앱에서 허용한다.
 ///
+/// auth 복원(loading) 중에도 요청한 주소(경로+쿼리)는 사라지지 않는다 — 공개 라우트는
+/// 그대로 그리고, 나머지는 `/splash?from=...`로 보냈다가 복원 후 이어간다.
+///
 /// 서버가 최종 판단자다. 여기서 막아도 API가 다시 검사한다.
 String? churchRedirect({
   required AuthState auth,
@@ -25,21 +28,36 @@ String? churchRedirect({
 }) {
   final loc = location;
 
-  // auth 복원 중 — 스플래시로.
-  if (auth.loading) {
-    return loc == '/splash' ? null : '/splash';
-  }
-
   // 로그인 여부와 무관한 공개 라우트(비밀번호 재설정 메일 링크·약관 전문·
   // "교회에 물어보기" 챗봇). 챗봇은 네이티브 앱의 로그인 게이트에서도 예외로 연다.
   final isPublicAuthRoute = loc == '/forgot-password' ||
       loc.startsWith('/auth/reset-password') ||
       loc.startsWith('/legal/') ||
       loc == askChurchPath;
-  if (isPublicAuthRoute) return null;
 
   // 공개 메뉴(웹에서만 비로그인 허용).
   final isPublicContent = isWeb && publicMenuPaths.contains(loc);
+
+  // auth 복원 중 — 딥링크 보존.
+  // 공개 라우트·로그인·(웹)공개 메뉴는 복원을 기다리지 않고 바로 그린다
+  // (복원이 끝나면 refreshListenable이 redirect를 다시 평가한다).
+  // 그 외는 스플래시로 보내되 원래 주소(경로+쿼리)를 from에 실어 복원 후 이어간다.
+  if (auth.loading) {
+    if (isPublicAuthRoute || loc == '/login' || isPublicContent) return null;
+    if (loc == '/splash') return null;
+    final target = uri.toString();
+    if (loc == '/' || _safeFrom(target) == null) return '/splash';
+    return '/splash?from=${Uri.encodeComponent(target)}';
+  }
+
+  // 복원 완료 후 스플래시에 머물러 있으면 보존해 둔 원래 주소로 이어간다.
+  // (이어간 주소는 go_router가 이 redirect를 다시 거치므로 아래 규칙이 그대로 적용된다)
+  if (loc == '/splash') {
+    final from = _safeFrom(uri.queryParameters['from']);
+    if (from != null) return from;
+  }
+
+  if (isPublicAuthRoute) return null;
 
   if (!auth.loggedIn) {
     if (loc == '/login') return null;
@@ -88,5 +106,7 @@ String? _safeFrom(String? from) {
   if (from == null || from.isEmpty) return null;
   if (!from.startsWith('/') || from.startsWith('//')) return null;
   if (from == '/login' || from.startsWith('/login?')) return null;
+  // 스플래시로 되돌아가는 루프 방지.
+  if (from == '/splash' || from.startsWith('/splash?')) return null;
   return from;
 }
