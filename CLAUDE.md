@@ -74,7 +74,7 @@ npx -y wrangler@3 pages deploy landing --project-name church-landing --branch ma
 - Flutter 웹 비로그인은 공개 메뉴 5개(교회 소개 / 10년의 기록 / 예배와 말씀 / 공동체 / 소식), 로그인·승인 후 "교인 공간"(교인 기능). 네이티브 앱은 로그인 게이트이고 승인 교인만 탭 5개. 메신저는 앱 전용(웹 노출은 PRD Q18 미결). 권한은 Flutter 라우터 가드(UI)와 API 의존성(최종)에서 검사하며 서버가 최종 판단한다.
 - 백엔드: `C:\개발\세바스찬`(Famulus) 포크 — FastAPI + PostgreSQL 16(pgvector) + Redis, API+워커 2프로세스, 모듈러 모놀리스. 앱·웹: 세바스찬 Flutter 앱 포크(iOS·Android·웹). AI: Ollama Gemma 4 12B 기본 + Claude API 폴백(제공자 추상화). Ollama Gemma 4 12B는 Mac mini에 이미 설치·실행 중이며 기본 `gemma4:12b-ctx8k`, 긴 문서는 `gemma4:12b-ctx16k`, 임베딩 `bge-m3`.
 - NAS(Synology DS218, ARM, RAM 10GB[기본 2GB+증설 8GB]; Docker 패키지 설치됨)는 **저장·백업 전용**. 근거: (a) 간헐적으로 꺼져 상시 서비스 호스트로 부적합, (b) ARM CPU(RTD1296)라 Ollama Gemma 4 12B 등 AI 워커 불가·x86/arm64 이미지 호환·DSM Docker 패키지 업데이트 지연 위험, (c) 3-2-1 백업 원칙상 서버(정본)와 백업 저장소 분리. RAM 10GB·Docker 가용이므로 후속에 Uptime Kuma 2차 인스턴스나 읽기 전용 미러 같은 보조 역할은 검토 가능하다. 정본은 서버 스토리지+DB, NAS는 워커가 미러링하는 사본. NAS 외부 접속(DSM 웹)은 유지하되 통제한다. 초기 자료는 외장하드로 받아 일괄 적재.
-- NAS DSM은 <DSM외부포트> 유지, 자동 차단·기본 admin 비활성화 적용, **2FA 설정: 비공개(운영 메모 참조)(PM 결정, 재제안 금지)**. 보완은 긴 고유 비밀번호, 국가 규칙은 선택(security 6.2·6.3).
+- NAS DSM은 외부 포트(`<DSM외부포트>`) 유지, 자동 차단·기본 admin 비활성화 적용. 그 밖의 보안 설정 상태(재제안 금지 항목 포함)는 `CLAUDE.local.md` 참조(security 6.2·6.3).
 - 모니터링 필수: Uptime Kuma + 외부 모니터, Telegram·Slack 알림.
 
 ## 4. 아키텍처 큰 그림
@@ -95,6 +95,7 @@ npx -y wrangler@3 pages deploy landing --project-name church-landing --branch ma
 
 ## 5. 이 저장소의 작업 규칙
 
+- 비공개 운영 값(맥미니 SSH 계정, DSM 외부 포트·보안 설정 상태)은 gitignore된 `CLAUDE.local.md`에 둔다. 공개 문서에는 마스킹 토큰만 쓴다.
 - 모든 문서는 한국어. 전문 용어는 첫 등장 시 풀어쓴다. 수치를 넣을 때는 "가정"임을 표기하고, KPI 목표치를 만들어 넣지 않는다.
 - 커밋 메시지는 변경의 "왜"를 한 줄로. 푸시는 PM만 한다.
 - 공인 IP·DDNS 호스트명·포트포워딩 상세·계정명은 문서에 쓰지 않는다(security 문서는 `<DDNS>`로 마스킹). NAS LAN IP 192.168.0.3과 포트 번호는 허용.

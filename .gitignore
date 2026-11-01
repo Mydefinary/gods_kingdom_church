@@ -11,6 +11,7 @@ Thumbs.db
 docs/ops/private/
 
 # --- 프로젝트 보강 ---
+CLAUDE.local.md
 server/.env
 server/storage/
 server/.venv/
