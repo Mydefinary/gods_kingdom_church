@@ -1,0 +1,23 @@
+주의나라교회 10주년 홈페이지 주소 (데모)
+마지막 확인: 2026-12-01
+
+[랜딩 - 홈페이지 첫 화면]
+https://church.makingax.com
+
+[앱 - Flutter 웹]
+https://church-app.makingax.com
+  - 교회에 물어보기(챗봇): https://church-app.makingax.com/ask
+  - 로그인/회원가입: https://church-app.makingax.com/login
+
+[API 서버]
+https://church-api.makingax.com
+  - 상태 확인: https://church-api.makingax.com/api/v1/health
+
+[디자인 시안 - 랜딩 v2 5안 비교]
+https://church-design.pages.dev/landing-v2/
+
+[보조 주소 - Cloudflare Pages 기본 주소]
+https://church-landing-dp7.pages.dev
+https://church-app-40k.pages.dev
+
+※ 정식 교회 도메인이 정해지면 이 주소들은 바뀝니다(PRD Q2).
