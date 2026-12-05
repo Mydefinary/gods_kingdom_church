@@ -169,6 +169,8 @@ void main() {
     test('역할 가드: 관리자·정회원·명부', () {
       expect(go(member, '/admin'), '/home');
       expect(go(member, '/admin/templates'), '/home');
+      expect(go(member, '/admin/pending'), '/home');
+      expect(go(sysadmin, '/admin/pending'), isNull);
       expect(go(sysadmin, '/admin'), isNull);
       expect(go(member, '/full-members'), '/home');
       expect(go(fullMember, '/full-members'), isNull);

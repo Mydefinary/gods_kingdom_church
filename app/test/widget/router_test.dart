@@ -10,6 +10,7 @@ import 'package:church_app/core/platform.dart';
 import 'package:church_app/core/theme/krds_theme.dart';
 import 'package:church_app/core/widgets/placeholder_screen.dart';
 import 'package:church_app/features/admin/admin_home_screen.dart';
+import 'package:church_app/features/admin/pending_signups_screen.dart';
 import 'package:church_app/features/assistant/ask_church_entry.dart';
 import 'package:church_app/features/assistant/ask_church_screen.dart';
 import 'package:church_app/features/auth/approval_status_screen.dart';
@@ -190,6 +191,15 @@ void main() {
       r.go('/admin');
       await tester.pumpAndSettle();
       expect(find.byType(AdminHomeScreen), findsOneWidget);
+    });
+
+    testWidgets('관리자 콘솔 › 가입 승인 대기 진입', (tester) async {
+      final r = await pump(tester, _pastor, isWeb: false);
+      r.go('/admin');
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('가입 승인 대기'));
+      await tester.pumpAndSettle();
+      expect(find.byType(PendingSignupsScreen), findsOneWidget);
     });
   });
 

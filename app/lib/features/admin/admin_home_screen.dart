@@ -31,7 +31,8 @@ class AdminHomeScreen extends ConsumerWidget {
       appBar: AppBar(title: const Text('관리자')),
       body: ListView(
         children: [
-          item(Icons.how_to_reg_outlined, '가입 승인 큐', '이름·소셜 계정 확인 → 승인/거절 (FR-ADM-02)'),
+          item(Icons.how_to_reg_outlined, '가입 승인 대기', '이름·계정 확인 → 승인/거절 (FR-ADM-02)',
+              onTap: () => context.push('/admin/pending')),
           if (access.has(Role.sysadmin))
             item(Icons.admin_panel_settings_outlined, '역할 부여·회수', '시스템 관리자 (FR-ADM-03)'),
           if (access.has(Role.pastor))

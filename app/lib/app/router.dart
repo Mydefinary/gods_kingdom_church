@@ -6,6 +6,7 @@ import '../core/auth/auth_controller.dart';
 import '../core/platform.dart';
 import '../features/admin/admin_home_screen.dart';
 import '../features/admin/admin_templates_screen.dart';
+import '../features/admin/pending_signups_screen.dart';
 import '../features/assembly/assembly_screen.dart';
 import '../features/assistant/ask_church_entry.dart';
 import '../features/assistant/ask_church_screen.dart';
@@ -190,6 +191,11 @@ final routerProvider = Provider<GoRouter>((ref) {
                 GoRoute(
                   path: 'templates',
                   builder: (_, _) => const AdminTemplatesScreen(),
+                ),
+                // 가입 승인 대기 목록(FR-ADM-02).
+                GoRoute(
+                  path: 'pending',
+                  builder: (_, _) => const PendingSignupsScreen(),
                 ),
               ],
             ),
