@@ -1,0 +1,882 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>주의나라교회 10주년 킥오프</title>
+<meta name="description" content="주의나라교회 10주년 프로젝트 첫 킥오프 회의 자료(2026-12-06). 목표, 역할, 세팅, 홈페이지 컨셉, 2월 말 1차 오픈 일정.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f6f4;
+  --surface:#ffffff;
+  --ink:#1b2321;
+  --muted:#4d5955;
+  --rule:#d3dad7;
+  --rule-strong:#1b2321;
+  --accent:#2c5a4a;
+  --accent-ink:#ffffff;
+  --accent-soft:#e2ebe7;
+  --mark:#8a5a10;
+  --mark-soft:#f4ead8;
+  --bar:#2c5a4a;
+  --bar-group:#9bb3aa;
+  --bar-design:#5a6f8f;
+  --holiday:rgba(138,90,16,.10);
+  --link:#24574a;
+  --font:"IBM Plex Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#111614;
+    --surface:#171e1b;
+    --ink:#e4eae7;
+    --muted:#a3b0ab;
+    --rule:#2c3733;
+    --rule-strong:#c9d3cf;
+    --accent:#86bea8;
+    --accent-ink:#0f1513;
+    --accent-soft:#1d2c26;
+    --mark:#e1b35f;
+    --mark-soft:#2b2417;
+    --bar:#6fa892;
+    --bar-group:#3d5149;
+    --bar-design:#8ea3c4;
+    --holiday:rgba(225,179,95,.10);
+    --link:#9fd0bc;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#111614;
+  --surface:#171e1b;
+  --ink:#e4eae7;
+  --muted:#a3b0ab;
+  --rule:#2c3733;
+  --rule-strong:#c9d3cf;
+  --accent:#86bea8;
+  --accent-ink:#0f1513;
+  --accent-soft:#1d2c26;
+  --mark:#e1b35f;
+  --mark-soft:#2b2417;
+  --bar:#6fa892;
+  --bar-group:#3d5149;
+  --bar-design:#8ea3c4;
+  --holiday:rgba(225,179,95,.10);
+  --link:#9fd0bc;
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:16px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--font);font-size:17px;line-height:1.7;
+  word-break:keep-all;overflow-wrap:break-word;
+}
+a{color:var(--link);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.url,code{font-family:var(--mono);font-size:.86em;word-break:break-all}
+code{background:var(--accent-soft);padding:.05em .3em}
+
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+
+/* 머리 */
+header.doc{border-bottom:2px solid var(--rule-strong);padding:40px 0 28px;background:var(--surface)}
+.doc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.kicker{margin:0 0 6px;font-size:.92rem;color:var(--muted)}
+h1{margin:0;font-size:clamp(1.7rem,4.6vw,2.6rem);line-height:1.25;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+.lede{margin:14px 0 0;max-width:46em;font-size:1.06rem}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0;margin:24px 0 0;border-top:1px solid var(--rule)}
+.meta div{padding:10px 12px 10px 0;border-bottom:1px solid var(--rule)}
+.meta dt{font-size:.82rem;color:var(--muted)}
+.meta dd{margin:0;font-weight:500}
+.theme-btn{
+  flex:none;font:inherit;font-size:.86rem;color:var(--ink);background:transparent;
+  border:1px solid var(--rule);padding:8px 12px;min-height:44px;cursor:pointer;
+}
+.theme-btn:hover{border-color:var(--ink)}
+.note{margin:18px 0 0;padding:10px 14px;background:var(--mark-soft);border-top:1px solid var(--mark);font-size:.94rem}
+
+/* 본문 배치 */
+.layout{display:block}
+nav.toc{padding:20px 0 8px;border-bottom:1px solid var(--rule)}
+nav.toc h2{font-size:.9rem;margin:0 0 6px;color:var(--muted);font-weight:600}
+nav.toc ol{margin:0;padding:0;list-style:none;columns:2;column-gap:20px}
+nav.toc li{break-inside:avoid}
+nav.toc a{display:block;padding:6px 0;text-decoration:none;color:var(--ink);font-size:.95rem;min-height:36px}
+nav.toc a:hover{color:var(--link);text-decoration:underline}
+@media (min-width:1000px){
+  .layout{display:grid;grid-template-columns:200px minmax(0,1fr);gap:48px}
+  nav.toc{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;border-bottom:0;padding:32px 0}
+  nav.toc ol{columns:1}
+  nav.toc a{padding:4px 0;font-size:.92rem;min-height:0}
+}
+
+main{min-width:0;padding-bottom:64px}
+section{padding:36px 0 8px;border-top:2px solid var(--rule-strong);margin-top:40px}
+section:first-child{margin-top:28px}
+.sec-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;margin-bottom:12px}
+h2{margin:0;font-size:clamp(1.35rem,3.2vw,1.7rem);line-height:1.3;font-weight:700}
+.when{font-family:var(--mono);font-size:.84rem;color:var(--muted)}
+h3{margin:28px 0 8px;font-size:1.12rem;font-weight:600}
+p{margin:8px 0}
+ul.plain{margin:8px 0;padding-left:1.2em}
+ul.plain li{margin:4px 0}
+.small{font-size:.9rem;color:var(--muted)}
+.callout{margin:14px 0;padding:12px 16px;background:var(--accent-soft);border-top:2px solid var(--accent)}
+.callout strong{color:var(--ink)}
+.tag{display:inline-block;font-size:.78rem;font-weight:600;padding:1px 6px;border:1px solid var(--mark);color:var(--mark);vertical-align:2px;white-space:nowrap}
+
+/* 표 */
+.tw{overflow-x:auto;margin:12px 0;-webkit-overflow-scrolling:touch;border-top:1px solid var(--rule-strong)}
+table{border-collapse:collapse;width:100%;font-size:.94rem;background:var(--surface)}
+.tw.wide table{min-width:720px}
+.tw.xwide table{min-width:920px}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--rule)}
+th{font-weight:600;font-size:.86rem;color:var(--muted);background:var(--bg)}
+td.num,th.num{font-family:var(--mono);white-space:nowrap}
+tr.grp td{font-weight:600;background:var(--accent-soft)}
+tr.ms td{font-weight:600;color:var(--mark)}
+
+/* 3단계 */
+.phases{display:grid;grid-template-columns:1fr;gap:0;margin:14px 0;border-top:1px solid var(--rule-strong)}
+.phase{padding:14px 0;border-bottom:1px solid var(--rule)}
+.phase b{display:block;font-size:1.05rem}
+.phase span{font-family:var(--mono);font-size:.84rem;color:var(--muted)}
+@media (min-width:720px){
+  .phases{grid-template-columns:1.3fr 1fr 1fr}
+  .phase{padding:14px 18px 14px 0}
+  .phase + .phase{padding-left:18px;border-left:1px solid var(--rule)}
+}
+
+/* 구성도 */
+.arch{margin:14px 0;font-size:.92rem}
+.arch .tier{border:1px solid var(--rule-strong);background:var(--surface);padding:12px 14px}
+.arch .tier h4{margin:0 0 6px;font-size:.95rem}
+.arch .tier ul{margin:0;padding-left:1.1em}
+.arch .down{text-align:center;color:var(--muted);font-family:var(--mono);font-size:.82rem;padding:6px 0}
+.arch .row2{display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:720px){.arch .row2{grid-template-columns:1fr 1fr}}
+.arch .nas{border-style:dashed}
+.port{font-family:var(--mono);font-size:.84em;color:var(--muted)}
+
+/* 비교 */
+.layers{display:grid;grid-template-columns:1fr;gap:0;margin:14px 0;border-top:1px solid var(--rule-strong)}
+.layer{padding:12px 0;border-bottom:1px solid var(--rule)}
+.layer b{display:block}
+@media (min-width:760px){
+  .layers{grid-template-columns:repeat(3,1fr)}
+  .layer{padding:12px 16px 12px 0}
+  .layer + .layer{padding-left:16px;border-left:1px solid var(--rule)}
+}
+
+/* 간트 */
+.gantt-wrap{overflow-x:auto;margin:16px 0;border-top:1px solid var(--rule-strong);-webkit-overflow-scrolling:touch}
+.gantt{
+  display:grid;min-width:860px;background:var(--surface);
+  grid-template-columns:minmax(190px,15rem) repeat(12,minmax(48px,1fr));
+  grid-template-rows:repeat(26,auto);
+  position:relative;font-size:.84rem;
+}
+.g-hol{grid-row:1/-1;background:repeating-linear-gradient(135deg,var(--holiday) 0 6px,transparent 6px 12px);z-index:0}
+.g-wk{grid-row:1;padding:8px 4px 6px;font-family:var(--mono);font-size:.76rem;color:var(--muted);border-bottom:1px solid var(--rule-strong);border-left:1px solid var(--rule);text-align:center;z-index:1}
+.g-corner{grid-row:1;grid-column:1;padding:8px 8px 6px 0;font-size:.78rem;color:var(--muted);border-bottom:1px solid var(--rule-strong);z-index:1}
+.g-lab{grid-column:1;padding:6px 8px 6px 0;border-bottom:1px solid var(--rule);z-index:1;line-height:1.35}
+.g-lab small{color:var(--muted)}
+.g-lab.grp{font-weight:600;padding-top:10px}
+.g-line{grid-column:2/-1;border-bottom:1px solid var(--rule);z-index:0}
+.g-bar{align-self:center;height:14px;margin:0 2px;background:var(--bar);z-index:2}
+.g-bar.grp{height:6px;background:var(--bar-group)}
+.g-bar.des{background:var(--bar-design)}
+.g-ms{align-self:center;justify-self:center;width:12px;height:12px;background:var(--mark);transform:rotate(45deg);z-index:2}
+.g-ms-l{align-self:center;padding-left:4px;font-size:.76rem;color:var(--mark);font-weight:600;z-index:2;white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.86rem;color:var(--muted);margin:8px 0}
+.legend i{display:inline-block;width:18px;height:10px;margin-right:6px;vertical-align:0}
+
+/* 체크리스트 */
+ul.check{list-style:none;margin:12px 0;padding:0;border-top:1px solid var(--rule-strong)}
+ul.check li{border-bottom:1px solid var(--rule)}
+ul.check label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;cursor:pointer;min-height:48px}
+ul.check input{width:20px;height:20px;margin-top:4px;flex:none;accent-color:var(--accent)}
+
+footer{border-top:2px solid var(--rule-strong);padding:20px 0 40px;font-size:.88rem;color:var(--muted)}
+
+@media (max-width:480px){
+  body{font-size:16px}
+  nav.toc ol{columns:1}
+  header.doc{padding-top:28px}
+}
+@media print{
+  .theme-btn,nav.toc{display:none}
+  .layout{display:block}
+  body{background:#fff;color:#000;font-size:11pt}
+  section{break-inside:auto;page-break-before:auto}
+  .tw,.gantt-wrap{overflow:visible}
+}
+</style>
+</head>
+<body>
+
+<header class="doc">
+  <div class="wrap">
+    <div class="doc-top">
+      <div>
+        <p class="kicker">주의나라교회 10주년 프로젝트 · 회의 자료</p>
+        <h1>첫 킥오프 회의</h1>
+      </div>
+      <button class="theme-btn" type="button" id="themeBtn" aria-label="밝은 화면과 어두운 화면 바꾸기">화면 밝기 바꾸기</button>
+    </div>
+    <p class="lede">10주년을 맞아 흩어진 10년의 사진·영상·주보를 한곳에 모으고, 새로 오는 분께 교회를 소개하고, 교인이 함께 쓰는 앱과 행정 도우미를 하나로 묶습니다. 오늘은 역할과 일정을 나누고, 2월 말 10주년 전에 1차 홈페이지를 여는 계획을 정합니다.</p>
+    <dl class="meta">
+      <div><dt>일시</dt><dd>2026-12-06(주일) 예배 후</dd></div>
+      <div><dt>시간</dt><dd>약 90분(가정)</dd></div>
+      <div><dt>참석</dt><dd>김호아·박정민·박정훈·박혜빈·최영균</dd></div>
+      <div><dt>최종 마감</dt><dd>2027-06</dd></div>
+    </dl>
+    <p class="note">이 자료의 날짜·기간·분량은 모두 계획상 <strong>가정</strong>입니다. 수치 목표(KPI)는 두지 않습니다. 사실의 정본은 <code>docs/PRD.md</code>, ADR 0002, <code>docs/백로그.md</code>, <code>docs/nas-아카이브-설계.md</code>입니다.</p>
+  </div>
+</header>
+
+<div class="wrap layout">
+<nav class="toc" aria-label="목차">
+  <h2>목차</h2>
+  <ol>
+    <li><a href="#overview">회의 개요·아젠다</a></li>
+    <li><a href="#glance">프로젝트 한눈에</a></li>
+    <li><a href="#team">팀과 역할</a></li>
+    <li><a href="#setup">프로젝트 세팅</a></li>
+    <li><a href="#concept">홈페이지 컨셉</a></li>
+    <li><a href="#samples">샘플 홈페이지</a></li>
+    <li><a href="#urls">주소 목록</a></li>
+    <li><a href="#status">현재 진행 상황</a></li>
+    <li><a href="#improve">홈페이지 개선 제안</a></li>
+    <li><a href="#wbs">WBS 일정</a></li>
+    <li><a href="#decide">오늘 결정할 것</a></li>
+    <li><a href="#collab">협업 방식</a></li>
+    <li><a href="#requests">자료 요청</a></li>
+    <li><a href="#risks">리스크와 대응</a></li>
+    <li><a href="#next">다음 회의</a></li>
+  </ol>
+</nav>
+
+<main>
+
+<!-- 회의 개요 -->
+<section id="overview" aria-labelledby="h-overview">
+  <div class="sec-head"><h2 id="h-overview">회의 개요·아젠다</h2><span class="when">0:00~0:05</span></div>
+  <p>목적은 세 가지입니다. 프로젝트 목표·역할·일정을 함께 알고, 오늘 정할 것을 정하고, 첫 2주 할 일을 나눕니다.</p>
+  <div class="tw">
+    <table>
+      <thead><tr><th class="num">시간(가정)</th><th>순서</th><th>진행</th></tr></thead>
+      <tbody>
+        <tr><td class="num">0:00~0:05</td><td>여는 기도·인사</td><td>김호아</td></tr>
+        <tr><td class="num">0:05~0:15</td><td>프로젝트 한눈에: 왜, 무엇을, 언제까지</td><td>김호아</td></tr>
+        <tr><td class="num">0:15~0:30</td><td>팀과 역할, 각자 첫 2주 할 일</td><td>김호아, 각자 질문</td></tr>
+        <tr><td class="num">0:30~0:40</td><td>프로젝트 세팅(구성도·저장소 계획)</td><td>김호아</td></tr>
+        <tr><td class="num">0:40~0:55</td><td>홈페이지 컨셉, 샘플 홈페이지 함께 보기</td><td>박정민·김호아</td></tr>
+        <tr><td class="num">0:55~1:05</td><td>진행 상황과 홈페이지 개선 제안</td><td>김호아</td></tr>
+        <tr><td class="num">1:05~1:15</td><td>일정(WBS, 작업 분해 구조)과 2월 말 오픈</td><td>김호아</td></tr>
+        <tr><td class="num">1:15~1:27</td><td>오늘 결정할 것, 협업 방식, 자료 요청</td><td>전원</td></tr>
+        <tr><td class="num">1:27~1:30</td><td>리스크 확인, 다음 회의, 마치는 기도</td><td>김호아</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 한눈에 -->
+<section id="glance" aria-labelledby="h-glance">
+  <div class="sec-head"><h2 id="h-glance">프로젝트 한눈에</h2><span class="when">0:05~0:15</span></div>
+  <div class="tw">
+    <table>
+      <tbody>
+        <tr><th scope="row">내부 사용이 1순위</th><td>교인이 실제로 쓰는 것이 목적입니다. 공개 페이지는 새 방문자에게 교회를 소개하는 창구입니다.</td></tr>
+        <tr><th scope="row">보안 최우선</th><td>집 서버 주소를 밖에 드러내지 않고(Cloudflare Tunnel, 외부와 서버를 잇는 보안 통로), 전화번호·주소 같은 민감 정보는 저장하지 않습니다.</td></tr>
+        <tr><th scope="row">하지 않는 것</th><td>검색 순위 올리기(SEO), 방문자 수 같은 수치 목표(KPI), 카카오톡 대체 강제, 온라인 헌금 결제</td></tr>
+        <tr><th scope="row">최종 마감</th><td><strong>2027-06</strong> (PRD 4장)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3>범위 3단계</h3>
+  <div class="phases">
+    <div class="phase"><b>1차 홈페이지</b><span>~2027-02</span><p>정적 랜딩 1페이지와 공개 메뉴 5개(교회 소개·10년의 기록·예배와 말씀·공동체·소식). 타임라인·행사 앨범·주보, 관리자 입력 화면.</p></div>
+    <div class="phase"><b>2차 교회 앱</b><span>2027-03~05</span><p>로그인한 교인 전용. 메신저, 기도, 조 모임·설교 나눔, 공동의회, 정회원 모임, 푸시 알림.</p></div>
+    <div class="phase"><b>3차 AI 도우미</b><span>2027-05~06</span><p>주보·안내문 초안, 교회 자료 질문 답변, 권한별 제한.</p></div>
+  </div>
+  <p class="callout"><strong>10주년은 2027년 2월 말입니다.</strong> 그래서 1차 홈페이지를 그 전에 여는 일정으로 잡았습니다(WBS 일정 참고).</p>
+</section>
+
+<!-- 팀 -->
+<section id="team" aria-labelledby="h-team">
+  <div class="sec-head"><h2 id="h-team">팀과 역할</h2><span class="when">0:15~0:30</span></div>
+  <p class="callout">오늘(2026-12-06) PM이 새로 정한 배정입니다. <strong>이 표가 정본</strong>이며, CLAUDE.md 6장과 PRD 11장의 팀 표도 이 배정으로 고칩니다.</p>
+  <div class="tw wide">
+    <table>
+      <thead><tr><th>이름</th><th>역할</th><th>담당 폴더</th><th>주요 산출물</th></tr></thead>
+      <tbody>
+        <tr><td><strong>김호아</strong></td><td>PM, 백엔드(서버·API), 인프라</td><td><code>server/</code> <code>infra/</code> <code>app/</code>(구현) <code>docs/</code></td><td>일정·결정 관리, 서버 API, 적재 스크립트, 외장 HDD·NAS·백업·모니터링, 배포</td></tr>
+        <tr><td><strong>박정민</strong></td><td>UI/UX</td><td><code>app/</code>(화면 설계) <code>landing/</code></td><td>디자인 기준 문서(DESIGN.md), 랜딩·공개 메뉴 5개 화면 설계, 글자 크기·어르신 가독성</td></tr>
+        <tr><td><strong>박정훈</strong></td><td>사진 자료 정리</td><td><code>content/</code>(정리 결과 목록)</td><td>사진을 행사별로 정리하는 Python 배치(일괄 처리 프로그램), 정리 결과 목록</td></tr>
+        <tr><td><strong>박혜빈</strong></td><td>이미지</td><td><code>design/</code></td><td>로고, 10주년 엠블럼, 히어로(첫 화면 큰 사진), 앱 아이콘, 카카오톡 공유 이미지</td></tr>
+        <tr><td><strong>최영균</strong></td><td>홈페이지 내용·자료 정리</td><td><code>content/</code> <code>media/</code>(목록표)</td><td>소개 원고, 연혁, 예배 안내, 행사 목록, 10주년 콘텐츠</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>박정훈 사진 정리 배치의 기준</h3>
+  <p>nas 문서 2장(폴더·파일명 규칙)과 FR-EVT-08(초기 일괄 적재 스크립트)에 맞춥니다. 정리 결과를 김호아의 적재 스크립트가 그대로 받아 NAS와 DB에 올립니다.</p>
+  <div class="tw wide">
+    <table>
+      <thead><tr><th>단계</th><th>규칙</th><th>근거</th></tr></thead>
+      <tbody>
+        <tr><td>촬영일</td><td>사진 속 촬영 정보(EXIF)의 촬영일을 읽음. 없으면 파일 날짜로 대신하고 "추정" 표시</td><td>nas 5.1</td></tr>
+        <tr><td>폴더</td><td><code>YYYY/YYYY-MM-DD_행사명/</code> (예: <code>2026/2026-05-05_어린이날행사/</code>)</td><td>nas 2장</td></tr>
+        <tr><td>파일명</td><td><code>YYYY-MM-DD_행사명_NN.jpg</code>, 특수문자 없이, 두 자리 이상 일련번호</td><td>nas 2장</td></tr>
+        <tr><td>중복 제거</td><td>파일 내용으로 계산한 지문(SHA-256 해시)이 같으면 하나만 남김</td><td>FR-EVT-08</td></tr>
+        <tr><td>위치 정보 제거</td><td><strong>배치에서는 하지 않음.</strong> 원본은 그대로, 게시용 사본을 만들 때 서버가 제거</td><td>NFR-15</td></tr>
+        <tr><td>원본 보호</td><td>외장하드 원본은 수정·삭제하지 않고 복사본으로 작업. 해시 확인 전 삭제 금지</td><td>nas 5.1</td></tr>
+        <tr><td>결과 목록</td><td>파일별 원래 경로·새 경로·촬영일·해시·중복 여부를 CSV 한 장으로</td><td><code>media/행사목록.csv</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>각자 첫 2주(12/7~12/20)에 할 일</h3>
+  <div class="tw wide">
+    <table>
+      <thead><tr><th>이름</th><th>첫 2주 할 일</th><th>산출물</th><th class="num">마감(가정)</th></tr></thead>
+      <tbody>
+        <tr><td>김호아</td><td>1차 범위·디자인안 결정 정리, 도메인 후보 조사, 외장 HDD 연결·폴더 구성, 적재 스크립트 착수, 앨범 API 설계</td><td>결정 기록, 적재 스크립트 초안</td><td class="num">12/20</td></tr>
+        <tr><td>박정민</td><td>랜딩 v2 5안 비교 의견, 고른 안으로 DESIGN.md 초안, 공개 메뉴 5개 화면 목록</td><td>DESIGN.md 초안, 화면 목록</td><td class="num">12/13 의견<br>12/20 초안</td></tr>
+        <tr><td>박정훈</td><td>사진 정리 배치 작성·시험(샘플 폴더 1개), 1차 자료 받아 시험 실행</td><td>배치 코드, 시험 결과 CSV</td><td class="num">12/20</td></tr>
+        <tr><td>박혜빈</td><td>로고 방향 3가지 스케치, 10주년 엠블럼 아이디어</td><td>스케치 이미지</td><td class="num">12/20</td></tr>
+        <tr><td>최영균</td><td>예배 시간·연락처·교통·주차 확인, 1차 자료(창립~2021) 외장하드 전달, 행사 목록표 정리 시작</td><td>기본 정보, 외장하드, 행사 목록표</td><td class="num">12/13 정보<br>12/15 자료</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 세팅 -->
+<section id="setup" aria-labelledby="h-setup">
+  <div class="sec-head"><h2 id="h-setup">프로젝트 세팅</h2><span class="when">0:30~0:40</span></div>
+
+  <h3>저장소 구조</h3>
+  <p>한 저장소에 모든 부분을 담습니다(모노레포).</p>
+  <div class="tw wide">
+    <table>
+      <thead><tr><th>폴더</th><th>담는 것</th><th>주 담당</th></tr></thead>
+      <tbody>
+        <tr><td><code>landing/</code></td><td>정적 랜딩 1페이지(순수 HTML/CSS, 서버 호출 없음)</td><td>정민·호아</td></tr>
+        <tr><td><code>app/</code></td><td>Flutter 앱: 웹·iOS·Android를 한 코드로. 공개 메뉴·교인 기능·관리자 화면</td><td>호아(구현), 정민(화면 설계)</td></tr>
+        <tr><td><code>server/</code></td><td>FastAPI 서버(API)와 워커(뒤에서 일하는 프로세스)</td><td>호아</td></tr>
+        <tr><td><code>infra/</code></td><td>컨테이너 설정, 포트 표, 터널, 백업, 모니터링, 적재 스크립트</td><td>호아</td></tr>
+        <tr><td><code>docs/</code></td><td>PRD(요구사항 정의서), ADR(기술 결정 기록), 운영 절차, 회의 자료</td><td>호아</td></tr>
+        <tr><td><code>design/</code></td><td>디자인 시안, 로고·엠블럼</td><td>혜빈·정민</td></tr>
+        <tr><td><code>content/</code></td><td>원고, 연혁, 교회 기본 정보, 사진 정리 결과 목록</td><td>영균·정훈</td></tr>
+        <tr><td><code>media/</code></td><td>행사 목록표만(사진·영상 원본은 커밋하지 않음)</td><td>영균</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>언어와 프레임워크</h3>
+  <div class="tw wide">
+    <table>
+      <thead><tr><th>부분</th><th>기술</th><th>쉬운 설명</th></tr></thead>
+      <tbody>
+        <tr><td>랜딩</td><td>HTML/CSS</td><td>주소를 열면 바로 보이는 한 장짜리 안내 페이지</td></tr>
+        <tr><td>앱·웹</td><td>Flutter(Dart), Riverpod, go_router</td><td>한 번 만들어 웹·아이폰·안드로이드에 모두 내보내는 도구</td></tr>
+        <tr><td>서버</td><td>Python 3.12 + FastAPI, Alembic</td><td>앱의 요청에 답하는 프로그램, DB 구조 변경 관리</td></tr>
+        <tr><td>DB</td><td>PostgreSQL 16 + pgvector, Redis 7</td><td>자료 저장소(문장 유사도 검색 포함), 빠른 임시 저장·작업 대기열</td></tr>
+        <tr><td>프로세스</td><td>API + 워커 2개</td><td>API는 요청 응답, 워커는 사진 처리·NAS 복사·알림 같은 뒷일</td></tr>
+        <tr><td>AI</td><td>Ollama Gemma 4 12B 기본 + Claude API 폴백</td><td>교회 서버 안의 AI가 기본, 안 될 때만 외부 AI. 개인정보가 섞일 수 있는 요청은 내부 AI만</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>구성도</h3>
+  <div class="arch" role="figure" aria-label="시스템 구성도">
+    <div class="tier"><h4>교인·방문자의 휴대폰과 PC</h4><p class="small" style="margin:0">브라우저 또는 앱으로 접속</p></div>
+    <div class="down">아래로</div>
+    <div class="row2">
+      <div class="tier"><h4>Cloudflare Pages</h4><ul><li>정적 랜딩 1페이지</li><li>Flutter 웹 빌드</li><li>서버 없이 동작</li></ul></div>
+      <div class="tier"><h4>Cloudflare Tunnel</h4><ul><li>서버로 가는 보안 통로</li><li>외부 포트를 열지 않음</li><li>서버 주소 비공개</li></ul></div>
+    </div>
+    <div class="down">Tunnel을 거쳐 <span class="url">/api/v1</span></div>
+    <div class="tier"><h4>Mac mini (서버)</h4>
+      <ul>
+        <li>API <span class="port">:8900</span> · 워커</li>
+        <li>PostgreSQL <span class="port">:5434</span> · Redis <span class="port">:6381</span></li>
+        <li>Ollama(Gemma 4 12B)</li>
+        <li>Uptime Kuma <span class="port">:3901</span> 감시·알림</li>
+        <li>내장 SSD: DB 데이터</li>
+        <li>외장 HDD 4TB: 사진 원본·게시용 사본 <span class="tag">논의 중</span></li>
+      </ul>
+    </div>
+    <div class="down">사본 복사(미러링)·백업</div>
+    <div class="tier nas"><h4>NAS DS218 <span class="port">192.168.0.3</span></h4><p class="small" style="margin:0">저장·백업 전용. 꺼져도 홈페이지·앱은 그대로, 복사 작업은 대기 후 재시도</p></div>
+  </div>
+  <ul class="plain small">
+    <li>모든 서버 포트는 Mac mini 안(127.0.0.1)에서만 열립니다. 바깥에서는 Tunnel로만 들어옵니다.</li>
+    <li>NAS는 간헐적으로 꺼지고 ARM CPU라 서비스용으로 쓰지 않습니다(PRD 10.1).</li>
+    <li>Uptime Kuma가 1분 간격으로 감시하고 문제가 생기면 Telegram·Slack으로 알립니다(NFR-11).</li>
+  </ul>
+
+  <h3>저장소(디스크) 계획 <span class="tag">논의 중 · Q13</span></h3>
+  <div class="tw">
+    <table>
+      <tbody>
+        <tr><th scope="row">사진 원본·홈페이지용 사본</th><td>Mac mini에 <strong>4TB 외장 HDD</strong>를 상시 연결해 저장</td></tr>
+        <tr><th scope="row">DB 데이터</th><td>Mac mini 내장 SSD</td></tr>
+        <tr><th scope="row">NAS</th><td>사본·백업 미러(3-2-1 원칙: 사본 3개, 매체 2종, 1개는 다른 곳)</td></tr>
+        <tr><th scope="row">Cloudflare R2</th><td>쓰지 않는 방향</td></tr>
+        <tr><th scope="row">대기 중</th><td>USB-C↔Micro-B 케이블 구매</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small">배경: Mac mini 내장 디스크 여유가 약 39GB(2026-10-25 실측)라 10년치 사진을 담기 어렵습니다. 결정되면 PRD Q13과 nas 문서를 고칩니다.</p>
+</section>
+
+<!-- 컨셉 -->
+<section id="concept" aria-labelledby="h-concept">
+  <div class="sec-head"><h2 id="h-concept">홈페이지 컨셉</h2><span class="when">0:40~0:55</span></div>
+  <p>세 층으로 나눠 생각합니다(ADR 0002).</p>
+  <div class="layers">
+    <div class="layer"><b>정적 랜딩 1페이지</b><p>링크를 처음 받은 사람이 여는 곳. 교회 소개 한 단락, 예배 시간, 오시는 길(지도 앱 링크), 앱으로 가는 링크. 서버를 부르지 않아 집 서버가 멈춰도 열립니다.</p></div>
+    <div class="layer"><b>공개 메뉴 5개 (Flutter 웹)</b><p>교회 소개 / 10년의 기록 / 예배와 말씀 / 공동체 / 소식. 로그인 없이 봅니다. 사진·주보는 서버에서 받아 옵니다.</p></div>
+    <div class="layer"><b>교인 공간</b><p>로그인하고 관리자 승인을 받은 교인에게만. 기도, 조 모임, 공동의회 자료, 정회원 모임, 내 정보.</p></div>
+  </div>
+  <ul class="plain">
+    <li><strong>메신저는 앱 전용</strong>입니다(웹 노출은 PRD Q18 미결).</li>
+    <li><strong>비로그인 챗봇 "교회에 물어보기"</strong>(<span class="url">/ask</span>)는 교회 기본 정보 문서를 근거로 답합니다. 그 문서가 채워질수록 답이 좋아집니다.</li>
+  </ul>
+  <div class="tw xwide">
+    <table>
+      <thead><tr><th>구분</th><th>정적 랜딩</th><th>공개 메뉴(Flutter 웹)</th><th>교인 공간</th><th>메신저</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">누가 보나</th><td>처음 링크를 받은 누구나</td><td>방문자·교인 누구나</td><td>승인된 교인</td><td>승인된 교인</td></tr>
+        <tr><th scope="row">로그인</th><td>필요 없음</td><td>필요 없음</td><td>소셜 로그인 + 승인</td><td>필요(앱에서만)</td></tr>
+        <tr><th scope="row">데이터</th><td>페이지에 적힌 글뿐</td><td>서버의 앨범·주보·소식</td><td>기도 제목·조 모임 등</td><td>대화(가장 민감)</td></tr>
+        <tr><th scope="row">바꾸는 방법</th><td>파일 수정 후 PR(검토 요청)·배포</td><td>관리자 화면에서 입력(배포 불필요)</td><td>교인이 직접 입력</td><td>교인이 직접 입력</td></tr>
+        <tr><th scope="row">집 서버 멈추면</th><td>그대로 열림</td><td>화면은 열리나 내용이 안 보임</td><td>사용 불가</td><td>사용 불가</td></tr>
+        <tr><th scope="row">단계</th><td>1차</td><td>1차</td><td>2차</td><td>2차</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 샘플 -->
+<section id="samples" aria-labelledby="h-samples">
+  <div class="sec-head"><h2 id="h-samples">샘플 홈페이지</h2><span class="when">0:40~0:55</span></div>
+
+  <h3>우리 시안: 랜딩 v2 5안</h3>
+  <p>비교 갤러리: <a class="url" href="https://church-design.pages.dev/landing-v2/">https://church-design.pages.dev/landing-v2/</a></p>
+  <p class="small">5안 모두 순수 HTML/CSS 1페이지이고, 확인되지 않은 값(예배 시간 등)은 "확인 중"으로 두었습니다. 디자인과 메뉴 구성은 섞어 고를 수 있습니다(예: 03의 분위기에 04의 메뉴).</p>
+  <div class="tw xwide">
+    <table>
+      <thead><tr><th>안</th><th>컨셉</th><th>메뉴 구성</th><th>좋은 점</th><th>아쉬운 점</th></tr></thead>
+      <tbody>
+        <tr><td><a href="https://church-design.pages.dev/landing-v2/01-warm-workspace/">01 웜 워크스페이스</a></td><td>오프화이트 바탕에 포인트 색 둘, 좌정렬 새가족 안내</td><td>새가족 중심: 처음 오신 분께 / 예배 안내 / 오시는 길 / 교회 이야기 / 교인 공간</td><td>방문자가 묻는 순서를 그대로 따라감</td><td>교인이 매주 볼 거리가 없고 "10년의 기록"이 빠짐</td></tr>
+        <tr><td><a href="https://church-design.pages.dev/landing-v2/02-jubo-journal/">02 주보 1면</a></td><td>흰 종이·검은 활자·붉은 잉크 한 점, 신문 1면식 주보</td><td>주보형: 이번 주 / 예배 / 말씀 / 소식 / 교회 소개</td><td>내부 사용 1순위와 맞고 앱 주보 화면과 말이 같음</td><td>"이번 주"는 매주 바뀌는데 랜딩은 PR로만 바뀌어 낡을 위험</td></tr>
+        <tr><td><a href="https://church-design.pages.dev/landing-v2/03-editorial-longform/">03 롱폼 기사형</a></td><td>한 단 명조 본문으로 읽는 긴 기사</td><td>기록형: 10년의 기록 / 사람들 / 예배 / 함께하는 일 / 찾아오기</td><td>10주년 핵심인 "10년의 기록"을 맨 앞에</td><td>연표·사진이 없으면 가장 휑하고 예배 시간까지 멂</td></tr>
+        <tr><td><a href="https://church-design.pages.dev/landing-v2/04-risograph-print/">04 리소 인쇄 소식지</a></td><td>3도 인쇄 소식지, 판 어긋남과 종이 결</td><td>한 주의 리듬: 주일 / 주중 / 공동체 / 소개 / 소식</td><td>요일 순서라 설명이 필요 없고 모바일 한 줄에 들어감</td><td>수요 예배·새벽 기도회가 실제로 없으면 메뉴를 고쳐야 함</td></tr>
+        <tr><td><a href="https://church-design.pages.dev/landing-v2/05-tactile-editorial/">05 택타일 에디토리얼</a></td><td>종이 질감 위 단 폭이 다른 잡지식 소식지</td><td>현행 5메뉴: 교회 소개 / 10년의 기록 / 예배와 말씀 / 공동체 / 소식</td><td>앱 공개 메뉴와 이름이 같아 넘어가도 헷갈리지 않음(대조군)</td><td>방문자·교인 어느 쪽에도 첫 동선이 짧지 않음</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>지금 돌아가는 데모</h3>
+  <div class="tw wide">
+    <table>
+      <thead><tr><th>무엇</th><th>주소</th><th>볼 것</th></tr></thead>
+      <tbody>
+        <tr><td>랜딩(현행)</td><td><a class="url" href="https://church.makingax.com">church.makingax.com</a></td><td>첫 화면 문구, 예배 표("확인 중"), 오시는 길 지도 링크, 모바일 하단 바</td></tr>
+        <tr><td>앱(Flutter 웹)</td><td><a class="url" href="https://church-app.makingax.com">church-app.makingax.com</a></td><td>공개 메뉴 골격, 첫 로딩이 느린지</td></tr>
+        <tr><td>챗봇</td><td><a class="url" href="https://church-app.makingax.com/ask">church-app.makingax.com/ask</a></td><td>"예배 몇 시예요?"에 아직 "문의하세요"로 답함. 기본 정보가 비어 있다는 뜻</td></tr>
+        <tr><td>로그인·가입</td><td><a class="url" href="https://church-app.makingax.com/login">church-app.makingax.com/login</a></td><td>가입 후 "관리자 확인 뒤 교인 공간이 열립니다" 승인 대기 흐름</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>참고 사례: 다른 교회 홈페이지</h3>
+  <p class="small">출처는 <code>docs/benchmark-교회홈페이지.md</code> 2장·5.5절입니다. 문서에 없는 사이트는 넣지 않았습니다.</p>
+  <div class="tw xwide">
+    <table>
+      <thead><tr><th>교회</th><th>주소</th><th>참고할 점</th><th>피할 점</th></tr></thead>
+      <tbody>
+        <tr><td>안산동산교회</td><td class="url">d21.org</td><td>우측 고정 퀵메뉴(예배시간·금주주보·새가족안내), 여러 신청을 한 입구로 모은 "교회 통합 신청"</td><td>대형교회 규모의 깊은 메뉴</td></tr>
+        <tr><td>POD교회</td><td class="url">pod21.org</td><td>메뉴 5개의 단순함, 로그인 중심 교인 기능</td><td>영상 히어로(로딩 전 검은 화면), 영문 메뉴</td></tr>
+        <tr><td>온누리교회</td><td class="url">onnuri.org</td><td>"환영합니다"를 첫 메뉴로 둔 새 방문자 우선 구조, 예배 카드에 날짜·본문</td><td>외부 서비스 링크 분산</td></tr>
+        <tr><td>삼일교회</td><td class="url">samilchurch.com</td><td>큰 아이콘 바로가기(시니어 친화), "공동의회 절차안내" 같은 메뉴 이름</td><td>하위 링크 70개 이상</td></tr>
+        <tr><td>사랑의교회</td><td class="url">sarang.org</td><td>메뉴 4개로 압축, 바로가기 타일</td><td>상단 띠배너가 로고를 가림</td></tr>
+        <tr><td>만남의교회</td><td class="url">mannamchurch.org</td><td>공동체 사진 중심 첫 화면(우리 "행사 기록" 취지와 가장 가까움)</td><td>사진에 캡션·날짜가 없음</td></tr>
+        <tr><td>강남중앙침례교회</td><td class="url">kjbc.or.kr</td><td>"나눔터"(소식) 분리, 웹진 운영</td><td>http 비보안 접속, 첫 화면에 행동 버튼 없음</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 주소 -->
+<section id="urls" aria-labelledby="h-urls">
+  <div class="sec-head"><h2 id="h-urls">주소 목록</h2></div>
+  <div class="tw wide">
+    <table>
+      <thead><tr><th>용도</th><th>주소</th><th>비고</th></tr></thead>
+      <tbody>
+        <tr><td>랜딩</td><td><a class="url" href="https://church.makingax.com">https://church.makingax.com</a></td><td>데모 주소</td></tr>
+        <tr><td>앱(Flutter 웹)</td><td><a class="url" href="https://church-app.makingax.com">https://church-app.makingax.com</a></td><td>챗봇 <span class="url">/ask</span>, 로그인 <span class="url">/login</span></td></tr>
+        <tr><td>API</td><td><a class="url" href="https://church-api.makingax.com/api/v1/health">https://church-api.makingax.com</a></td><td>상태 확인 <span class="url">/api/v1/health</span></td></tr>
+        <tr><td>랜딩 v2 시안 비교</td><td><a class="url" href="https://church-design.pages.dev/landing-v2/">https://church-design.pages.dev/landing-v2/</a></td><td>각 안은 샘플 홈페이지 표</td></tr>
+        <tr><td>보조(랜딩)</td><td><a class="url" href="https://church-landing-dp7.pages.dev">https://church-landing-dp7.pages.dev</a></td><td>Pages 기본 주소</td></tr>
+        <tr><td>보조(앱)</td><td><a class="url" href="https://church-app-40k.pages.dev">https://church-app-40k.pages.dev</a></td><td>Pages 기본 주소</td></tr>
+        <tr><td>저장소</td><td><a class="url" href="https://github.com/Mydefinary/gods_kingdom_church">https://github.com/Mydefinary/gods_kingdom_church</a></td><td>현재 비공개, 공개 전환 진행 중. GitHub 계정을 알려 주면 초대</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small">정식 도메인은 아직 미정입니다(PRD Q2). 정하면 데모 주소에서 옮깁니다.</p>
+</section>
+
+<!-- 진행 상황 -->
+<section id="status" aria-labelledby="h-status">
+  <div class="sec-head"><h2 id="h-status">현재 진행 상황</h2><span class="when">0:55~1:05</span></div>
+  <h3>끝난 것</h3>
+  <div class="tw wide">
+    <table>
+      <thead><tr><th>항목</th><th>내용</th><th class="num">시기</th></tr></thead>
+      <tbody>
+        <tr><td>틀 세팅</td><td>landing·server·app·infra 골격, 서버 모듈 9개, DB 초기 구조</td><td class="num">10/25</td></tr>
+        <tr><td>데모 배포</td><td>Mac mini 서버 상시 실행, 랜딩·앱 Cloudflare Pages, API 터널 연결</td><td class="num">10/25</td></tr>
+        <tr><td>챗봇</td><td>"교회에 물어보기"(Gemma 4), 남용 방지 횟수 제한, 질문 원문 무저장</td><td class="num">10/27~28</td></tr>
+        <tr><td>회원가입·승인 대기</td><td>이메일 가입 → 승인 대기 화면, 승인·대기 목록 API, 주소 직접 열기(딥링크) 수정</td><td class="num">10/30</td></tr>
+        <tr><td>랜딩 v2 5안</td><td>디자인 5안 + 메뉴 구성 5안, 비교 갤러리, AI 티 금지 체크리스트</td><td class="num">10/30</td></tr>
+        <tr><td>시험</td><td>서버 테스트 343개·앱 테스트 210개 통과(10/30 기준)</td><td class="num">—</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3>남은 것(백로그 요약)</h3>
+  <div class="tw wide">
+    <table>
+      <thead><tr><th>묶음</th><th>내용</th><th>연결</th></tr></thead>
+      <tbody>
+        <tr><td>디자인 확정</td><td>랜딩 v2 선택 → DESIGN.md → 랜딩·앱 테마 적용, 로고 교체</td><td>FR-WEB-14·01</td></tr>
+        <tr><td>콘텐츠 기능</td><td>행사 앨범 업로드(위치 정보 제거·WebP·썸네일), 타임라인, 주보 업로드·검색</td><td>FR-EVT-01·02·06, FR-HIS-01~03, FR-BUL-01~03</td></tr>
+        <tr><td>자료 적재</td><td>초기 일괄 적재 스크립트, NAS 미러링</td><td>FR-EVT-08·03</td></tr>
+        <tr><td>관리자</td><td>콘텐츠 입력 화면, 가입 승인 화면</td><td>FR-ADM-01·02</td></tr>
+        <tr><td>외부 키·설정</td><td>소셜 로그인 키, Turnstile(봇 차단) 키, Uptime Kuma 설정</td><td>Q20</td></tr>
+        <tr><td>교회 확인</td><td>예배 시간·연락처·교통·주차, 창립일, 히어로 문구</td><td>백로그 3장</td></tr>
+        <tr><td>결정 대기</td><td>도메인, 저장소, 권한표, 영상 호스팅</td><td>Q2, Q13, Q15, Q5</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 개선 제안 -->
+<section id="improve" aria-labelledby="h-improve">
+  <div class="sec-head"><h2 id="h-improve">홈페이지 개선 제안</h2><span class="when">0:55~1:05</span></div>
+  <h3>1차 오픈(2월)에 넣을 것</h3>
+  <div class="tw xwide">
+    <table>
+      <thead><tr><th>제안</th><th>왜</th><th>담당</th><th>근거</th></tr></thead>
+      <tbody>
+        <tr><td>랜딩 v2 디자인·메뉴 확정 후 적용</td><td>지금 랜딩은 임시 디자인. 고른 안을 DESIGN.md로 굳혀 랜딩과 앱이 같은 모습이 되게</td><td>정민·호아</td><td>FR-WEB-12·14</td></tr>
+        <tr><td>실제 교회 사진으로 히어로 교체</td><td>우리 예배당·공동체 사진으로. 얼굴이 보이면 동의 후, 없으면 뒷모습·장소 사진</td><td>혜빈·정훈</td><td>FR-WEB-01·14, FR-EVT-06</td></tr>
+        <tr><td>10년 타임라인과 행사 앨범 연결</td><td>10주년의 핵심. 연도를 누르면 그해 앨범으로, 사진마다 캡션·날짜</td><td>영균·호아·정민</td><td>FR-HIS-01·02, FR-EVT-01·05</td></tr>
+        <tr><td>예배 시간·오시는 길·대표 연락 방법 채우기</td><td>방문자의 첫 질문. 지도는 네이버·카카오 지도 앱 링크로</td><td>영균</td><td>FR-WEB-12·03</td></tr>
+        <tr><td>챗봇 답변 품질 올리기</td><td>기본 정보 문서가 비어 "문의하세요"만 답함. 문서만 채워도 좋아짐</td><td>영균·호아</td><td>FR-AI-04(간단판)</td></tr>
+        <tr><td>카카오톡 공유 미리보기</td><td>대부분 카톡으로 링크를 받음. 10주년 엠블럼이 들어간 미리보기 이미지·문구</td><td>혜빈·호아</td><td>FR-WEB-13·08</td></tr>
+        <tr><td>글자 크기 3단계·어르신 가독성</td><td>본문 18px 이상, 큰 글씨 22/26px, 대비 4.5:1, 48px 버튼</td><td>정민</td><td>FR-WEB-09, NFR-08</td></tr>
+        <tr><td>주보 목록·PDF 보기</td><td>매주 쓰는 기능. 과거 주보는 날짜별로</td><td>호아·정민</td><td>FR-BUL-01·02·04</td></tr>
+        <tr><td>사진은 동의 전 비공개가 기본</td><td>얼굴이 보이는 사진은 본인(학생은 보호자) 동의 후 공개. 내려 달라는 요청 창구</td><td>영균·호아</td><td>FR-EVT-06·07</td></tr>
+        <tr><td>이미지 WebP·썸네일</td><td>카톡 안 브라우저·4G에서도 답답하지 않게</td><td>호아</td><td>FR-EVT-02, NFR-01</td></tr>
+        <tr><td>정식 도메인</td><td>데모 주소 대신 교회 주소. <code>.or.kr</code> 우선 검토</td><td>호아·담임목사</td><td>Q2</td></tr>
+        <tr><td>10주년 특별 페이지(감사 메시지·기념 영상)</td><td>2월 말 기념 공개의 중심. 영상은 유튜브 일부 공개로</td><td>혜빈·영균</td><td>FR-WEB-10</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3>2차(2027-03 이후)로 미룰 것</h3>
+  <div class="tw wide">
+    <table>
+      <thead><tr><th>제안</th><th>미루는 이유</th><th>근거</th></tr></thead>
+      <tbody>
+        <tr><td>10주년 방명록</td><td>글쓰기는 로그인·봇 차단·관리 부담이 따름. 1차는 감사 메시지를 받아 정리해 싣기</td><td>FR-WEB-10</td></tr>
+        <tr><td>교인 추억 제보</td><td>로그인한 교인이 올리고 승인하는 흐름이 필요</td><td>FR-HIS-04</td></tr>
+        <tr><td>주보 PDF 본문 검색</td><td>1차는 목록·보기 우선. 시간이 되면 1차, 아니면 2차</td><td>FR-BUL-03</td></tr>
+        <tr><td>로그인·교인 공간</td><td>1차는 공개 홈페이지에 집중(PM 제안)</td><td>FR-AUTH-01·02, FR-WEB-11</td></tr>
+        <tr><td>새가족 문의 폼</td><td>봇 차단 키·담임목사 알림이 필요. 1차는 대표 연락 방법 안내로 대신(결정 필요)</td><td>FR-WEB-04</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- WBS -->
+<section id="wbs" aria-labelledby="h-wbs">
+  <div class="sec-head"><h2 id="h-wbs">WBS 일정: 2월 말 10주년 전 1차 오픈</h2><span class="when">1:05~1:15</span></div>
+  <p class="callout"><strong>PM 제안(결정 필요)</strong>: 1차 범위에서 로그인·교인 기능은 빼고 공개 홈페이지(랜딩 + 공개 메뉴 5개 + 관리자 입력)에 집중합니다. 모든 날짜는 <strong>가정</strong>입니다. 성탄·연말연시(12/24~1/1)는 작업량을 적게 잡았습니다.</p>
+
+  <h3>간트 차트</h3>
+  <div class="legend">
+    <span><i style="background:var(--bar)"></i>개발·자료 작업</span>
+    <span><i style="background:var(--bar-design)"></i>디자인 작업</span>
+    <span><i style="background:var(--bar-group);height:6px"></i>단계 전체</span>
+    <span><i style="background:var(--mark);width:10px;height:10px;transform:rotate(45deg)"></i>이정표</span>
+    <span><i style="background:repeating-linear-gradient(135deg,var(--holiday) 0 4px,transparent 4px 8px);border:1px solid var(--rule)"></i>성탄·연말연시</span>
+  </div>
+  <div class="gantt-wrap" tabindex="0" role="region" aria-label="간트 차트, 좌우로 스크롤">
+    <div class="gantt">
+      <div class="g-hol" style="grid-column:4/6"></div>
+      <div class="g-corner">작업 · 주 시작일</div>
+      <div class="g-wk" style="grid-column:2">12/7</div>
+      <div class="g-wk" style="grid-column:3">12/14</div>
+      <div class="g-wk" style="grid-column:4">12/21</div>
+      <div class="g-wk" style="grid-column:5">12/28</div>
+      <div class="g-wk" style="grid-column:6">1/4</div>
+      <div class="g-wk" style="grid-column:7">1/11</div>
+      <div class="g-wk" style="grid-column:8">1/18</div>
+      <div class="g-wk" style="grid-column:9">1/25</div>
+      <div class="g-wk" style="grid-column:10">2/1</div>
+      <div class="g-wk" style="grid-column:11">2/8</div>
+      <div class="g-wk" style="grid-column:12">2/15</div>
+      <div class="g-wk" style="grid-column:13">2/22</div>
+
+      <!-- 2: 킥오프 -->
+      <div class="g-lab grp" style="grid-row:2">0 킥오프 <small>12/6</small></div><div class="g-line" style="grid-row:2"></div>
+      <div class="g-ms" style="grid-row:2;grid-column:2;justify-self:start;margin-left:-6px"></div>
+      <!-- 3: 1 -->
+      <div class="g-lab grp" style="grid-row:3">1 기획·결정</div><div class="g-line" style="grid-row:3"></div>
+      <div class="g-bar grp" style="grid-row:3;grid-column:2/4"></div>
+      <div class="g-lab" style="grid-row:4">1.1·1.2 범위·디자인안 확정 <small>호아·정민</small></div><div class="g-line" style="grid-row:4"></div>
+      <div class="g-bar" style="grid-row:4;grid-column:2/3"></div>
+      <div class="g-lab" style="grid-row:5">1.3~1.6 도메인·권한표·초상권 방식 <small>호아</small></div><div class="g-line" style="grid-row:5"></div>
+      <div class="g-bar" style="grid-row:5;grid-column:2/4"></div>
+      <!-- 2 자료 -->
+      <div class="g-lab grp" style="grid-row:6">2 자료 수집·정리</div><div class="g-line" style="grid-row:6"></div>
+      <div class="g-bar grp" style="grid-row:6;grid-column:2/10"></div>
+      <div class="g-lab" style="grid-row:7">2.1 1차 자료 전달 <small>12/15</small></div><div class="g-line" style="grid-row:7"></div>
+      <div class="g-ms" style="grid-row:7;grid-column:3"></div>
+      <div class="g-lab" style="grid-row:8">2.2 사진 배치 작성 <small>정훈</small></div><div class="g-line" style="grid-row:8"></div>
+      <div class="g-bar" style="grid-row:8;grid-column:2/4"></div>
+      <div class="g-lab" style="grid-row:9">2.3 1차 자료 정리 <small>정훈</small></div><div class="g-line" style="grid-row:9"></div>
+      <div class="g-bar" style="grid-row:9;grid-column:3/7"></div>
+      <div class="g-lab" style="grid-row:10">2.4 2차 자료 전달 <small>1/15</small></div><div class="g-line" style="grid-row:10"></div>
+      <div class="g-ms" style="grid-row:10;grid-column:7"></div>
+      <div class="g-lab" style="grid-row:11">2.5 2차 자료 정리 <small>정훈</small></div><div class="g-line" style="grid-row:11"></div>
+      <div class="g-bar" style="grid-row:11;grid-column:7/10"></div>
+      <div class="g-lab" style="grid-row:12">2.7·2.8 원고·연혁 <small>영균</small></div><div class="g-line" style="grid-row:12"></div>
+      <div class="g-bar" style="grid-row:12;grid-column:2/8"></div>
+      <div class="g-lab" style="grid-row:13">2.10 초상권 동의 <small>영균</small></div><div class="g-line" style="grid-row:13"></div>
+      <div class="g-bar" style="grid-row:13;grid-column:4/10"></div>
+      <!-- 3 디자인 -->
+      <div class="g-lab grp" style="grid-row:14">3 디자인</div><div class="g-line" style="grid-row:14"></div>
+      <div class="g-bar grp" style="grid-row:14;grid-column:3/8"></div>
+      <div class="g-lab" style="grid-row:15">3.1·3.2 DESIGN.md·화면 설계 <small>정민</small></div><div class="g-line" style="grid-row:15"></div>
+      <div class="g-bar des" style="grid-row:15;grid-column:3/7"></div>
+      <div class="g-lab" style="grid-row:16">3.4·3.5 로고·엠블럼 <small>혜빈</small></div><div class="g-line" style="grid-row:16"></div>
+      <div class="g-bar des" style="grid-row:16;grid-column:3/7"></div>
+      <div class="g-lab" style="grid-row:17">3.6·3.7 히어로·아이콘 <small>혜빈</small></div><div class="g-line" style="grid-row:17"></div>
+      <div class="g-bar des" style="grid-row:17;grid-column:6/8"></div>
+      <!-- 4 개발 -->
+      <div class="g-lab grp" style="grid-row:18">4 개발</div><div class="g-line" style="grid-row:18"></div>
+      <div class="g-bar grp" style="grid-row:18;grid-column:3/11"></div>
+      <div class="g-lab" style="grid-row:19">4.1·4.2 외장 HDD·적재 <small>호아</small></div><div class="g-line" style="grid-row:19"></div>
+      <div class="g-bar" style="grid-row:19;grid-column:3/6"></div>
+      <div class="g-lab" style="grid-row:20">4.3~4.5 앨범·타임라인·주보 API <small>호아</small></div><div class="g-line" style="grid-row:20"></div>
+      <div class="g-bar" style="grid-row:20;grid-column:4/10"></div>
+      <div class="g-lab" style="grid-row:21">4.6·4.7 관리자 입력·미러링 <small>호아</small></div><div class="g-line" style="grid-row:21"></div>
+      <div class="g-bar" style="grid-row:21;grid-column:7/11"></div>
+      <div class="g-lab" style="grid-row:22">4.8·4.9 랜딩·화면 반영 <small>정민</small></div><div class="g-line" style="grid-row:22"></div>
+      <div class="g-bar des" style="grid-row:22;grid-column:5/11"></div>
+      <!-- 5, 6 -->
+      <div class="g-lab grp" style="grid-row:23">5 콘텐츠 입력·검수</div><div class="g-line" style="grid-row:23"></div>
+      <div class="g-bar" style="grid-row:23;grid-column:9/12"></div>
+      <div class="g-lab grp" style="grid-row:24">6.1·6.2 테스트·리허설</div><div class="g-line" style="grid-row:24"></div>
+      <div class="g-bar" style="grid-row:24;grid-column:12/13"></div>
+      <div class="g-lab" style="grid-row:25">6.3 1차 오픈 <small>2/21</small></div><div class="g-line" style="grid-row:25"></div>
+      <div class="g-ms" style="grid-row:25;grid-column:12;justify-self:end;margin-right:6px"></div>
+      <div class="g-lab" style="grid-row:26">6.4 10주년 기념 공개 <small>2월 말</small></div><div class="g-line" style="grid-row:26"></div>
+      <div class="g-ms" style="grid-row:26;grid-column:13;justify-self:end;margin-right:12px"></div>
+    </div>
+  </div>
+  <p class="small">이후: 2차 교회 앱(교인 공간·앱·메신저·기도·조 모임) 2027-03~05, 3차 AI 도우미 2027-05~06.</p>
+
+  <h3>WBS 표</h3>
+  <div class="tw xwide">
+    <table>
+      <thead><tr><th class="num">번호</th><th>작업</th><th>담당</th><th class="num">시작</th><th class="num">끝</th><th>산출물</th><th class="num">선행</th></tr></thead>
+      <tbody>
+        <tr class="ms"><td class="num">0</td><td>킥오프</td><td>전원</td><td class="num">12/6</td><td class="num">12/6</td><td>회의 자료, 결정 기록</td><td class="num">—</td></tr>
+        <tr class="grp"><td class="num">1</td><td>기획·결정</td><td>호아</td><td class="num">12/7</td><td class="num">12/20</td><td>결정 기록(PRD·백로그)</td><td class="num">0</td></tr>
+        <tr><td class="num">1.1</td><td>1차 범위 확정(공개 홈페이지만)</td><td>호아·담임목사</td><td class="num">12/7</td><td class="num">12/13</td><td>PRD 4장 갱신</td><td class="num">0</td></tr>
+        <tr><td class="num">1.2</td><td>랜딩 디자인안·메뉴 구성 확정</td><td>호아·정민</td><td class="num">12/7</td><td class="num">12/13</td><td>선택 결과</td><td class="num">0</td></tr>
+        <tr><td class="num">1.3</td><td>정식 도메인 결정·구매</td><td>호아·담임목사</td><td class="num">12/7</td><td class="num">12/20</td><td>도메인(Q2)</td><td class="num">0</td></tr>
+        <tr><td class="num">1.4</td><td>예배·연락·교통·주차 정보 확인</td><td>영균</td><td class="num">12/7</td><td class="num">12/13</td><td>교회 기본 정보 갱신</td><td class="num">0</td></tr>
+        <tr><td class="num">1.5</td><td>역할별 권한표</td><td>담임목사·호아</td><td class="num">12/7</td><td class="num">12/15</td><td>권한표(Q15)</td><td class="num">0</td></tr>
+        <tr><td class="num">1.6</td><td>초상권 동의 방식·양식</td><td>호아·영균·담임목사</td><td class="num">12/7</td><td class="num">12/20</td><td>동의 양식, 확인 목록 형식</td><td class="num">0</td></tr>
+        <tr class="grp"><td class="num">2</td><td>자료 수집·정리</td><td>영균·정훈</td><td class="num">12/7</td><td class="num">1/31</td><td>정리된 사진·원고</td><td class="num">0</td></tr>
+        <tr class="ms"><td class="num">2.1</td><td>1차 자료(창립~2021) 외장하드 전달</td><td>영균·정훈</td><td class="num">12/7</td><td class="num">12/15</td><td>외장하드</td><td class="num">0</td></tr>
+        <tr><td class="num">2.2</td><td>사진 정리 배치 작성·시험</td><td>정훈</td><td class="num">12/7</td><td class="num">12/20</td><td>배치 코드, 시험 CSV</td><td class="num">0</td></tr>
+        <tr><td class="num">2.3</td><td>1차 자료 행사별 정리</td><td>정훈</td><td class="num">12/16</td><td class="num">1/10</td><td>행사별 폴더, 결과 CSV</td><td class="num">2.1, 2.2</td></tr>
+        <tr class="ms"><td class="num">2.4</td><td>2차 자료(2022~2026) 외장하드 전달</td><td>영균·정훈</td><td class="num">12/16</td><td class="num">1/15</td><td>외장하드</td><td class="num">2.1</td></tr>
+        <tr><td class="num">2.5</td><td>2차 자료 행사별 정리</td><td>정훈</td><td class="num">1/16</td><td class="num">1/31</td><td>행사별 폴더, 결과 CSV</td><td class="num">2.3, 2.4</td></tr>
+        <tr><td class="num">2.6</td><td>행사 목록표 정리</td><td>영균</td><td class="num">12/7</td><td class="num">1/31</td><td><code>media/행사목록.csv</code></td><td class="num">0</td></tr>
+        <tr><td class="num">2.7</td><td>소개 원고·예배 안내</td><td>영균</td><td class="num">12/7</td><td class="num">1/3</td><td>원고</td><td class="num">1.4</td></tr>
+        <tr><td class="num">2.8</td><td>10년 연혁(연도별)</td><td>영균</td><td class="num">12/14</td><td class="num">1/17</td><td>연혁 원고</td><td class="num">2.6</td></tr>
+        <tr><td class="num">2.9</td><td>10주년 콘텐츠(감사 메시지·기념 영상 준비)</td><td>영균·혜빈</td><td class="num">1/4</td><td class="num">1/31</td><td>메시지 모음, 영상 원본</td><td class="num">0</td></tr>
+        <tr><td class="num">2.10</td><td>초상권 동의 받기</td><td>영균</td><td class="num">12/21</td><td class="num">1/31</td><td>동의 확인 목록</td><td class="num">1.6</td></tr>
+        <tr class="grp"><td class="num">3</td><td>디자인</td><td>정민·혜빈</td><td class="num">12/14</td><td class="num">1/17</td><td>디자인 기준·이미지</td><td class="num">1.2</td></tr>
+        <tr><td class="num">3.1</td><td>DESIGN.md(디자인 기준 문서) 확정</td><td>정민</td><td class="num">12/14</td><td class="num">12/27</td><td>DESIGN.md</td><td class="num">1.2</td></tr>
+        <tr><td class="num">3.2</td><td>공개 메뉴 5개 화면 설계</td><td>정민</td><td class="num">12/14</td><td class="num">1/10</td><td>화면 설계</td><td class="num">3.1</td></tr>
+        <tr><td class="num">3.3</td><td>글자 크기 3단계·어르신 가독성 기준</td><td>정민</td><td class="num">1/4</td><td class="num">1/17</td><td>기준표</td><td class="num">3.1</td></tr>
+        <tr><td class="num">3.4</td><td>로고</td><td>혜빈</td><td class="num">12/14</td><td class="num">1/3</td><td>로고 파일</td><td class="num">1.2</td></tr>
+        <tr><td class="num">3.5</td><td>10주년 엠블럼</td><td>혜빈</td><td class="num">12/21</td><td class="num">1/10</td><td>엠블럼 파일</td><td class="num">3.4</td></tr>
+        <tr><td class="num">3.6</td><td>히어로 이미지(실제 사진)</td><td>혜빈</td><td class="num">1/4</td><td class="num">1/17</td><td>히어로 이미지</td><td class="num">2.3, 2.10</td></tr>
+        <tr><td class="num">3.7</td><td>앱 아이콘·카톡 미리보기 이미지·파비콘</td><td>혜빈</td><td class="num">1/11</td><td class="num">1/17</td><td>이미지 세트</td><td class="num">3.4, 3.5</td></tr>
+        <tr class="grp"><td class="num">4</td><td>개발</td><td>호아·정민</td><td class="num">12/14</td><td class="num">2/7</td><td>동작하는 1차 홈페이지</td><td class="num">1</td></tr>
+        <tr><td class="num">4.1</td><td>외장 HDD 연결·저장 폴더 구성</td><td>호아</td><td class="num">12/14</td><td class="num">12/20</td><td>저장소 구성(Q13)</td><td class="num">케이블</td></tr>
+        <tr><td class="num">4.2</td><td>초기 일괄 적재 스크립트</td><td>호아</td><td class="num">12/14</td><td class="num">1/3</td><td>FR-EVT-08</td><td class="num">2.2, 4.1</td></tr>
+        <tr><td class="num">4.3</td><td>행사 앨범 API·업로드(위치 정보 제거·WebP)</td><td>호아</td><td class="num">12/21</td><td class="num">1/17</td><td>FR-EVT-01·02·06</td><td class="num">4.1</td></tr>
+        <tr><td class="num">4.4</td><td>타임라인 API</td><td>호아</td><td class="num">1/4</td><td class="num">1/24</td><td>FR-HIS-01~03</td><td class="num">4.3</td></tr>
+        <tr><td class="num">4.5</td><td>주보 API</td><td>호아</td><td class="num">1/11</td><td class="num">1/31</td><td>FR-BUL-01·02·04</td><td class="num">4.1</td></tr>
+        <tr><td class="num">4.6</td><td>관리자 콘텐츠 입력 화면</td><td>호아</td><td class="num">1/11</td><td class="num">2/7</td><td>FR-ADM-01</td><td class="num">4.3</td></tr>
+        <tr><td class="num">4.7</td><td>NAS 미러링·모니터링</td><td>호아</td><td class="num">1/18</td><td class="num">2/7</td><td>FR-EVT-03, Q20</td><td class="num">4.3</td></tr>
+        <tr><td class="num">4.8</td><td>랜딩 v2 적용·카톡 미리보기</td><td>정민·호아</td><td class="num">12/28</td><td class="num">1/17</td><td>FR-WEB-12~14</td><td class="num">3.1</td></tr>
+        <tr><td class="num">4.9</td><td>공개 메뉴 화면 반영·글자 크기 토글</td><td>정민·호아</td><td class="num">1/4</td><td class="num">2/7</td><td>FR-WEB-01~03·05·06·09</td><td class="num">3.2, 4.3</td></tr>
+        <tr class="grp"><td class="num">5</td><td>콘텐츠 입력·검수</td><td>전원</td><td class="num">1/25</td><td class="num">2/14</td><td>채워진 홈페이지</td><td class="num">4.6</td></tr>
+        <tr><td class="num">5.1</td><td>사진·앨범 입력</td><td>정훈·호아</td><td class="num">1/25</td><td class="num">2/7</td><td>공개 앨범</td><td class="num">2.5, 4.6</td></tr>
+        <tr><td class="num">5.2</td><td>원고·연혁·예배 안내 입력</td><td>영균</td><td class="num">1/25</td><td class="num">2/7</td><td>공개 메뉴 내용</td><td class="num">2.7, 2.8, 4.6</td></tr>
+        <tr><td class="num">5.3</td><td>과거 주보 입력</td><td>영균·호아</td><td class="num">1/25</td><td class="num">2/7</td><td>주보 목록</td><td class="num">4.5</td></tr>
+        <tr><td class="num">5.4</td><td>담임목사 검수·초상권 최종 확인</td><td>담임목사·영균</td><td class="num">2/8</td><td class="num">2/14</td><td>수정 목록</td><td class="num">5.1~5.3</td></tr>
+        <tr class="grp"><td class="num">6</td><td>테스트·오픈</td><td>전원</td><td class="num">2/15</td><td class="num">2/28</td><td>공개된 홈페이지</td><td class="num">5</td></tr>
+        <tr><td class="num">6.1</td><td>휴대폰·카톡 안 브라우저·어르신 사용 시험</td><td>정민·전원</td><td class="num">2/15</td><td class="num">2/20</td><td>시험 결과</td><td class="num">5.4</td></tr>
+        <tr><td class="num">6.2</td><td>서버 정지·백업 복원 리허설, 보안 점검</td><td>호아</td><td class="num">2/15</td><td class="num">2/20</td><td>리허설 기록</td><td class="num">4.7</td></tr>
+        <tr class="ms"><td class="num">6.3</td><td>1차 오픈(가정)</td><td>전원</td><td class="num">2/21</td><td class="num">2/21</td><td>공개</td><td class="num">6.1, 6.2</td></tr>
+        <tr class="ms"><td class="num">6.4</td><td>10주년 기념 공개(특별 페이지)</td><td>전원</td><td class="num">2/22</td><td class="num">2/28</td><td>기념 페이지</td><td class="num">6.3</td></tr>
+        <tr class="grp"><td class="num">7</td><td>2차 교회 앱(교인 공간·앱·메신저·기도·조 모임)</td><td>호아 외</td><td class="num">2027-03</td><td class="num">2027-05</td><td>앱 출시</td><td class="num">6</td></tr>
+        <tr class="grp"><td class="num">8</td><td>3차 AI 도우미</td><td>호아</td><td class="num">2027-05</td><td class="num">2027-06</td><td>AI 도우미</td><td class="num">7</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small">성탄·연말연시 주간(12/21~1/3)에는 혜빈 로고, 정훈 1차 자료 정리, 호아 적재 스크립트처럼 혼자 할 수 있는 일만 가볍게 둡니다.</p>
+</section>
+
+<!-- 결정 -->
+<section id="decide" aria-labelledby="h-decide">
+  <div class="sec-head"><h2 id="h-decide">오늘 회의에서 결정할 것</h2><span class="when">1:15~1:27</span></div>
+  <p class="small">회의 중에 눌러 표시할 수 있습니다(저장되지 않음).</p>
+  <ul class="check">
+    <li><label><input type="checkbox"><span><strong>1차 범위</strong>: 로그인·교인 기능은 2차로 미루고 공개 홈페이지에 집중(PM 제안)</span></label></li>
+    <li><label><input type="checkbox"><span><strong>1차 오픈일</strong>: 2/21(가정) 오픈, 2월 말 10주년 기념 공개. 기념일 정확한 날짜 확인(Q1)</span></label></li>
+    <li><label><input type="checkbox"><span><strong>랜딩 디자인안·메뉴 구성</strong>: 오늘 고르거나, 12/13까지 의견을 모아 PM이 확정</span></label></li>
+    <li><label><input type="checkbox"><span><strong>정식 도메인</strong>: 후보와 결정 기한(Q2, 12/20 제안)</span></label></li>
+    <li><label><input type="checkbox"><span><strong>예배·연락 정보 확인</strong>: 최영균이 담임목사께 확인, 12/13까지</span></label></li>
+    <li><label><input type="checkbox"><span><strong>초상권 동의 방식</strong>: 서면·카톡·구두 중 무엇으로 받고 어디에 기록할지(12/20까지 양식)</span></label></li>
+    <li><label><input type="checkbox"><span><strong>권한표(Q15)</strong>: 기한 12/15 유지, 또는 1차 범위 조정 시 2차 착수 전으로 미룸</span></label></li>
+    <li><label><input type="checkbox"><span><strong>새가족 문의 폼</strong>: 1차에 넣을지, 대표 연락 방법 안내로 대신할지</span></label></li>
+    <li><label><input type="checkbox"><span><strong>협업 방식</strong>: 주간 점검 요일·시간, 소통 채널</span></label></li>
+    <li><label><input type="checkbox"><span><strong>GitHub 계정</strong>: 팀원 계정 수집(저장소 초대용)</span></label></li>
+  </ul>
+</section>
+
+<!-- 협업 -->
+<section id="collab" aria-labelledby="h-collab">
+  <div class="sec-head"><h2 id="h-collab">협업 방식</h2><span class="when">1:15~1:27</span></div>
+  <div class="tw">
+    <table>
+      <tbody>
+        <tr><th scope="row">코드·문서</th><td>GitHub 저장소. 각자 브랜치에서 작업 → PR(검토 요청) → 김호아가 확인 후 병합</td></tr>
+        <tr><th scope="row">푸시</th><td>main(기본 줄기)에 올리는 것은 <strong>PM만</strong></td></tr>
+        <tr><th scope="row">디자인 파일·원고</th><td>개발이 익숙하지 않으면 파일을 PM에게 보내면 PM이 저장소에 넣음</td></tr>
+        <tr><th scope="row">사진·영상 원본</th><td>저장소에 올리지 않음. 외장하드로 김호아에게 전달</td></tr>
+        <tr><th scope="row">할 일·버그</th><td>GitHub Issues, 현황은 <code>docs/백로그.md</code></td></tr>
+        <tr><th scope="row">결정</th><td>PRD·ADR에 기록(바꾸면 PRD 변경 이력에 남김)</td></tr>
+        <tr><th scope="row">주간 점검 <span class="tag">제안</span></th><td>주일 예배 후 15분, 격주 시안 리뷰, 월 1회 담임목사 보고</td></tr>
+        <tr><th scope="row">소통 채널 <span class="tag">제안</span></th><td>일상 연락은 팀 카카오톡 단체방, 작업 기록은 GitHub Issues, 서버 장애 알림은 Telegram 봇</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 자료 요청 -->
+<section id="requests" aria-labelledby="h-requests">
+  <div class="sec-head"><h2 id="h-requests">자료 요청 체크리스트</h2><span class="when">1:15~1:27</span></div>
+  <div class="tw wide">
+    <table>
+      <thead><tr><th>누가</th><th>무엇을</th><th>누구에게</th><th class="num">언제까지(가정)</th></tr></thead>
+      <tbody>
+        <tr><td>최영균</td><td>예배 시간(주일·학생부·수요·새벽 여부 포함), 대표 전화·이메일, 대중교통, 주차</td><td>김호아</td><td class="num">12/13</td></tr>
+        <tr><td>최영균·박정훈</td><td>1차 자료(창립~2021) 사진·영상 원본, 외장하드</td><td>김호아</td><td class="num">12/15</td></tr>
+        <tr><td>담임목사(최영균 확인)</td><td>창립일, 교단 표기 여부, 히어로 문구 확인</td><td>김호아</td><td class="num">12/13</td></tr>
+        <tr><td>최영균</td><td>행사 목록표(날짜·행사명·파일 수·제공자·공개·얼굴 노출 동의)</td><td>김호아</td><td class="num">12/20 1차분<br>1/15</td></tr>
+        <tr><td>최영균·박정훈</td><td>2차 자료(2022~2026) 외장하드</td><td>김호아</td><td class="num">1/15</td></tr>
+        <tr><td>최영균</td><td>소개 원고(인사말·비전·섬기는 사람들), 예배·새가족 안내 원고</td><td>김호아·박정민</td><td class="num">1/3</td></tr>
+        <tr><td>최영균</td><td>10년 연혁(연도별 주요 사건)</td><td>김호아</td><td class="num">1/17</td></tr>
+        <tr><td>최영균</td><td>초상권 동의 확인 목록</td><td>김호아</td><td class="num">1/31</td></tr>
+        <tr><td>박혜빈</td><td>로고·엠블럼·히어로·아이콘 원본 파일</td><td>김호아</td><td class="num">1/17</td></tr>
+        <tr><td>담임목사</td><td>과거 주보 파일(있는 만큼)</td><td>김호아</td><td class="num">1/15</td></tr>
+        <tr><td>전원</td><td>GitHub 계정</td><td>김호아</td><td class="num">12/13</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small">사진은 <strong>원본</strong>으로 주세요(카톡으로 전송된 사진은 화질이 떨어져 제외). 영상은 MP4. 파일명은 적재 스크립트가 정리하니 그대로 주셔도 됩니다.</p>
+</section>
+
+<!-- 리스크 -->
+<section id="risks" aria-labelledby="h-risks">
+  <div class="sec-head"><h2 id="h-risks">리스크와 대응</h2><span class="when">1:27~1:30</span></div>
+  <div class="tw wide">
+    <table>
+      <thead><tr><th>리스크</th><th>가능성/영향(가정)</th><th>대응</th></tr></thead>
+      <tbody>
+        <tr><td>일정 압박(2월 말까지 10주 남짓)</td><td>높음/높음</td><td>1차 범위를 공개 홈페이지로 줄임, P1 항목은 2차로 이월, 주간 점검에서 매주 확인</td></tr>
+        <tr><td>자료 수집 지연</td><td>높음/중간</td><td>1차·2차 두 번에 나눠 받음, 먼저 온 자료부터 정리, 연혁은 사진 없이 글로 먼저</td></tr>
+        <tr><td>초상권</td><td>중간/높음</td><td>동의 전 비공개가 기본, 학생은 보호자 동의, 내려 달라는 요청 창구</td></tr>
+        <tr><td>NAS 꺼짐</td><td>높음/중간</td><td>서비스는 Mac mini에서, NAS 복사는 대기 후 재시도, 꺼지면 알림</td></tr>
+        <tr><td>집 서버 정지</td><td>중간/중간</td><td>랜딩은 Pages라 그대로 열림, 자동 재시작, 외부 감시</td></tr>
+        <tr><td>디스크 부족·케이블 대기</td><td>중간/중간</td><td>외장 HDD 4TB 연결 계획(Q13), 케이블 도착 전에는 소량으로 시험</td></tr>
+        <tr><td>1인 개발 의존</td><td>높음/높음</td><td>기존 서버 코드 재사용, 운영 절차 문서화, 비밀값 2인 보관</td></tr>
+        <tr><td>앱 첫 로딩·어르신 가독성</td><td>중간/중간</td><td>랜딩이 필수 정보를 먼저 보여줌, 글자 크기 3단계, 오픈 전 실측(Q17)</td></tr>
+        <tr><td>성탄·연말연시 공백</td><td>높음/낮음</td><td>그 주는 혼자 하는 일만 배치, 1/4부터 정상 속도</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 다음 회의 -->
+<section id="next" aria-labelledby="h-next">
+  <div class="sec-head"><h2 id="h-next">다음 회의</h2></div>
+  <div class="tw">
+    <table>
+      <tbody>
+        <tr><th scope="row">일시 <span class="tag">제안</span></th><td>2026-12-13(주일) 예배 후 15분 점검</td></tr>
+        <tr><th scope="row">확인할 것</th><td>디자인안·메뉴 의견, 예배·연락 정보, 1차 자료 전달 준비, 사진 배치 시험 결과, GitHub 계정</td></tr>
+        <tr><th scope="row">그다음</th><td>12/20 첫 2주 산출물 점검. 12/27·1/3은 연말이라 짧게 또는 생략</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+</main>
+</div>
+
+<footer>
+  <div class="wrap">주의나라교회 10주년 프로젝트 · 킥오프 회의 자료 2026-12-06 · 원문 <code>docs/kickoff/2026-12-06-킥오프.md</code></div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement, btn=document.getElementById('themeBtn'), key='kickoff-theme';
+  try{var saved=localStorage.getItem(key); if(saved==='light'||saved==='dark') root.setAttribute('data-theme',saved);}catch(e){}
+  btn.addEventListener('click',function(){
+    var cur=root.getAttribute('data-theme');
+    if(!cur){cur=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+    var next=cur==='dark'?'light':'dark';
+    root.setAttribute('data-theme',next);
+    try{localStorage.setItem(key,next);}catch(e){}
+  });
+})();
+</script>
+</body>
+</html>
