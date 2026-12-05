@@ -3,7 +3,7 @@ import 'dart:typed_data';
 
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:http/http.dart' as http;
-import 'package:http_parser/http_parser.dart' show MediaType;
+import 'package:http_parser/http_parser.dart' show MediaType, parseHttpDate;
 
 import '../config.dart';
 import 'http_client_factory.dart';
@@ -11,7 +11,39 @@ import 'http_client_factory.dart';
 class ApiException implements Exception {
   final int status;
   final String message;
-  ApiException(this.status, this.message);
+
+  /// 응답 헤더(키는 소문자). 테스트·수동 생성 시에는 비어 있다.
+  final Map<String, String> headers;
+
+  ApiException(this.status, this.message, {this.headers = const {}});
+
+  /// `Retry-After` 헤더(초 단위 정수 또는 HTTP 날짜)를 해석한 대기 시간.
+  /// 헤더가 없거나 해석할 수 없으면 null. 웹은 서버가 CORS로 노출해야 읽힌다.
+  Duration? get retryAfter => parseRetryAfter(header('retry-after'));
+
+  /// 대소문자 무시 헤더 조회.
+  String? header(String name) {
+    final key = name.toLowerCase();
+    for (final e in headers.entries) {
+      if (e.key.toLowerCase() == key) return e.value;
+    }
+    return null;
+  }
+
+  /// `Retry-After` 값 해석. 음수·형식 오류는 null, 이미 지난 날짜는 0초.
+  static Duration? parseRetryAfter(String? raw, {DateTime? now}) {
+    final v = raw?.trim();
+    if (v == null || v.isEmpty) return null;
+    final secs = int.tryParse(v);
+    if (secs != null) return secs < 0 ? null : Duration(seconds: secs);
+    try {
+      final at = parseHttpDate(v);
+      final diff = at.difference((now ?? DateTime.now()).toUtc());
+      return diff.isNegative ? Duration.zero : diff;
+    } catch (_) {
+      return null;
+    }
+  }
 
   @override
   String toString() => 'ApiException($status): $message';
@@ -98,7 +130,8 @@ class ApiClient {
     final streamed = await req.send();
     final res = await http.Response.fromStream(streamed);
     if (res.statusCode >= 400) {
-      throw ApiException(res.statusCode, utf8.decode(res.bodyBytes));
+      throw ApiException(res.statusCode, utf8.decode(res.bodyBytes),
+          headers: res.headers);
     }
     if (res.body.isEmpty) return <String, dynamic>{};
     return jsonDecode(utf8.decode(res.bodyBytes)) as Map<String, dynamic>;
@@ -120,7 +153,8 @@ class ApiClient {
       }
     }
     if (res.statusCode >= 400) {
-      throw ApiException(res.statusCode, utf8.decode(res.bodyBytes));
+      throw ApiException(res.statusCode, utf8.decode(res.bodyBytes),
+          headers: res.headers);
     }
     // 빈 본문(204/빈 200)은 새 가변 맵을 반환한다. const {}를 돌려주면 호출부가
     // 결과를 mutate할 때 web(dart2js)에서 "Unsupported operation: ... immutable"로

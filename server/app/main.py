@@ -71,6 +71,8 @@ app.add_middleware(
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
+    # 다른 출처의 Flutter 웹이 429의 대기 시간을 읽을 수 있게 노출(CORS 기본 비노출 헤더).
+    expose_headers=["Retry-After"],
 )
 
 # 코어(세바스찬 승계) — 전부 /api/v1

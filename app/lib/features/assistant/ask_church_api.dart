@@ -21,15 +21,18 @@ class AskTurn {
 enum AskFailure { rateLimited, unavailable, invalid, timeout, network }
 
 class AskChurchException implements Exception {
-  AskChurchException(this.kind, [this.detail]);
+  AskChurchException(this.kind, [this.detail, this.retryAfter]);
 
   final AskFailure kind;
 
   /// 서버가 준 한국어 안내(`detail`). 없으면 null.
   final String? detail;
 
+  /// 429일 때 `Retry-After` 헤더의 대기 시간. 헤더가 없으면 null.
+  final Duration? retryAfter;
+
   @override
-  String toString() => 'AskChurchException($kind, $detail)';
+  String toString() => 'AskChurchException($kind, $detail, $retryAfter)';
 }
 
 /// 공개 AI 챗봇 API 호출(`POST /api/v1/ai-admin/chat`). 로그인 불필요.
@@ -37,8 +40,7 @@ class AskChurchException implements Exception {
 /// OpenAPI 생성 클라이언트가 아직 없어 기존 [ApiClient] 위에 손으로 쓴 얇은 호출이다.
 /// Dart 클라이언트 자동 생성(PRD 7.5)이 들어오면 그쪽으로 교체한다.
 ///
-/// 한계: [ApiClient]가 응답 헤더를 노출하지 않아 429의 Retry-After 값은 읽지 못하고,
-/// 서버의 `detail` 문구만 보여 준다.
+/// 429는 [ApiException.retryAfter](`Retry-After` 헤더)를 함께 넘겨 화면이 대기 시간을 보여 준다.
 class AskChurchApi {
   AskChurchApi(this._api, {this.timeout = const Duration(seconds: 90)});
 
@@ -71,7 +73,7 @@ class AskChurchApi {
       final detail = _detailOf(e.message);
       switch (e.status) {
         case 429:
-          throw AskChurchException(AskFailure.rateLimited, detail);
+          throw AskChurchException(AskFailure.rateLimited, detail, e.retryAfter);
         case 422:
           throw AskChurchException(AskFailure.invalid, null);
         case >= 500:

@@ -119,6 +119,20 @@ def test_chat_rate_limit_per_ip_minute(client, chat_env, monkeypatch):
     assert client.post(URL, json={"message": "예배 시간"}, headers=_ip()).status_code == 200
 
 
+def test_chat_rate_limit_retry_after_exposed_to_web_origin(client, chat_env, monkeypatch):
+    # Flutter 웹(다른 출처)이 Retry-After를 읽으려면 CORS Expose-Headers에 있어야 한다.
+    s, install = chat_env
+    install(FakeClient())
+    monkeypatch.setattr(s, "chatbot_rate_per_ip_min", 1)
+    h = {**_ip(), "Origin": "http://localhost:3900"}
+    assert client.post(URL, json={"message": "예배 시간"}, headers=h).status_code == 200
+    r = client.post(URL, json={"message": "예배 시간"}, headers=h)
+    assert r.status_code == 429
+    assert r.headers["access-control-allow-origin"] == "http://localhost:3900"
+    exposed = [x.strip().lower() for x in r.headers["access-control-expose-headers"].split(",")]
+    assert "retry-after" in exposed
+
+
 def test_chat_rate_limit_per_ip_day_and_global(client, chat_env, monkeypatch):
     s, install = chat_env
     install(FakeClient())

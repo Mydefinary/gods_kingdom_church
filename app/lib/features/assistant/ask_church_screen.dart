@@ -44,6 +44,14 @@ class AskChurchScreen extends ConsumerStatefulWidget {
     '처음 가면 어떻게 하나요?',
   ];
 
+  /// 429 대기 시간 문구("약 N초"/"약 N분"/"약 N시간"). 올림 처리, 최소 1초.
+  static String waitText(Duration d) {
+    final secs = d.inSeconds < 1 ? 1 : d.inSeconds;
+    if (secs < 60) return '약 $secs초';
+    if (secs < 3600) return '약 ${(secs / 60).ceil()}분';
+    return '약 ${(secs / 3600).ceil()}시간';
+  }
+
   @override
   ConsumerState<AskChurchScreen> createState() => _AskChurchScreenState();
 }
@@ -113,6 +121,10 @@ class _AskChurchScreenState extends ConsumerState<AskChurchScreen> {
   String _errorText(AskChurchException e) {
     switch (e.kind) {
       case AskFailure.rateLimited:
+        final wait = e.retryAfter;
+        if (wait != null) {
+          return '질문이 너무 많아요. ${AskChurchScreen.waitText(wait)} 뒤 다시 시도해 주세요.';
+        }
         return e.detail ?? '질문이 너무 많아요. 잠시 후 다시 물어봐 주세요.';
       case AskFailure.unavailable:
         return e.detail ?? '지금은 답변을 드릴 수 없어요. 잠시 후 다시 시도해 주세요.';

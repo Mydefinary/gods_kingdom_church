@@ -119,6 +119,49 @@ void main() {
     expect(find.text('좋아요.'), findsOneWidget);
   });
 
+  testWidgets('429 + Retry-After: 대기 시간을 초·분 단위로 보여 준다', (tester) async {
+    var retryAfter = '30';
+    final api = _ChatApi((_) async => throw ApiException(
+          429,
+          jsonEncode({'detail': '잠시 후 다시 시도해 주세요(요청 한도).'}),
+          headers: {'retry-after': retryAfter},
+        ));
+    await tester.pumpWidget(_app(api));
+    await _ask(tester, '안녕하세요');
+    await tester.pumpAndSettle();
+    expect(find.text('질문이 너무 많아요. 약 30초 뒤 다시 시도해 주세요.'), findsOneWidget);
+    // 헤더가 있으면 대기 시간 문구가 서버 detail보다 우선한다.
+    expect(find.text('잠시 후 다시 시도해 주세요(요청 한도).'), findsNothing);
+
+    retryAfter = '150'; // 2분 30초 → 올림해 약 3분
+    await _ask(tester, '또 질문');
+    await tester.pumpAndSettle();
+    expect(find.text('질문이 너무 많아요. 약 3분 뒤 다시 시도해 주세요.'), findsOneWidget);
+  });
+
+  test('waitText: 초·분·시간 변환(올림, 최소 1초)', () {
+    expect(AskChurchScreen.waitText(Duration.zero), '약 1초');
+    expect(AskChurchScreen.waitText(const Duration(seconds: 59)), '약 59초');
+    expect(AskChurchScreen.waitText(const Duration(seconds: 60)), '약 1분');
+    expect(AskChurchScreen.waitText(const Duration(seconds: 61)), '약 2분');
+    expect(AskChurchScreen.waitText(const Duration(hours: 2, minutes: 1)), '약 3시간');
+  });
+
+  test('ApiException.retryAfter: 초·HTTP 날짜·대소문자·잘못된 값', () {
+    expect(ApiException(429, '', headers: {'retry-after': '42'}).retryAfter,
+        const Duration(seconds: 42));
+    expect(ApiException(429, '', headers: {'Retry-After': ' 7 '}).retryAfter,
+        const Duration(seconds: 7));
+    expect(ApiException(429, '').retryAfter, isNull);
+    expect(ApiException(429, '', headers: {'retry-after': 'soon'}).retryAfter, isNull);
+    expect(ApiException(429, '', headers: {'retry-after': '-5'}).retryAfter, isNull);
+    final now = DateTime.utc(2026, 12, 6, 9, 0, 0);
+    expect(ApiException.parseRetryAfter('Sun, 06 Dec 2026 09:01:30 GMT', now: now),
+        const Duration(seconds: 90));
+    expect(ApiException.parseRetryAfter('Sun, 06 Dec 2026 08:00:00 GMT', now: now),
+        Duration.zero);
+  });
+
   testWidgets('503: 서버 안내 표시, detail이 없으면 기본 문구', (tester) async {
     var withDetail = true;
     final api = _ChatApi((_) async {
