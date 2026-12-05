@@ -49,7 +49,7 @@
 | 오시는 길 대중교통 / 주차 | 확인 중 | 가까운 정류장·노선, 주차 가능 여부 |
 | 푸터 전화·이메일 | 확인 중 | 대표 전화·이메일 |
 | 푸터 개인정보처리방침 | `#privacy` (준비 중) | 실제 방침 페이지 링크 |
-| `<head>` og:image | `og.png` (파일 없음) | 1200x630 이미지를 `landing/og.png`로. 카카오톡 미리보기를 위해 배포 후 절대 URL로 바꾸고 `og:url`도 추가 |
+| `og.png` | 교회명+10주년 임시 이미지(1200x630, Pillow 생성) | 디자인 확정 후 같은 이름·크기로 교체. 카카오톡은 캐시가 있어 교체 뒤 카카오 디버거에서 갱신 |
 | 히어로 | SVG 그림 | 성도 사진(위 "사진 교체 방법") |
 
 확정된 값: 교회명, 주소(경기 안산시 단원구 광덕동로 99 6층), 앱 주소(`https://church-app.makingax.com`), 지도 링크(네이버·카카오, 도로명 주소 검색). 교단 표기는 넣지 않습니다.
@@ -61,5 +61,12 @@
 4. `_headers`(보안 헤더)가 응답에 적용되는지 확인한다: `curl -I https://<도메인>/`.
 
 CSP는 `default-src 'none'`에 인라인 스타일과 jsDelivr(Pretendard CSS·글꼴 파일, `style-src`·`font-src`)만 허용합니다. 스크립트·외부 이미지·iframe을 추가하려면 `_headers`의 CSP도 함께 고칩니다.
+
+## 품질 개선 (공유·접근성·메타)
+- 공유 미리보기: `og:*`(title·description·type·url·locale·image 절대 URL·크기·alt), `twitter:card=summary_large_image`, `canonical`. 이미지는 `og.png`(PNG, 카카오는 SVG 미지원). `apple-touch-icon.png` 추가.
+- 접근성: 본문 바로가기(포커스 시 표시)·`main` 포커스 이동, 링크·버튼 포커스 링, `prefers-reduced-motion`에서 애니메이션·전환 제거. 주요 글자·버튼 조합 대비를 계산해 라이트·다크 모두 AA(4.5:1) 이상 확인.
+- `theme-color`는 라이트/다크 각각, `color-scheme` 선언. `404.html`(같은 톤, 홈 링크, noindex)은 Cloudflare Pages가 자동 사용.
+- `_headers`: Permissions-Policy 확장, COOP, HSTS 추가, og 이미지 캐시. CSP는 그대로(`img-src 'self'`로 같은 도메인 이미지 허용, og 이미지는 크롤러가 받으므로 CSP와 무관).
+- 모바일 390px 스크린샷으로 가로 스크롤·겹침 없음 확인.
 
 공인 IP·DDNS·개인 계정명은 넣지 않습니다.
