@@ -106,11 +106,13 @@ npx -y wrangler@3 pages deploy landing --project-name church-landing --branch ma
 
 | 이름 | 역할 | 담당 폴더 |
 |---|---|---|
-| 김호아 | PM·호스팅·시스템 개발 | `server/` `app/` `infra/` `docs/` |
-| 박정훈 | 백엔드·자료 수집 | `server/` `content/` |
+| 김호아 | PM·백엔드(BE)·인프라 | `server/` `app/` `infra/` `docs/` |
 | 박정민 | UI/UX | `app/`(화면 설계) `landing/` |
-| 박혜빈 | 이미지 디자인 | `design/` |
-| 최영균 | 영상·이미지 취합 | `media/` 목록표(원본은 외장하드 → NAS) |
+| 박정훈 | 사진 자료 정리(Python 배치로 행사별 분류) | `content/` `infra/`(적재 스크립트 협업) |
+| 박혜빈 | 이미지(로고·엠블럼·히어로·앱 아이콘) | `design/` |
+| 최영균 | 홈페이지 내용 및 자료 정리 | `content/` `media/` 목록표 |
+
+역할은 2026-12-06 킥오프에서 재배정(PRD 1장 v0.4.4).
 
 ## 7. 외부 참조
 
