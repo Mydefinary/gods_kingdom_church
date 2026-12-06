@@ -206,6 +206,28 @@ ul.check li{border-bottom:1px solid var(--rule)}
 ul.check label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;cursor:pointer;min-height:48px}
 ul.check input{width:20px;height:20px;margin-top:4px;flex:none;accent-color:var(--accent)}
 
+/* 아키텍처 다이어그램(인라인 SVG) */
+.svgwrap{overflow-x:auto;margin:12px 0;-webkit-overflow-scrolling:touch;border-top:1px solid var(--rule-strong);background:var(--surface)}
+.svgwrap svg{display:block;width:100%;height:auto;min-width:900px}
+.svgwrap.flow svg{min-width:820px}
+.ad text{font-family:var(--font);font-size:12px;fill:var(--ink)}
+.ad .ttl{font-size:13px;font-weight:700}
+.ad .sub,.ad .mut{font-size:11px;fill:var(--muted)}
+.ad .mono{font-family:var(--mono);font-size:11px;fill:var(--ink)}
+.ad .lab{font-size:11px;fill:var(--accent);font-weight:600}
+.ad .tagt{font-size:11px;fill:var(--mark);font-weight:700}
+.ad .grp{fill:var(--bg);stroke:var(--rule);stroke-width:1}
+.ad .node{fill:var(--surface);stroke:var(--rule-strong);stroke-width:1}
+.ad .hdd{fill:var(--mark-soft);stroke:var(--mark);stroke-width:1.2}
+.ad .nas{fill:var(--surface);stroke:var(--rule-strong);stroke-width:1.2;stroke-dasharray:6 4}
+.ad .arr{fill:none;stroke:var(--accent);stroke-width:1.5}
+.ad .arr.dash{stroke-dasharray:6 4}
+.ad .link{fill:none;stroke:var(--muted);stroke-width:1.5}
+.ad .head{fill:var(--accent);stroke:none}
+.legend-ad{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.86rem;color:var(--muted);margin:6px 0 4px}
+.legend-ad span{display:inline-flex;align-items:center;gap:6px}
+.legend-ad svg{flex:none}
+
 footer{border-top:2px solid var(--rule-strong);padding:20px 0 40px;font-size:.88rem;color:var(--muted)}
 
 @media (max-width:480px){
@@ -426,6 +448,178 @@ footer{border-top:2px solid var(--rule-strong);padding:20px 0 40px;font-size:.88
     <li>NAS는 간헐적으로 꺼지고 ARM CPU라 서비스용으로 쓰지 않습니다(PRD 10.1).</li>
     <li>Uptime Kuma가 1분 간격으로 감시하고 문제가 생기면 Telegram·Slack으로 알립니다(NFR-11).</li>
   </ul>
+
+  <h3>아키텍처 다이어그램</h3>
+  <p class="small">근거: PRD 7.2 구성도, CLAUDE.md 3·4장. 휴대폰에서는 그림을 옆으로 밀어 보세요.</p>
+  <div class="legend-ad" aria-hidden="true">
+    <span><svg width="34" height="10" viewBox="0 0 34 10"><path d="M1 5 H33" fill="none" style="stroke:var(--accent)" stroke-width="1.5"/></svg>요청·데이터 흐름</span>
+    <span><svg width="34" height="10" viewBox="0 0 34 10"><path d="M1 5 H33" fill="none" style="stroke:var(--accent)" stroke-width="1.5" stroke-dasharray="6 4"/></svg>미러링(멈춰도 서비스 무영향)</span>
+    <span><svg width="34" height="10" viewBox="0 0 34 10"><path d="M1 5 H33" fill="none" style="stroke:var(--muted)" stroke-width="1.5"/></svg>서버 안 연결(127.0.0.1)</span>
+    <span><svg width="22" height="14" viewBox="0 0 22 14"><rect x="1" y="1" width="20" height="12" style="fill:var(--mark-soft);stroke:var(--mark)"/></svg>도입 예정</span>
+    <span><svg width="22" height="14" viewBox="0 0 22 14"><rect x="1" y="1" width="20" height="12" style="fill:var(--surface);stroke:var(--rule-strong)" stroke-dasharray="4 3"/></svg>보조 저장(NAS)</span>
+  </div>
+  <div class="svgwrap">
+    <svg class="ad" viewBox="0 0 1104 512" role="img" aria-labelledby="ad-t ad-d">
+      <title id="ad-t">시스템 아키텍처 다이어그램</title>
+      <desc id="ad-d">사용자의 웹 브라우저와 앱이 Cloudflare Pages(정적 랜딩, Flutter 웹)와 Cloudflare Tunnel을 거쳐 Mac mini 서버의 FastAPI API에 닿고, 서버 안에서 워커·PostgreSQL·Redis·Ollama·외장 HDD가 연결되며, 워커가 NAS로 미러링하고 외부 서비스(Claude API, 소셜 로그인, FCM, Telegram·Slack)를 호출합니다. GitHub에서 Pages 배포와 Mac mini 갱신이 이루어집니다.</desc>
+      <defs>
+        <marker id="ad-ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="head" style="fill:var(--accent)"/></marker>
+      </defs>
+
+      <!-- 사용자 -->
+      <rect class="grp" x="16" y="40" width="168" height="320"/>
+      <text class="ttl" x="100" y="62" text-anchor="middle">사용자</text>
+      <text class="sub" x="100" y="80" text-anchor="middle">방문자·교인·관리자</text>
+      <rect class="node" x="28" y="100" width="144" height="60"/>
+      <text x="100" y="125" text-anchor="middle">웹 브라우저</text>
+      <text class="mut" x="100" y="143" text-anchor="middle">PC·휴대폰</text>
+      <rect class="node" x="28" y="270" width="144" height="60"/>
+      <text x="100" y="295" text-anchor="middle">iOS·Android 앱</text>
+      <text class="mut" x="100" y="313" text-anchor="middle">교인용 · 2차</text>
+
+      <!-- Cloudflare -->
+      <rect class="grp" x="236" y="40" width="260" height="360"/>
+      <text class="ttl" x="366" y="62" text-anchor="middle">Cloudflare</text>
+      <rect class="node" x="252" y="80" width="228" height="60"/>
+      <text x="366" y="104" text-anchor="middle">Pages · 정적 랜딩</text>
+      <text class="mono" x="366" y="124" text-anchor="middle">church.makingax.com</text>
+      <rect class="node" x="252" y="160" width="228" height="64"/>
+      <text x="366" y="186" text-anchor="middle">Pages · Flutter 웹</text>
+      <text class="mono" x="366" y="206" text-anchor="middle">church-app.makingax.com</text>
+      <rect class="node" x="252" y="268" width="228" height="100"/>
+      <text x="366" y="292" text-anchor="middle">Tunnel + WAF·Access·Turnstile</text>
+      <text class="mono" x="366" y="312" text-anchor="middle">church-api.makingax.com</text>
+      <text class="mut" x="366" y="332" text-anchor="middle">원점 서버 포트 비노출</text>
+      <text class="mut" x="366" y="350" text-anchor="middle">방화벽·접근 통제·봇 차단</text>
+
+      <!-- Mac mini -->
+      <rect class="grp" x="536" y="40" width="340" height="300"/>
+      <text class="ttl" x="706" y="62" text-anchor="middle">Mac mini 서버 · 포트는 127.0.0.1에서만</text>
+      <rect class="node" x="552" y="76" width="150" height="52"/>
+      <text x="627" y="98" text-anchor="middle">FastAPI API</text>
+      <text class="mono" x="627" y="116" text-anchor="middle">:8900</text>
+      <rect class="node" x="710" y="76" width="150" height="52"/>
+      <text x="785" y="98" text-anchor="middle">워커 프로세스</text>
+      <text class="mut" x="785" y="116" text-anchor="middle">큐·스케줄러·미러링</text>
+      <path class="link" d="M560 148 H852 M627 128 V148 M785 128 V148 M601 148 V168 M706 148 V168 M811 148 V168 M560 148 H546 V290 H552"/>
+      <rect class="node" x="552" y="168" width="98" height="60"/>
+      <text x="601" y="188" text-anchor="middle">PostgreSQL 16</text>
+      <text class="mut" x="601" y="204" text-anchor="middle">+pgvector</text>
+      <text class="mono" x="601" y="219" text-anchor="middle">:5434</text>
+      <rect class="node" x="657" y="168" width="98" height="60"/>
+      <text x="706" y="188" text-anchor="middle">Redis</text>
+      <text class="mono" x="706" y="204" text-anchor="middle">:6381</text>
+      <text class="mut" x="706" y="219" text-anchor="middle">큐·pub/sub</text>
+      <rect class="node" x="762" y="168" width="98" height="60"/>
+      <text x="811" y="188" text-anchor="middle">Ollama</text>
+      <text class="mut" x="811" y="204" text-anchor="middle">Gemma 4</text>
+      <text class="mut" x="811" y="219" text-anchor="middle">12B</text>
+      <rect class="hdd" x="552" y="252" width="203" height="76"/>
+      <text x="653" y="273" text-anchor="middle">외장 HDD 4TB</text>
+      <text class="mono" x="653" y="289" text-anchor="middle">ChurchMedia</text>
+      <text class="mut" x="653" y="305" text-anchor="middle">사진 원본·홈페이지용 사본</text>
+      <text class="tagt" x="653" y="321" text-anchor="middle">도입 예정</text>
+      <rect class="node" x="762" y="252" width="98" height="76"/>
+      <text x="811" y="280" text-anchor="middle">Uptime Kuma</text>
+      <text class="mono" x="811" y="298" text-anchor="middle">:3901</text>
+      <text class="mut" x="811" y="315" text-anchor="middle">상태 감시</text>
+
+      <!-- 외부 서비스 -->
+      <rect class="grp" x="948" y="40" width="144" height="300"/>
+      <text class="ttl" x="1020" y="62" text-anchor="middle">외부 서비스</text>
+      <rect class="node" x="956" y="76" width="128" height="44"/>
+      <text x="1020" y="103" text-anchor="middle">Claude API · 폴백</text>
+      <rect class="node" x="956" y="132" width="128" height="52"/>
+      <text x="1020" y="153" text-anchor="middle">소셜 로그인</text>
+      <text class="mut" x="1020" y="172" text-anchor="middle">Kakao·Google·Apple</text>
+      <rect class="node" x="956" y="196" width="128" height="44"/>
+      <text x="1020" y="223" text-anchor="middle">FCM 푸시</text>
+      <rect class="node" x="956" y="256" width="128" height="52"/>
+      <text x="1020" y="277" text-anchor="middle">알림</text>
+      <text class="mut" x="1020" y="296" text-anchor="middle">Telegram·Slack</text>
+
+      <!-- NAS -->
+      <rect class="nas" x="600" y="400" width="212" height="96"/>
+      <text x="706" y="424" text-anchor="middle">NAS DS218 · 192.168.0.3</text>
+      <text class="mut" x="706" y="443" text-anchor="middle">SMB · 원본 보관·백업 미러</text>
+      <text class="mut" x="706" y="462" text-anchor="middle">꺼져도 서비스 무영향</text>
+      <text class="mut" x="706" y="481" text-anchor="middle">복사는 대기 후 재시도</text>
+
+      <!-- GitHub -->
+      <rect class="node" x="252" y="440" width="228" height="56"/>
+      <text x="366" y="464" text-anchor="middle">GitHub · public</text>
+      <text class="mut" x="366" y="482" text-anchor="middle">코드·문서 저장소</text>
+
+      <!-- 화살표 -->
+      <path class="arr" d="M172 124 L250 110" marker-end="url(#ad-ah)"/>
+      <text class="lab" x="211" y="106" text-anchor="middle">HTTPS</text>
+      <path class="arr" d="M172 138 L250 190" marker-end="url(#ad-ah)"/>
+      <text class="lab" x="204" y="184" text-anchor="middle">HTTPS</text>
+      <path class="arr" d="M172 300 L250 316" marker-end="url(#ad-ah)"/>
+      <text class="lab" x="211" y="297" text-anchor="middle">HTTPS</text>
+      <text class="lab" x="211" y="330" text-anchor="middle">/api/v1</text>
+      <path class="arr" d="M366 224 V266" marker-end="url(#ad-ah)"/>
+      <text class="lab" x="374" y="250">브라우저에서 /api/v1</text>
+      <path class="arr" d="M480 318 H516 V102 H550" marker-end="url(#ad-ah)"/>
+      <text class="lab" x="498" y="312" text-anchor="middle">터널</text>
+      <path class="arr" d="M876 98 H954" marker-end="url(#ad-ah)"/>
+      <text class="lab" x="912" y="92" text-anchor="middle">폴백</text>
+      <path class="arr" d="M876 158 H954" marker-end="url(#ad-ah)"/>
+      <text class="lab" x="912" y="152" text-anchor="middle">로그인 확인</text>
+      <path class="arr" d="M876 218 H954" marker-end="url(#ad-ah)"/>
+      <text class="lab" x="912" y="212" text-anchor="middle">푸시</text>
+      <path class="arr" d="M860 282 H954" marker-end="url(#ad-ah)"/>
+      <text class="lab" x="912" y="276" text-anchor="middle">장애 알림</text>
+      <path class="arr dash" d="M706 340 V398" marker-end="url(#ad-ah)"/>
+      <text class="lab" x="714" y="372">미러링 큐 → 워커가 SMB로 복사</text>
+      <path class="arr" d="M366 440 V402" marker-end="url(#ad-ah)"/>
+      <text class="lab" x="374" y="426">Pages 배포</text>
+      <path class="arr" d="M480 468 H584 V342" marker-end="url(#ad-ah)"/>
+      <text class="lab" x="488" y="460">git pull · 재시작</text>
+    </svg>
+  </div>
+  <p class="small">외부 서비스 호출(폴백·로그인 확인·푸시)은 Mac mini의 API·워커가 합니다. 개인정보가 섞일 수 있는 AI 요청은 내부 Ollama만 씁니다.</p>
+
+  <h3>사진이 들어오는 흐름</h3>
+  <p class="small">초기 일괄 적재(nas 문서 5.1, FR-EVT-08). 원본은 처음부터 끝까지 수정하지 않고 복사만 합니다.</p>
+  <div class="svgwrap flow">
+    <svg class="ad" viewBox="0 0 1000 200" role="img" aria-labelledby="fl-t fl-d">
+      <title id="fl-t">사진 적재 흐름</title>
+      <desc id="fl-d">외장하드 원본 자료를 박정훈의 정리 배치가 행사별 폴더와 리포트 CSV로 복사·정리하고, 김호아의 적재 스크립트가 해시를 다시 확인해 외장 HDD와 DB media_assets에 등록하며, 외장 HDD의 원본은 NAS로 미러링됩니다.</desc>
+      <defs>
+        <marker id="fl-ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="head" style="fill:var(--accent)"/></marker>
+      </defs>
+      <rect class="node" x="16" y="62" width="150" height="76"/>
+      <text x="91" y="88" text-anchor="middle">외장하드 자료</text>
+      <text class="mut" x="91" y="106" text-anchor="middle">1차·2차 원본</text>
+      <text class="mut" x="91" y="123" text-anchor="middle">최영균·박정훈이 모음</text>
+      <rect class="node" x="206" y="62" width="170" height="76"/>
+      <text x="291" y="88" text-anchor="middle">정리 배치(박정훈)</text>
+      <text class="mut" x="291" y="106" text-anchor="middle">드라이런 → 복사</text>
+      <text class="mut" x="291" y="123" text-anchor="middle">행사별 폴더 + 리포트 CSV</text>
+      <rect class="node" x="416" y="62" width="170" height="76"/>
+      <text x="501" y="88" text-anchor="middle">적재 스크립트(김호아)</text>
+      <text class="mono" x="501" y="106" text-anchor="middle">FR-EVT-08</text>
+      <text class="mut" x="501" y="123" text-anchor="middle">해시 재확인 후 적재</text>
+      <rect class="hdd" x="626" y="22" width="160" height="60"/>
+      <text x="706" y="46" text-anchor="middle">외장 HDD ChurchMedia</text>
+      <text class="mono" x="706" y="66" text-anchor="middle">church/00_원본/</text>
+      <rect class="node" x="626" y="118" width="160" height="60"/>
+      <text x="706" y="142" text-anchor="middle">DB media_assets</text>
+      <text class="mut" x="706" y="162" text-anchor="middle">경로·SHA-256·촬영일·행사</text>
+      <rect class="nas" x="836" y="22" width="148" height="60"/>
+      <text x="910" y="46" text-anchor="middle">NAS 미러</text>
+      <text class="mono" x="910" y="66" text-anchor="middle">church/00_원본/</text>
+      <path class="arr" d="M166 100 H204" marker-end="url(#fl-ah)"/>
+      <text class="lab" x="186" y="93" text-anchor="middle">복사만</text>
+      <path class="arr" d="M376 100 H414" marker-end="url(#fl-ah)"/>
+      <text class="lab" x="396" y="93" text-anchor="middle">리포트</text>
+      <path class="arr" d="M586 90 L624 56" marker-end="url(#fl-ah)"/>
+      <path class="arr" d="M586 110 L624 146" marker-end="url(#fl-ah)"/>
+      <path class="arr dash" d="M786 52 H834" marker-end="url(#fl-ah)"/>
+      <text class="lab" x="810" y="45" text-anchor="middle">미러링</text>
+    </svg>
+  </div>
 
   <h3>저장소(디스크) 계획 <span class="tag">논의 중 · Q13</span></h3>
   <div class="tw">
