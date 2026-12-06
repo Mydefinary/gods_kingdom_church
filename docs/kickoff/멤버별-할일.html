@@ -1,0 +1,1178 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>멤버별 할 일</title>
+<meta name="description" content="주의나라교회 10주년 프로젝트 멤버별 실행 할 일: 이번 주·다음 주 체크리스트, Claude Code 프롬프트, 2월 말까지 주 단위 일정.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f6f4;
+  --surface:#ffffff;
+  --ink:#1b2321;
+  --muted:#4d5955;
+  --rule:#d3dad7;
+  --rule-strong:#1b2321;
+  --accent:#2c5a4a;
+  --accent-ink:#ffffff;
+  --accent-soft:#e2ebe7;
+  --mark:#8a5a10;
+  --mark-soft:#f4ead8;
+  --link:#24574a;
+  --code-bg:#eef1ef;
+  --font:"IBM Plex Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,"D2Coding",monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#111614;
+    --surface:#171e1b;
+    --ink:#e4eae7;
+    --muted:#a3b0ab;
+    --rule:#2c3733;
+    --rule-strong:#c9d3cf;
+    --accent:#86bea8;
+    --accent-ink:#0f1513;
+    --accent-soft:#1d2c26;
+    --mark:#e1b35f;
+    --mark-soft:#2b2417;
+    --link:#9fd0bc;
+    --code-bg:#0d1210;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#111614;
+  --surface:#171e1b;
+  --ink:#e4eae7;
+  --muted:#a3b0ab;
+  --rule:#2c3733;
+  --rule-strong:#c9d3cf;
+  --accent:#86bea8;
+  --accent-ink:#0f1513;
+  --accent-soft:#1d2c26;
+  --mark:#e1b35f;
+  --mark-soft:#2b2417;
+  --link:#9fd0bc;
+  --code-bg:#0d1210;
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:64px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--font);font-size:17px;line-height:1.7;
+  word-break:keep-all;overflow-wrap:anywhere;
+}
+a{color:var(--link);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible,button:focus-visible,input:focus-visible,pre:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+code{font-family:var(--mono);font-size:.86em;background:var(--accent-soft);padding:.05em .3em;word-break:break-all}
+
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+
+header.doc{border-bottom:2px solid var(--rule-strong);padding:40px 0 28px;background:var(--surface)}
+.doc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.kicker{margin:0 0 6px;font-size:.92rem;color:var(--muted)}
+h1{margin:0;font-size:clamp(1.7rem,4.6vw,2.6rem);line-height:1.25;font-weight:700;letter-spacing:-.01em}
+.lede{margin:14px 0 0;max-width:46em;font-size:1.06rem}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;margin:24px 0 0;border-top:1px solid var(--rule)}
+.meta div{padding:10px 12px 10px 0;border-bottom:1px solid var(--rule)}
+.meta dt{font-size:.82rem;color:var(--muted)}
+.meta dd{margin:0;font-weight:500}
+.theme-btn{flex:none;font:inherit;font-size:.86rem;color:var(--ink);background:transparent;border:1px solid var(--rule);padding:8px 12px;min-height:44px;cursor:pointer}
+.theme-btn:hover{border-color:var(--ink)}
+.note{margin:18px 0 0;padding:10px 14px;background:var(--mark-soft);border-top:1px solid var(--mark);font-size:.94rem}
+
+/* 멤버 탭 */
+nav.tabs{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--rule-strong)}
+nav.tabs .wrap{display:flex;flex-wrap:wrap;gap:0 4px;padding-top:4px;padding-bottom:4px}
+nav.tabs a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;text-decoration:none;color:var(--ink);font-weight:600;font-size:.95rem;border-bottom:2px solid transparent}
+nav.tabs a:hover{border-bottom-color:var(--accent);color:var(--link)}
+
+main{padding-bottom:48px}
+section{padding:32px 0 8px;border-top:2px solid var(--rule-strong);margin-top:40px}
+section:first-child{margin-top:28px}
+.sec-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;margin-bottom:12px}
+h2{margin:0;font-size:clamp(1.35rem,3.2vw,1.7rem);line-height:1.3;font-weight:700}
+.when{font-family:var(--mono);font-size:.84rem;color:var(--muted)}
+h3{margin:28px 0 8px;font-size:1.12rem;font-weight:600}
+p{margin:8px 0}
+.small{font-size:.9rem;color:var(--muted)}
+ul.plain{margin:8px 0;padding-left:1.2em}
+ul.plain li{margin:4px 0}
+ol.steps{padding-left:1.4em}
+ol.steps li{margin:6px 0}
+ol.tight{margin:0;padding-left:1.2em}
+.mission{margin:4px 0 0;padding:12px 16px;background:var(--accent-soft);border-top:2px solid var(--accent)}
+.mission strong{margin-right:6px}
+.top{margin-top:20px;font-size:.9rem}
+
+/* 표 */
+.tw{overflow-x:auto;margin:12px 0;-webkit-overflow-scrolling:touch;border-top:1px solid var(--rule-strong)}
+table{border-collapse:collapse;width:100%;font-size:.94rem;background:var(--surface)}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--rule)}
+th{font-weight:600;font-size:.86rem;color:var(--muted);background:var(--bg)}
+td.due{font-family:var(--mono);font-size:.84rem;white-space:nowrap}
+@media (max-width:480px){td.due{white-space:normal;min-width:4.5em}}
+
+/* 할 일 */
+ul.todo{list-style:none;margin:12px 0;padding:0;border-top:1px solid var(--rule-strong)}
+li.item{border-bottom:1px solid var(--rule);padding:10px 0 14px}
+label.chk{display:flex;gap:12px;align-items:flex-start;cursor:pointer;min-height:44px}
+label.chk input{width:22px;height:22px;margin-top:3px;flex:none;accent-color:var(--accent)}
+label.chk .t{font-weight:600;font-size:1.04rem}
+li.done label.chk .t{text-decoration:line-through;text-decoration-thickness:1px;color:var(--muted)}
+.due-tag{font-family:var(--mono);font-size:.82rem;font-weight:500;color:var(--mark);margin-right:4px;white-space:nowrap}
+.kind{display:inline-block;font-size:.76rem;font-weight:600;padding:1px 6px;border:1px solid;vertical-align:2px;white-space:nowrap}
+.kind.human{color:var(--mark);border-color:var(--mark)}
+.kind.claude{color:var(--accent);border-color:var(--accent)}
+.kind.both{color:var(--muted);border-color:var(--muted)}
+dl.detail{margin:8px 0 0 34px;display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:4px 12px;font-size:.95rem}
+dl.detail dt{color:var(--muted);font-weight:600;font-size:.86rem;padding-top:2px}
+dl.detail dd{margin:0}
+dl.detail ol{margin:0;padding-left:1.3em}
+dl.detail ol li{margin:2px 0}
+@media (max-width:560px){
+  dl.detail{margin-left:0;grid-template-columns:1fr;gap:0}
+  dl.detail dt{margin-top:8px}
+}
+
+/* 프롬프트 */
+.pwrap{margin:12px 0 0 34px}
+@media (max-width:560px){.pwrap{margin-left:0}}
+.plabel{margin:0 0 4px;font-size:.86rem;font-weight:600;color:var(--accent)}
+.prompt{position:relative;border:1px solid var(--rule);border-top:2px solid var(--accent);background:var(--code-bg)}
+.prompt pre{margin:0;padding:12px 14px;padding-top:44px;font-family:var(--mono);font-size:.82rem;line-height:1.6;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;max-height:26em;overflow-y:auto;color:var(--ink)}
+button.copy{position:absolute;top:6px;right:6px;font:inherit;font-size:.84rem;font-weight:600;min-height:36px;padding:4px 14px;cursor:pointer;color:var(--accent-ink);background:var(--accent);border:1px solid var(--accent)}
+button.copy:hover{filter:brightness(1.08)}
+details.rules{margin:12px 0}
+details.rules summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+.kind{line-height:1.5}
+
+.two{display:grid;grid-template-columns:1fr;gap:0 32px}
+@media (min-width:760px){.two{grid-template-columns:1fr 1fr}}
+
+footer{border-top:2px solid var(--rule-strong);padding:20px 0 40px;font-size:.88rem;color:var(--muted)}
+
+@media (max-width:480px){
+  body{font-size:16px}
+  header.doc{padding-top:28px}
+  nav.tabs a{padding:0 6px;font-size:.88rem}
+  html{scroll-padding-top:104px}
+}
+@media print{
+  .theme-btn,nav.tabs,button.copy{display:none}
+  body{background:#fff;color:#000;font-size:11pt}
+  .prompt pre{max-height:none;padding-top:12px}
+  .tw{overflow:visible}
+}
+
+</style>
+</head>
+<body>
+<header class="doc"><div class="wrap">
+<div class="doc-top"><div><p class="kicker">주의나라교회 10주년 프로젝트 · 킥오프 후속</p><h1>멤버별 할 일</h1></div>
+<button class="theme-btn" type="button" id="themeBtn" aria-label="밝은 화면과 어두운 화면 바꾸기">화면 밝기 바꾸기</button></div>
+<p class="lede">내일 아침 바로 시작할 수 있게 각자의 할 일을 마감·산출물·완료 기준과 함께 적었습니다. 코드나 문서 작업은 "Claude Code에게 시키기" 블록을 복사해 붙여 넣으면 됩니다.</p>
+<dl class="meta"><div><dt>기준일</dt><dd>2026-12-06 킥오프</dd></div><div><dt>이번 주</dt><dd>12/7~12/13</dd></div><div><dt>다음 주</dt><dd>12/14~12/20</dd></div><div><dt>1차 오픈</dt><dd>2/21(가정)</dd></div></dl>
+<p class="note">날짜·분량은 모두 계획상 <strong>가정</strong>입니다. 날짜의 정본은 <a href="2026-12-06-킥오프.html#wbs">킥오프 자료 WBS</a>입니다. 체크 표시는 이 브라우저에만 저장됩니다.</p>
+</div></header>
+<nav class="tabs" aria-label="멤버 바로 가기"><div class="wrap"><a href="#guide">쓰는 법</a><a href="#glance">한눈에</a><a href="#hoa">김호아</a><a href="#jm">박정민</a><a href="#jh">박정훈</a><a href="#hb">박혜빈</a><a href="#yg">최영균</a></div></nav>
+<main class="wrap">
+<section id="guide" aria-labelledby="h-guide"><div class="sec-head"><h2 id="h-guide">Claude Code 쓰는 법</h2></div>
+<p>각 할 일에는 사람용 설명과, 그대로 복사해 Claude Code(터미널에서 쓰는 AI 코딩 도우미)에게 붙여 넣는 <strong>프롬프트(지시문)</strong>가 있습니다. 교회 확인·담임목사 승인·사진 찍기처럼 사람 손이 필요한 일은 <span class="kind human">사람이 할 일</span>로 표시했습니다.</p>
+<ol class="steps"><li>처음 한 번: Node.js(18 이상)를 설치하고 터미널(윈도우는 PowerShell, 맥은 터미널)에서 <code>npm install -g @anthropic-ai/claude-code</code>로 Claude Code를 설치합니다. Git도 설치합니다(git-scm.com).</li><li>저장소 받기: <code>git clone https://github.com/Mydefinary/gods_kingdom_church</code> 후 <code>cd gods_kingdom_church</code>.</li><li>그 폴더에서 <code>claude</code>를 실행합니다. 처음에는 로그인 안내가 나옵니다.</li><li>이 문서에서 자기 항목의 "Claude Code에게 시키기" 블록을 통째로 복사해 붙여 넣고 Enter. Claude가 파일을 바꾸거나 명령을 실행하기 전에 허락을 물으면 내용을 읽고 승인합니다.</li><li>결과 전달: GitHub 초대를 받았다면 Claude에게 "이 브랜치를 푸시하고 PR(검토 요청)을 만들어 줘"라고 하면 됩니다. 초대 전이거나 어렵다면 만든 파일을 김호아에게 카카오톡·메일·USB로 보내면 김호아가 저장소에 넣습니다.</li><li>개발 도구가 낯선 분(원고·양식·문구 작성): claude.ai 웹 채팅에서도 됩니다. 프롬프트를 붙여 넣고, 프롬프트가 "읽을 파일"로 가리키는 파일은 GitHub 웹에서 열어 내용을 복사해 함께 붙여 넣으세요. 결과 글은 김호아에게 보내면 됩니다.</li></ol>
+<details class="rules"><summary>모든 프롬프트 끝에 붙는 공통 규칙 보기</summary><div class="prompt"><button type="button" class="copy" data-target="p-rules">복사</button><pre id="p-rules" tabindex="0">공통 규칙:
+- 모든 글은 한국어, 쉬운 말로 쓴다. 전문 용어는 처음 나올 때 풀어 쓴다.
+- 이 저장소는 공개(public)다. 개인 전화번호·집 주소·개인 이메일·서버 계정명·공유기나 NAS 외부 접속 정보를 파일에 쓰지 않는다.
+- 확인되지 않은 사실(예배 시간 등)은 지어내지 말고 "확인 필요"로 둔다. 추정 수치에는 "가정"을 붙인다.
+- 사진·영상 원본 파일은 저장소에 넣지 않는다(커밋 금지).
+- 작업 전에 새 브랜치를 만들고, 끝나면 그 브랜치에 커밋한다. main에 직접 푸시하지 않는다(푸시·병합은 PM 김호아).
+- 끝나면 (1) 바꾸거나 만든 파일 목록 (2) 완료 기준을 어떻게 확인했는지 (3) 사람이 확인해야 할 남은 질문을 짧게 보고한다.</pre></div></details>
+</section>
+<section id="glance" aria-labelledby="h-glance"><div class="sec-head"><h2 id="h-glance">이번 주 전체 한눈에</h2><span class="when">12/7~12/13</span></div>
+<div class="tw"><table><thead><tr><th>멤버</th><th>이번 주 핵심</th><th>마감</th></tr></thead><tbody>
+<tr><td><a href="#hoa"><strong>김호아</strong></a></td><td><ol class="tight"><li>1차 범위 확정(담임목사와)</li><li>랜딩 디자인안·메뉴 확정(박정민과)</li><li>팀원 GitHub 초대, 외장 HDD 케이블 주문</li></ol></td><td class="due">12/13</td></tr>
+<tr><td><a href="#jm"><strong>박정민</strong></a></td><td><ol class="tight"><li>랜딩 v2 5안을 PC·휴대폰으로 검토하고 의견 정리</li><li>PM과 1안 선택(조합 가능)</li></ol></td><td class="due">12/11 의견, 12/13 선택</td></tr>
+<tr><td><a href="#jh"><strong>박정훈</strong></a></td><td><ol class="tight"><li>Python 3.12·가상환경 준비</li><li>사진 정리 배치 드라이런(미리보기) 버전을 샘플 100장으로 동작</li></ol></td><td class="due">12/13</td></tr>
+<tr><td><a href="#hb"><strong>박혜빈</strong></a></td><td><ol class="tight"><li>5안·디자인 후보를 보고 색·분위기 메모</li><li>로고에 담을 상징 키워드 정리</li></ol></td><td class="due">12/13</td></tr>
+<tr><td><a href="#yg"><strong>최영균</strong></a></td><td><ol class="tight"><li>담임목사께 예배 시간·연락처·교통·주차·창립일 확인</li><li>1차 자료 모으기 공지, 외장하드 준비(전달은 12/15)</li></ol></td><td class="due">12/13</td></tr>
+</tbody></table></div>
+<h3>공통 일정</h3><div class="tw"><table><thead><tr><th>날짜</th><th>무엇</th></tr></thead><tbody>
+<tr><td class="due">12/13(주일)</td><td>예배 후 15분 주간 점검: 디자인안 의견, 예배·연락 정보, 1차 자료 준비, 사진 배치 드라이런 결과, GitHub 계정</td></tr>
+<tr><td class="due">12/15(화)</td><td>1차 자료(창립~2021) 외장하드 전달(최영균·박정훈 → 김호아)</td></tr>
+<tr><td class="due">12/20(주일)</td><td>첫 2주 산출물 점검</td></tr>
+<tr><td class="due">12/27·1/3</td><td>연말이라 점검을 짧게 하거나 생략(12/24~1/1은 작업량을 적게 잡음)</td></tr>
+<tr><td class="due">1/15(금)</td><td>2차 자료(2022~2026) 외장하드 전달, 담임목사 과거 주보 파일</td></tr>
+<tr><td class="due">1/31(주일)</td><td>자료 정리·행사 목록표·초상권 확인 목록·감사 메시지 마감</td></tr>
+<tr><td class="due">2/7(주일)</td><td>개발·콘텐츠 입력 마감</td></tr>
+<tr><td class="due">2/8~2/14</td><td>담임목사 검수·초상권 최종 확인</td></tr>
+<tr><td class="due">2/15~2/20</td><td>휴대폰·카톡 안 브라우저·어르신 사용 시험, 서버 정지·백업 복원 리허설</td></tr>
+<tr><td class="due">2/21(주일)</td><td>1차 오픈(가정)</td></tr>
+<tr><td class="due">2/22~2/28</td><td>10주년 기념 공개(특별 페이지)</td></tr>
+</tbody></table></div><p class="small">주간 점검(제안): <strong>주일 예배 후 15분</strong>. 일상 연락은 팀 카카오톡 단체방, 작업 기록은 GitHub Issues.</p></section>
+<section id="hoa" class="member" aria-labelledby="h-hoa"><div class="sec-head"><h2 id="h-hoa">김호아</h2><span class="when">PM·백엔드·인프라</span></div>
+<p class="mission"><strong>미션</strong> 결정을 제때 내리고 서버·저장소·배포를 준비해, 팀원이 만든 사진·글·디자인이 실제 홈페이지에 올라가게 합니다.</p>
+<h3>최종 산출물</h3><ul class="plain"><li>결정 기록: 1차 범위, 디자인안, 도메인(Q2), 저장소(Q13), 권한표(Q15) — PRD·백로그 반영</li><li>Mac mini 외장 HDD <code>ChurchMedia</code> 구성(사진 원본·홈페이지용 사본)</li><li>초기 일괄 적재 스크립트(FR-EVT-08): 박정훈 리포트 CSV를 받아 외장 HDD·DB·NAS로</li><li>행사 앨범·타임라인·주보 API(FR-EVT·HIS·BUL), 관리자 콘텐츠 입력 화면(FR-ADM-01)</li><li>NAS 미러링·Uptime Kuma 모니터링, 랜딩·앱 배포, 2/21 1차 오픈</li></ul>
+<h3>이번 주(12/7~12/13)</h3><ul class="todo">
+<li class="item">
+<label class="chk"><input type="checkbox" data-id="hoa-w1-1"><span class="t"><span class="due-tag">12/13</span> 1차 범위 확정(담임목사와) 후 PRD에 기록 <span class="kind both">사람 + Claude Code</span></span></label>
+<dl class="detail">
+<dt>왜</dt><dd>2월 말까지 할 수 있는 양을 정해야 모두가 같은 목표로 움직입니다. PM 제안은 로그인·교인 기능을 2차로 미루고 공개 홈페이지에 집중하는 것입니다(WBS 1.1).</dd>
+<dt>할 일</dt><dd><ol><li>담임목사께 PM 제안(공개 홈페이지만, 2/21 오픈 가정)과 10주년 기념일 날짜(Q1)를 묻는다</li><li>새가족 문의 폼을 1차에 넣을지, 대표 연락 방법 안내로 대신할지도 같이 정한다</li><li>결정을 Claude에게 PRD 4장·1장 변경 이력·백로그에 반영시킨다</li></ol></dd>
+<dt>산출물</dt><dd><code>docs/PRD.md</code> 4장·1장 변경 이력, <code>docs/백로그.md</code></dd>
+<dt>완료 기준</dt><dd>PRD 4장에 1차 범위가 적혀 있고 변경 이력에 날짜·내용 행이 있다</dd>
+<dt>필요한 것</dt><dd>담임목사의 결정(대면 또는 통화)</dd>
+</dl>
+<div class="pwrap"><p class="plabel">Claude Code에게 시키기</p><div class="prompt"><button type="button" class="copy" data-target="p-hoa-w1-1">복사</button><pre id="p-hoa-w1-1" tabindex="0">작업: 담임목사와 정한 1차 범위 결정을 문서에 반영해 줘.
+브랜치: hoa/scope-decision
+결정 내용(내가 채움):
+- 1차 범위: [예: 공개 홈페이지(랜딩 + 공개 메뉴 5개 + 관리자 입력)만, 로그인·교인 기능은 2차]
+- 1차 오픈일: [예: 2027-02-21(가정)], 10주년 기념일: [날짜 또는 확인 필요]
+- 새가족 문의 폼: [1차 포함 / 대표 연락 방법 안내로 대신]
+읽을 파일: CLAUDE.md, docs/PRD.md(1장 변경 이력, 4장, 14장 Q1), docs/백로그.md, docs/kickoff/2026-12-06-킥오프.md(10·11장)
+할 일:
+1. PRD 4장 범위 표를 결정대로 고치고, 1장 변경 이력에 새 버전 행(날짜 오늘, 무엇을 왜 바꿨는지)을 추가한다.
+2. Q1을 해결했다면 PRD 14장과 백로그 5장 표에서 상태를 고친다.
+3. 백로그 2장에서 2차로 미룬 항목의 Phase 표기를 맞춘다.
+완료 기준: PRD 4장·1장·14장, 백로그가 서로 모순 없이 같은 결정을 말한다. `git diff`로 바뀐 줄만 보여 줘.
+
+공통 규칙:
+- 모든 글은 한국어, 쉬운 말로 쓴다. 전문 용어는 처음 나올 때 풀어 쓴다.
+- 이 저장소는 공개(public)다. 개인 전화번호·집 주소·개인 이메일·서버 계정명·공유기나 NAS 외부 접속 정보를 파일에 쓰지 않는다.
+- 확인되지 않은 사실(예배 시간 등)은 지어내지 말고 "확인 필요"로 둔다. 추정 수치에는 "가정"을 붙인다.
+- 사진·영상 원본 파일은 저장소에 넣지 않는다(커밋 금지).
+- 작업 전에 새 브랜치를 만들고, 끝나면 그 브랜치에 커밋한다. main에 직접 푸시하지 않는다(푸시·병합은 PM 김호아).
+- 끝나면 (1) 바꾸거나 만든 파일 목록 (2) 완료 기준을 어떻게 확인했는지 (3) 사람이 확인해야 할 남은 질문을 짧게 보고한다.</pre></div></div>
+</li>
+<li class="item">
+<label class="chk"><input type="checkbox" data-id="hoa-w1-2"><span class="t"><span class="due-tag">12/13</span> 랜딩 디자인안·메뉴 구성 확정(박정민과) <span class="kind human">사람이 할 일</span></span></label>
+<dl class="detail">
+<dt>왜</dt><dd>DESIGN.md·로고·화면 설계가 모두 이 선택을 기다립니다(WBS 1.2, 백로그 2장 1번).</dd>
+<dt>할 일</dt><dd><ol><li>박정민의 5안 검토 의견(12/11)을 읽는다</li><li>12/13 점검 때 디자인 1안 + 메뉴 구성 1안을 고른다(섞어도 됨). DESIGN.md 후보 A·B·C(<code>design/candidates/</code>) 중 무엇을 바탕으로 할지도 정한다</li><li>선택 결과를 백로그 1번 항목에 적는다</li></ol></dd>
+<dt>산출물</dt><dd>선택 결과(백로그 갱신)</dd>
+<dt>완료 기준</dt><dd>박정민·박혜빈이 "이 안으로 간다"를 같은 말로 설명할 수 있다</dd>
+<dt>필요한 것</dt><dd>박정민 검토 의견</dd>
+</dl>
+</li>
+<li class="item">
+<label class="chk"><input type="checkbox" data-id="hoa-w1-3"><span class="t"><span class="due-tag">12/13</span> 팀원 GitHub 계정 받아 저장소에 초대 <span class="kind human">사람이 할 일</span></span></label>
+<dl class="detail">
+<dt>왜</dt><dd>팀원이 브랜치·PR로 결과를 올리려면 저장소 쓰기 권한(협업자 초대)이 필요합니다.</dd>
+<dt>할 일</dt><dd><ol><li>팀 카톡방에서 GitHub 계정 이름을 받는다(계정이 없거나 원치 않으면 "파일로 전달" 방식으로 표시)</li><li><a href="https://github.com/Mydefinary/gods_kingdom_church/settings/access">https://github.com/Mydefinary/gods_kingdom_church/settings/access</a> 에서 Add people로 초대한다</li><li>main 브랜치 보호(직접 푸시 금지, PR 필수)가 켜져 있는지 확인한다</li></ol></dd>
+<dt>산출물</dt><dd>초대 완료 목록(카톡방 공지)</dd>
+<dt>완료 기준</dt><dd>초대한 사람 모두 수락했고, GitHub 없이 할 사람은 전달 방법이 정해졌다</dd>
+<dt>필요한 것</dt><dd>팀원 GitHub 계정 이름</dd>
+</dl>
+</li>
+<li class="item">
+<label class="chk"><input type="checkbox" data-id="hoa-w1-4"><span class="t"><span class="due-tag">12/9</span> 외장 HDD 연결용 USB-C↔Micro-B 케이블 주문 <span class="kind human">사람이 할 일</span></span></label>
+<dl class="detail">
+<dt>왜</dt><dd>외장 HDD 연결(WBS 4.1, 12/14~12/20)의 선행 조건입니다. 케이블이 없으면 사진 적재가 밀립니다.</dd>
+<dt>할 일</dt><dd><ol><li>4TB 외장 HDD의 단자(Micro-B, USB 3.0 넓은 모양인지)를 확인한다</li><li>Mac mini 쪽 단자(USB-C)에 맞는 USB 3 규격 케이블을 주문한다</li></ol></dd>
+<dt>산출물</dt><dd>케이블</dd>
+<dt>완료 기준</dt><dd>12/14 전에 도착한다</dd>
+<dt>필요한 것</dt><dd>없음</dd>
+</dl>
+</li>
+<li class="item">
+<label class="chk"><input type="checkbox" data-id="hoa-w1-5"><span class="t"><span class="due-tag">12/13</span> wrangler 재로그인 후 랜딩·앱 Pages 재배포 <span class="kind both">사람 + Claude Code</span></span></label>
+<dl class="detail">
+<dt>왜</dt><dd>12/6 데모 개선분(승인 대기 화면·OG·404)이 아직 배포되지 않았습니다(백로그 3장). 팀원이 최신 데모를 봐야 의견이 정확합니다.</dd>
+<dt>할 일</dt><dd><ol><li>이 PC에서 <code>npx -y wrangler@3 login</code>(브라우저 로그인, 사람이 함)</li><li>아래 프롬프트로 빌드·배포를 시킨다</li></ol></dd>
+<dt>산출물</dt><dd>배포된 랜딩·앱</dd>
+<dt>완료 기준</dt><dd><a href="https://church.makingax.com">https://church.makingax.com</a> 과 <a href="https://church-app.makingax.com">https://church-app.makingax.com</a> 에서 새 화면이 보이고 404 페이지가 뜬다</dd>
+<dt>필요한 것</dt><dd>Cloudflare 계정 로그인(사람)</dd>
+</dl>
+<div class="pwrap"><p class="plabel">Claude Code에게 시키기</p><div class="prompt"><button type="button" class="copy" data-target="p-hoa-w1-5">복사</button><pre id="p-hoa-w1-5" tabindex="0">작업: 랜딩과 Flutter 웹 앱을 Cloudflare Pages에 다시 배포해 줘. wrangler 로그인은 내가 이미 했다.
+읽을 파일: CLAUDE.md(명령·데모 재배포 절), docs/ops/데모-배포-절차.md
+할 일:
+1. ASCII 정션 경로 C:\dev\church\app 에서 `C:\dev\flutter\bin\flutter build web --release --dart-define=API_BASE=https://church-api.makingax.com` 실행.
+2. `npx -y wrangler@3 pages deploy build\web --project-name church-app --branch main`
+3. 저장소 루트에서 `npx -y wrangler@3 pages deploy landing --project-name church-landing --branch main`
+4. curl로 두 주소의 응답 코드와 랜딩 og:image 메타, 없는 경로의 404 응답을 확인한다.
+제약: wrangler 4.x는 쓰지 않는다(@3 고정). 코드 파일은 고치지 않는다.
+완료 기준: 두 배포 URL과 확인한 응답 코드를 보고한다.
+
+공통 규칙:
+- 모든 글은 한국어, 쉬운 말로 쓴다. 전문 용어는 처음 나올 때 풀어 쓴다.
+- 이 저장소는 공개(public)다. 개인 전화번호·집 주소·개인 이메일·서버 계정명·공유기나 NAS 외부 접속 정보를 파일에 쓰지 않는다.
+- 확인되지 않은 사실(예배 시간 등)은 지어내지 말고 "확인 필요"로 둔다. 추정 수치에는 "가정"을 붙인다.
+- 사진·영상 원본 파일은 저장소에 넣지 않는다(커밋 금지).
+- 작업 전에 새 브랜치를 만들고, 끝나면 그 브랜치에 커밋한다. main에 직접 푸시하지 않는다(푸시·병합은 PM 김호아).
+- 끝나면 (1) 바꾸거나 만든 파일 목록 (2) 완료 기준을 어떻게 확인했는지 (3) 사람이 확인해야 할 남은 질문을 짧게 보고한다.</pre></div></div>
+</li>
+<li class="item">
+<label class="chk"><input type="checkbox" data-id="hoa-w1-6"><span class="t"><span class="due-tag">12/12</span> 박정훈 리포트 CSV ↔ 적재 스크립트 입력 형식 합의안 작성 <span class="kind claude">Claude Code</span></span></label>
+<dl class="detail">
+<dt>왜</dt><dd>박정훈의 정리 결과를 적재 스크립트가 그대로 받으려면 칼럼 이름·형식을 먼저 정해야 합니다. 12/13 점검 때 둘이 확인합니다.</dd>
+<dt>할 일</dt><dd><ol><li>아래 프롬프트로 입력 형식 문서를 만든다</li><li>12/13 점검 때 박정훈과 칼럼을 확정한다</li></ol></dd>
+<dt>산출물</dt><dd><code>infra/scripts/load_media/입력형식.md</code></dd>
+<dt>완료 기준</dt><dd>박정훈이 이 문서만 보고 리포트를 만들 수 있다</dd>
+<dt>필요한 것</dt><dd>박정훈과 10분 확인</dd>
+</dl>
+<div class="pwrap"><p class="plabel">Claude Code에게 시키기</p><div class="prompt"><button type="button" class="copy" data-target="p-hoa-w1-6">복사</button><pre id="p-hoa-w1-6" tabindex="0">작업: 사진 정리 배치(박정훈)의 결과 리포트 CSV를 초기 일괄 적재 스크립트(FR-EVT-08, 김호아)가 입력으로 받기 위한 형식 합의 문서를 만들어 줘.
+브랜치: hoa/load-media-contract
+읽을 파일: docs/nas-아카이브-설계.md(2장 폴더·파일명 규칙, 5.1 초기 일괄 적재), docs/PRD.md(FR-EVT-08, media_assets 관련), docs/kickoff/멤버별-할일.md(박정훈 섹션), media/README.md, server/app/modules/ 아래 media_assets 또는 church_events 관련 모델 파일
+만들 파일: infra/scripts/load_media/입력형식.md
+담을 내용:
+1. 파일 형식: UTF-8(BOM 포함, 엑셀 호환), 쉼표 구분, 첫 줄 헤더.
+2. 칼럼 표(이름·뜻·예시·필수 여부): 원본경로, 새경로, 파일종류(사진/동영상/기타), 촬영일(YYYY-MM-DD), 촬영시각, 날짜출처(EXIF/동영상메타/파일날짜/없음), 행사일, 행사명, 분류결과(행사매칭/미분류/중복건너뜀), SHA256, 중복여부(Y/N), 중복대상(같은 해시의 첫 파일 새경로), 파일크기, 얼굴있음(수작업 Y/N/빈칸), 메모.
+3. 적재 스크립트가 각 칼럼을 어디에 쓰는지(NAS church/00_원본 경로, media_assets 필드).
+4. 적재 스크립트가 거부하는 경우(필수 칼럼 비어 있음, 해시 불일치 등).
+제약: 원본 경로 예시에 실제 사람 이름을 쓰지 말 것(예: E:\1차자료\휴대폰A\IMG_0001.JPG).
+완료 기준: 표의 칼럼이 박정훈 섹션 프롬프트의 칼럼과 정확히 같다(다르면 차이를 보고).
+
+공통 규칙:
+- 모든 글은 한국어, 쉬운 말로 쓴다. 전문 용어는 처음 나올 때 풀어 쓴다.
+- 이 저장소는 공개(public)다. 개인 전화번호·집 주소·개인 이메일·서버 계정명·공유기나 NAS 외부 접속 정보를 파일에 쓰지 않는다.
+- 확인되지 않은 사실(예배 시간 등)은 지어내지 말고 "확인 필요"로 둔다. 추정 수치에는 "가정"을 붙인다.
+- 사진·영상 원본 파일은 저장소에 넣지 않는다(커밋 금지).
+- 작업 전에 새 브랜치를 만들고, 끝나면 그 브랜치에 커밋한다. main에 직접 푸시하지 않는다(푸시·병합은 PM 김호아).
+- 끝나면 (1) 바꾸거나 만든 파일 목록 (2) 완료 기준을 어떻게 확인했는지 (3) 사람이 확인해야 할 남은 질문을 짧게 보고한다.</pre></div></div>
+</li>
+</ul>
+<h3>다음 주(12/14~12/20)</h3><ul class="todo">
+<li class="item">
+<label class="chk"><input type="checkbox" data-id="hoa-w2-1"><span class="t"><span class="due-tag">12/20</span> Mac mini에 외장 HDD 연결·포맷·상시 사용 설정 <span class="kind both">사람 + Claude Code</span></span></label>
+<dl class="detail">
+<dt>왜</dt><dd>Mac mini 내장 디스크 여유가 약 39GB(2026-10-25 실측)라 사진을 담을 4TB 외장 HDD가 필요합니다(WBS 4.1, Q13).</dd>
+<dt>할 일</dt><dd><ol><li>케이블로 연결 → 디스크 유틸리티 → 보기: 모든 기기 보기 → 외장 디스크 선택 → 지우기</li><li>이름 <code>ChurchMedia</code>, 포맷 <strong>Mac OS 확장(저널링)</strong>, 방식 GUID 파티션 맵으로 지운다(디스크 안 기존 자료가 없는지 먼저 확인)</li><li>Time Machine 사용 여부를 물으면 "사용 안 함"</li><li>디스크 잠자기 끄기: 시스템 설정 → 에너지에서 "가능한 경우 하드 디스크를 잠자기 상태로 설정" 끄기(또는 <code>sudo pmset -a disksleep 0</code>)</li><li>Spotlight 색인 제외: <code>sudo mdutil -i off /Volumes/ChurchMedia</code></li><li>폴더 만들기(제안): <code>/Volumes/ChurchMedia/church/00_원본/</code>, <code>.../web/</code>(홈페이지용 사본), <code>.../_적재대기/</code></li><li>재부팅 후 자동으로 붙는지 확인하고, 아래 프롬프트로 점검 스크립트를 만든다</li></ol></dd>
+<dt>산출물</dt><dd><code>ChurchMedia</code> 볼륨, <code>infra/scripts/check_media_volume.sh</code></dd>
+<dt>완료 기준</dt><dd>재부팅 후에도 <code>/Volumes/ChurchMedia</code>가 붙어 있고 점검 스크립트가 OK를 낸다</dd>
+<dt>필요한 것</dt><dd>케이블(12/9 주문분)</dd>
+</dl>
+<div class="pwrap"><p class="plabel">Claude Code에게 시키기</p><div class="prompt"><button type="button" class="copy" data-target="p-hoa-w2-1">복사</button><pre id="p-hoa-w2-1" tabindex="0">작업: Mac mini의 외장 HDD 볼륨(/Volumes/ChurchMedia)이 서비스에 쓸 수 있는 상태인지 점검하는 셸 스크립트를 만들어 줘.
+브랜치: hoa/media-volume-check
+읽을 파일: infra/README.md, infra/PORTS.md, docs/nas-아카이브-설계.md(2장), docs/kickoff/2026-12-06-킥오프.md(4.4 저장소 계획)
+만들 파일: infra/scripts/check_media_volume.sh (+ infra/README.md에 사용법 3줄)
+점검 항목: 볼륨 마운트 여부, 파일시스템 종류(diskutil info), 여유 공간(GB), 쓰기 가능 여부(임시 파일 쓰고 지우기), church/00_원본·web·_적재대기 폴더 존재, pmset disksleep 값이 0인지.
+출력: 항목별 OK/FAIL 한 줄씩, 하나라도 FAIL이면 종료 코드 1.
+제약: 파일을 지우거나 포맷하는 명령은 넣지 않는다. 계정명·IP 같은 값은 넣지 않는다(경로는 /Volumes/ChurchMedia만).
+완료 기준: `bash -n`으로 문법 확인, 볼륨이 없을 때 FAIL과 종료 코드 1이 나오는지 설명.
+
+공통 규칙:
+- 모든 글은 한국어, 쉬운 말로 쓴다. 전문 용어는 처음 나올 때 풀어 쓴다.
+- 이 저장소는 공개(public)다. 개인 전화번호·집 주소·개인 이메일·서버 계정명·공유기나 NAS 외부 접속 정보를 파일에 쓰지 않는다.
+- 확인되지 않은 사실(예배 시간 등)은 지어내지 말고 "확인 필요"로 둔다. 추정 수치에는 "가정"을 붙인다.
+- 사진·영상 원본 파일은 저장소에 넣지 않는다(커밋 금지).
+- 작업 전에 새 브랜치를 만들고, 끝나면 그 브랜치에 커밋한다. main에 직접 푸시하지 않는다(푸시·병합은 PM 김호아).
+- 끝나면 (1) 바꾸거나 만든 파일 목록 (2) 완료 기준을 어떻게 확인했는지 (3) 사람이 확인해야 할 남은 질문을 짧게 보고한다.</pre></div></div>
+</li>
+<li class="item">
+<label class="chk"><input type="checkbox" data-id="hoa-w2-2"><span class="t"><span class="due-tag">12/20</span> 저장소 결정(Q13) 문서화 <span class="kind claude">Claude Code</span></span></label>
+<dl class="detail">
+<dt>왜</dt><dd>외장 HDD 계획이 "논의 중"으로 남아 있으면 적재·앨범 API 설계가 흔들립니다. 결정을 정본 문서에 고정합니다.</dd>
+<dt>할 일</dt><dd><ol><li>외장 HDD 설정이 끝나면 아래 프롬프트로 PRD·nas 문서를 고친다</li></ol></dd>
+<dt>산출물</dt><dd><code>docs/PRD.md</code> Q13·10장, <code>docs/nas-아카이브-설계.md</code> 5장</dd>
+<dt>완료 기준</dt><dd>두 문서가 "사진 원본·홈페이지용 사본 = Mac mini 외장 HDD, R2 미사용"으로 일치한다</dd>
+<dt>필요한 것</dt><dd>외장 HDD 연결 완료</dd>
+</dl>
+<div class="pwrap"><p class="plabel">Claude Code에게 시키기</p><div class="prompt"><button type="button" class="copy" data-target="p-hoa-w2-2">복사</button><pre id="p-hoa-w2-2" tabindex="0">작업: 서버 스토리지 결정(PRD Q13)을 정본 문서에 반영해 줘.
+브랜치: hoa/q13-storage
+결정 내용: 사진 원본과 홈페이지용 사본(WebP·썸네일)은 Mac mini에 상시 연결한 4TB 외장 HDD(볼륨 ChurchMedia, Mac OS 확장(저널링))에 둔다. DB 데이터는 내장 SSD. NAS는 사본·백업 미러. Cloudflare R2는 쓰지 않는다. 서버→NAS 접근 방식: [SMB 마운트 / rsync 중 내가 채움 또는 "미정"].
+읽을 파일: docs/PRD.md(1장 변경 이력, 10장, 14장 Q13), docs/nas-아카이브-설계.md(5장·6장·7장·11장), docs/백로그.md, docs/kickoff/2026-12-06-킥오프.md(4.4)
+할 일: PRD 10장·Q13, nas 문서의 "Mac mini 디스크 또는 R2" 표현을 결정대로 고치고, PRD 1장 변경 이력에 행 추가, 백로그 5장 Q13 행 갱신.
+제약: docs/ops/private/는 건드리지 않는다. 킥오프 자료는 회의 기록이라 고치지 않는다.
+완료 기준: `grep -n "R2" docs/PRD.md docs/nas-아카이브-설계.md` 결과가 모두 결정과 맞는지 보고.
+
+공통 규칙:
+- 모든 글은 한국어, 쉬운 말로 쓴다. 전문 용어는 처음 나올 때 풀어 쓴다.
+- 이 저장소는 공개(public)다. 개인 전화번호·집 주소·개인 이메일·서버 계정명·공유기나 NAS 외부 접속 정보를 파일에 쓰지 않는다.
+- 확인되지 않은 사실(예배 시간 등)은 지어내지 말고 "확인 필요"로 둔다. 추정 수치에는 "가정"을 붙인다.
+- 사진·영상 원본 파일은 저장소에 넣지 않는다(커밋 금지).
+- 작업 전에 새 브랜치를 만들고, 끝나면 그 브랜치에 커밋한다. main에 직접 푸시하지 않는다(푸시·병합은 PM 김호아).
+- 끝나면 (1) 바꾸거나 만든 파일 목록 (2) 완료 기준을 어떻게 확인했는지 (3) 사람이 확인해야 할 남은 질문을 짧게 보고한다.</pre></div></div>
+</li>
+<li class="item">
+<label class="chk"><input type="checkbox" data-id="hoa-w2-3"><span class="t"><span class="due-tag">12/20 초안 · 1/3 완성</span> 초기 일괄 적재 스크립트(FR-EVT-08) 착수 <span class="kind claude">Claude Code</span></span></label>
+<dl class="detail">
+<dt>왜</dt><dd>박정훈이 정리한 사진을 외장 HDD·DB·NAS에 한 번에 올리는 도구입니다(WBS 4.2, 12/14~1/3).</dd>
+<dt>할 일</dt><dd><ol><li>12/13에 합의한 입력 형식(<code>infra/scripts/load_media/입력형식.md</code>)을 기준으로 아래 프롬프트를 실행한다</li><li>12/15에 받은 1차 자료 중 박정훈 시험 결과로 드라이런해 본다</li></ol></dd>
+<dt>산출물</dt><dd><code>infra/scripts/load_media/</code>(스크립트·README·테스트)</dd>
+<dt>완료 기준</dt><dd>박정훈 시험 리포트로 드라이런이 끝까지 돌고, 적재 예정 목록과 거부 목록이 나온다</dd>
+<dt>필요한 것</dt><dd>박정훈 시험 리포트 CSV와 정리 폴더(12/20)</dd>
+</dl>
+<div class="pwrap"><p class="plabel">Claude Code에게 시키기</p><div class="prompt"><button type="button" class="copy" data-target="p-hoa-w2-3">복사</button><pre id="p-hoa-w2-3" tabindex="0">작업: 초기 일괄 적재 스크립트(FR-EVT-08) 초안을 만들어 줘.
+브랜치: hoa/load-media
+읽을 파일: infra/scripts/load_media/입력형식.md, docs/nas-아카이브-설계.md(2장, 5.1), docs/PRD.md(FR-EVT-01·02·06·08, NFR-15), server/app/modules/church_events·mirror 관련 코드와 모델, server/app/core 의 설정 로딩 방식, CLAUDE.md
+만들 것: infra/scripts/load_media/load_media.py, README.md, tests/(pytest)
+동작:
+1. 입력: 박정훈 리포트 CSV 경로, 정리 폴더 경로, 대상 루트(기본 /Volumes/ChurchMedia/church).
+2. 기본은 드라이런: 무엇을 어디로 복사하고 어떤 DB 행을 만들지 목록만 출력. --apply일 때만 실제 수행.
+3. 각 행의 SHA256을 다시 계산해 리포트와 다르면 거부. 중복여부=Y 행은 건너뜀.
+4. 00_원본/YYYY/YYYY-MM-DD_행사명/ 으로 복사(원본 보존, 메타데이터 그대로). 복사 후 해시 재확인.
+5. DB media_assets(또는 현재 모델의 해당 테이블)에 원본 경로·SHA256·촬영일·행사 연결 등록. 같은 해시가 이미 있으면 건너뜀(다시 돌려도 안전).
+6. 게시용 사본(WebP 긴 변 1600px·썸네일, 위치정보 제거)은 이번 범위가 아니라 TODO로 남기되, 생성 지점을 함수로 비워 둔다. 얼굴있음=Y 또는 빈칸인 사진은 비공개 기본값.
+7. 결과 로그 CSV(적재됨/건너뜀/거부와 이유).
+제약: 원본 폴더에 쓰기·이동·삭제 금지. 비밀값은 환경변수로. 서버 테스트는 sqlite+fakeredis 방식을 따른다.
+검증: tests에서 임시 폴더·가짜 리포트로 드라이런/적용/재실행(중복 없음)/해시 불일치 거부를 확인하고 `uv run pytest` 결과를 보고.
+
+공통 규칙:
+- 모든 글은 한국어, 쉬운 말로 쓴다. 전문 용어는 처음 나올 때 풀어 쓴다.
+- 이 저장소는 공개(public)다. 개인 전화번호·집 주소·개인 이메일·서버 계정명·공유기나 NAS 외부 접속 정보를 파일에 쓰지 않는다.
+- 확인되지 않은 사실(예배 시간 등)은 지어내지 말고 "확인 필요"로 둔다. 추정 수치에는 "가정"을 붙인다.
+- 사진·영상 원본 파일은 저장소에 넣지 않는다(커밋 금지).
+- 작업 전에 새 브랜치를 만들고, 끝나면 그 브랜치에 커밋한다. main에 직접 푸시하지 않는다(푸시·병합은 PM 김호아).
+- 끝나면 (1) 바꾸거나 만든 파일 목록 (2) 완료 기준을 어떻게 확인했는지 (3) 사람이 확인해야 할 남은 질문을 짧게 보고한다.</pre></div></div>
+</li>
+<li class="item">
+<label class="chk"><input type="checkbox" data-id="hoa-w2-4"><span class="t"><span class="due-tag">12/15</span> 1차 자료 외장하드 받기(최영균·박정훈에게서) <span class="kind human">사람이 할 일</span></span></label>
+<dl class="detail">
+<dt>왜</dt><dd>1차 자료(창립~2021)가 사진 정리·적재의 첫 재료입니다(WBS 2.1).</dd>
+<dt>할 일</dt><dd><ol><li>받은 외장하드는 읽기만 한다. 원본을 지우거나 고치지 않는다(해시 확인 전 삭제 금지, nas 5.1)</li><li>박정훈이 정리 배치를 어디서 돌릴지(박정훈 PC 또는 Mac mini) 정하고, 정리본을 담을 저장 공간(원본 용량 이상)을 마련한다</li></ol></dd>
+<dt>산출물</dt><dd>1차 자료 외장하드, 정리본 저장 공간</dd>
+<dt>완료 기준</dt><dd>박정훈이 1차 자료로 배치를 돌릴 수 있다</dd>
+<dt>필요한 것</dt><dd>최영균·박정훈</dd>
+</dl>
+</li>
+<li class="item">
+<label class="chk"><input type="checkbox" data-id="hoa-w2-5"><span class="t"><span class="due-tag">12/15</span> 역할별 권한표(Q15) 담임목사와 확인 <span class="kind human">사람이 할 일</span></span></label>
+<dl class="detail">
+<dt>왜</dt><dd>누가 무엇을 보고 고칠 수 있는지 정하는 표입니다(WBS 1.5). 1차 범위를 줄였다면 2차 착수 전으로 미룰 수 있습니다.</dd>
+<dt>할 일</dt><dd><ol><li>PRD Q15·benchmark 5.6의 미확정 항목을 담임목사께 보여 드린다</li><li>결정되면 PRD에 반영하거나, 미룬다는 결정을 백로그에 적는다</li></ol></dd>
+<dt>산출물</dt><dd>권한표 또는 연기 결정</dd>
+<dt>완료 기준</dt><dd>PRD Q15 상태가 갱신됐다</dd>
+<dt>필요한 것</dt><dd>담임목사</dd>
+</dl>
+</li>
+<li class="item">
+<label class="chk"><input type="checkbox" data-id="hoa-w2-6"><span class="t"><span class="due-tag">12/20</span> 정식 도메인(Q2) 결정·구매(담임목사와) <span class="kind human">사람이 할 일</span></span></label>
+<dl class="detail">
+<dt>왜</dt><dd>데모 주소(makingax.com) 대신 교회 주소로 열어야 합니다(WBS 1.3). <code>.or.kr</code> 우선 검토.</dd>
+<dt>할 일</dt><dd><ol><li>후보 2~3개를 조사해 담임목사께 보여 드린다(연 2만 원대부터, 가정)</li><li>구매 후 Cloudflare에 연결, 랜딩·앱·API 주소 전환은 오픈 전 일정으로 잡는다</li></ol></dd>
+<dt>산출물</dt><dd>도메인</dd>
+<dt>완료 기준</dt><dd>도메인이 Cloudflare에 등록됐다</dd>
+<dt>필요한 것</dt><dd>담임목사 결정, 결제</dd>
+</dl>
+</li>
+<li class="item">
+<label class="chk"><input type="checkbox" data-id="hoa-w2-7"><span class="t"><span class="due-tag">12/20</span> 행사 앨범 API 설계 메모 <span class="kind claude">Claude Code</span></span></label>
+<dl class="detail">
+<dt>왜</dt><dd>앨범 API 구현(WBS 4.3, 12/21~1/17)을 성탄 주간 전에 설계해 두면 연말에 혼자 진행하기 쉽습니다.</dd>
+<dt>할 일</dt><dd><ol><li>아래 프롬프트로 설계 메모만 만든다(구현은 12/21부터)</li></ol></dd>
+<dt>산출물</dt><dd><code>docs/설계/행사앨범-API.md</code></dd>
+<dt>완료 기준</dt><dd>엔드포인트·권한·초상권 처리·NAS 미러 흐름이 한 문서에 있다</dd>
+<dt>필요한 것</dt><dd>없음</dd>
+</dl>
+<div class="pwrap"><p class="plabel">Claude Code에게 시키기</p><div class="prompt"><button type="button" class="copy" data-target="p-hoa-w2-7">복사</button><pre id="p-hoa-w2-7" tabindex="0">작업: 행사 앨범 API 설계 메모를 써 줘(코드는 아직 쓰지 않음).
+브랜치: hoa/album-api-design
+읽을 파일: docs/PRD.md(FR-EVT-01~09, FR-HIS-01·02, NFR-15, 7.5 연동 원칙), docs/nas-아카이브-설계.md(5장), server/app/modules/church_events·mirror 코드, server/app/api 라우터 구조, infra/scripts/load_media/입력형식.md
+만들 파일: docs/설계/행사앨범-API.md
+담을 내용: 엔드포인트 목록(/api/v1 아래, 공개 조회와 관리자 쓰기 구분), 요청·응답 예시, 권한(비로그인은 공개+동의 확인된 사진만), 업로드 처리(원본 보관 → 위치정보 제거한 WebP 1600px·썸네일 → NAS 미러 큐), 초상권 상태 필드, 게시 중단 요청(FR-EVT-07), 기존 모듈에서 재사용할 것.
+제약: 새 필드마다 "꼭 저장해야 하는가"를 한 줄로 적는다(데이터 최소화).
+완료 기준: FR 번호마다 어느 엔드포인트가 맡는지 표가 있다.
+
+공통 규칙:
+- 모든 글은 한국어, 쉬운 말로 쓴다. 전문 용어는 처음 나올 때 풀어 쓴다.
+- 이 저장소는 공개(public)다. 개인 전화번호·집 주소·개인 이메일·서버 계정명·공유기나 NAS 외부 접속 정보를 파일에 쓰지 않는다.
+- 확인되지 않은 사실(예배 시간 등)은 지어내지 말고 "확인 필요"로 둔다. 추정 수치에는 "가정"을 붙인다.
+- 사진·영상 원본 파일은 저장소에 넣지 않는다(커밋 금지).
+- 작업 전에 새 브랜치를 만들고, 끝나면 그 브랜치에 커밋한다. main에 직접 푸시하지 않는다(푸시·병합은 PM 김호아).
+- 끝나면 (1) 바꾸거나 만든 파일 목록 (2) 완료 기준을 어떻게 확인했는지 (3) 사람이 확인해야 할 남은 질문을 짧게 보고한다.</pre></div></div>
+</li>
+<li class="item">
+<label class="chk"><input type="checkbox" data-id="hoa-w2-8"><span class="t"><span class="due-tag">매주 주일</span> 주간 점검 진행(주일 예배 후 15분) <span class="kind human">사람이 할 일</span></span></label>
+<dl class="detail">
+<dt>왜</dt><dd>일정이 10주 남짓이라 매주 막힌 곳을 바로 풀어야 합니다.</dd>
+<dt>할 일</dt><dd><ol><li>아래 "PM 주간 운영 루틴"대로 진행한다</li></ol></dd>
+<dt>산출물</dt><dd>백로그 갱신</dd>
+<dt>완료 기준</dt><dd>점검 후 당일 백로그가 갱신됐다</dd>
+<dt>필요한 것</dt><dd>전원</dd>
+</dl>
+</li>
+</ul>
+<h3>12/21 이후 주 단위 일정</h3><div class="tw"><table><thead><tr><th>주</th><th>할 일</th></tr></thead><tbody>
+<tr><td class="due">12/21~12/27</td><td>적재 스크립트 계속(4.2), 행사 앨범 API 착수(4.3) — 성탄 주간이라 가볍게. DESIGN.md 확정(12/27) 확인</td></tr>
+<tr><td class="due">12/28~1/3</td><td>적재 스크립트 완성(1/3), 1차 자료 시험 적재, 랜딩 v2 적용 시작(4.8, 박정민과)</td></tr>
+<tr><td class="due">1/4~1/10</td><td>앨범 API·업로드(위치정보 제거·WebP), 타임라인 API 착수(4.4), 공개 메뉴 화면 반영 착수(4.9)</td></tr>
+<tr><td class="due">1/11~1/17</td><td>앨범 API 완료(1/17), 주보 API(4.5)·관리자 입력 화면(4.6) 착수, 랜딩 v2·카톡 미리보기 완료(1/17), 2차 자료 수령(1/15)</td></tr>
+<tr><td class="due">1/18~1/24</td><td>타임라인 API 완료(1/24), NAS 미러링·모니터링 착수(4.7): Uptime Kuma 감시·Telegram/Slack 알림, Turnstile 키(새가족 폼 결정 시)</td></tr>
+<tr><td class="due">1/25~1/31</td><td>주보 API 완료(1/31), 사진·앨범 입력(5.1, 박정훈과)·과거 주보 입력(5.3, 최영균과) 지원</td></tr>
+<tr><td class="due">2/1~2/7</td><td>관리자 입력 화면·미러링·모니터링·공개 메뉴 반영 완료(2/7)</td></tr>
+<tr><td class="due">2/8~2/14</td><td>담임목사 검수(5.4) 수정 반영</td></tr>
+<tr><td class="due">2/15~2/21</td><td>서버 정지·백업 복원 리허설·보안 점검(6.2, 2/15~2/20), <strong>2/21 1차 오픈</strong></td></tr>
+<tr><td class="due">2/22~2/28</td><td>10주년 기념 공개(6.4)</td></tr>
+</tbody></table></div>
+<h3>PM 주간 운영 루틴(제안)</h3><div class="tw"><table><thead><tr><th>언제</th><th>무엇을 확인</th></tr></thead><tbody>
+<tr><td class="due">월요일 저녁</td><td><code>docs/백로그.md</code> 갱신, 이번 주 각자 할 일을 팀 카톡방에 3줄로 공지</td></tr>
+<tr><td class="due">수요일</td><td>팀 카톡방에서 막힌 일 확인("막힌 것 있으면 오늘 말해 주세요"), GitHub PR·Issues 확인</td></tr>
+<tr><td class="due">토요일</td><td>들어온 PR 검토·병합·푸시, 필요하면 배포. 다음 날 점검 안건 3개 정리</td></tr>
+<tr><td class="due">주일 예배 후 15분</td><td>주간 점검: 지난주 완료 확인 → 이번 주 할 일 → 막힌 것. 결정은 그 자리에서 PRD·백로그에 기록</td></tr>
+<tr><td class="due">월 1회</td><td>담임목사께 진행 보고(10분), 결정 필요한 항목 묶어서 여쭙기</td></tr>
+</tbody></table></div>
+<div class="two"><div><h3>막히면</h3><ul class="plain"><li>기술 문제: 혼자 막히면 Claude Code에 오류 전문을 붙여 진단. 세바스찬 저장소의 같은 기능 코드를 먼저 참고</li><li>교회 결정(범위·도메인·권한표): 담임목사께 직접, 미루지 말고 주일 예배 후</li><li>팀원 일정 지연: 수요일 카톡 확인 때 범위를 줄이거나 순서를 바꿔 제안</li></ul></div>
+<div><h3>넘겨주는 방법</h3><ul class="plain"><li>PR 검토 후 main에 병합·푸시(PM만)</li><li>파일로 받은 원고·이미지는 김호아가 해당 폴더에 넣어 커밋</li><li>사진·영상 원본, 초상권 동의 기록처럼 개인 정보가 있는 자료는 저장소가 아니라 Mac mini 외장 HDD·NAS에 보관</li></ul></div></div>
+<p class="top"><a href="#glance">한눈에 표로</a></p></section>
+<section id="jm" class="member" aria-labelledby="h-jm"><div class="sec-head"><h2 id="h-jm">박정민</h2><span class="when">UI/UX</span></div>
+<p class="mission"><strong>미션</strong> 어르신도 편하게 읽고 누를 수 있는 화면 기준을 정해, 랜딩과 앱이 같은 모습이 되게 합니다.</p>
+<h3>최종 산출물</h3><ul class="plain"><li>랜딩 v2 5안 검토 의견(12/11)과 선택(12/13, PM과)</li><li>루트 <code>DESIGN.md</code>(디자인 기준 문서): 초안 12/20, 확정 12/27</li><li>공개 메뉴 5개 화면 목록(12/20)과 화면 설계(1/10)</li><li>글자 크기 3단계·어르신 가독성 기준표(1/17)</li><li>랜딩 v2 적용·공개 메뉴 화면 반영 검수, 오픈 전 사용 시험(2/15~2/20)</li></ul>
+<h3>이번 주(12/7~12/13)</h3><ul class="todo">
+<li class="item">
+<label class="chk"><input type="checkbox" data-id="jm-w1-1"><span class="t"><span class="due-tag">12/11</span> 랜딩 v2 5안을 PC·휴대폰으로 검토하고 의견 정리 <span class="kind both">사람 + Claude Code</span></span></label>
+<dl class="detail">
+<dt>왜</dt><dd>디자인과 메뉴 구성을 고르는 근거가 됩니다. 섞어서 고를 수 있습니다(예: 03의 분위기 + 04의 메뉴).</dd>
+<dt>할 일</dt><dd><ol><li>비교 갤러리 <a href="https://church-design.pages.dev/landing-v2/">https://church-design.pages.dev/landing-v2/</a> 를 PC로 연다</li><li>각 안을 휴대폰으로도 연다: …/01-warm-workspace/ · …/02-jubo-journal/ · …/03-editorial-longform/ · …/04-risograph-print/ · …/05-tactile-editorial/</li><li>카카오톡 나에게 보내기로 링크를 보내 카톡 안에서도 열어 본다</li><li>체크 포인트(안마다): ① 첫 화면에서 예배 시간·오시는 길까지 몇 번 스크롤하나 ② 본문 글자가 돋보기 없이 읽히나 ③ 버튼이 손가락으로 누르기 쉬운가 ④ 다크 모드에서도 읽히나 ⑤ "10년의 기록"이 눈에 띄나 ⑥ 교인이 매주 볼 거리가 있나 ⑦ 우리 교회답나(20명 규모, 따뜻함)</li><li>가능하면 어르신 한 분께 휴대폰으로 보여 드리고 첫마디를 적는다</li><li>의견을 아래 프롬프트로 정리한다</li></ol></dd>
+<dt>산출물</dt><dd><code>design/candidates/landing-v2/검토-박정민.md</code>(1~2쪽)</dd>
+<dt>완료 기준</dt><dd>안마다 좋은 점·아쉬운 점 2줄씩, 추천 1~2개(조합 가능)와 이유가 있다</dd>
+<dt>필요한 것</dt><dd>없음(링크만 있으면 됨)</dd>
+</dl>
+<div class="pwrap"><p class="plabel">Claude Code에게 시키기</p><div class="prompt"><button type="button" class="copy" data-target="p-jm-w1-1">복사</button><pre id="p-jm-w1-1" tabindex="0">작업: 랜딩 v2 5안 검토 메모를 정리하고, 기계로 확인할 수 있는 항목을 점검해 줘.
+브랜치: jm/landing-v2-review
+읽을 파일: design/candidates/landing-v2/README.md, 각 안의 README.md(01~05), design/anti-ai-checklist.md, docs/kickoff/2026-12-06-킥오프.md(6.1)
+내 메모(내가 붙여 넣음): [안별로 휴대폰·PC에서 본 느낌, 어르신 반응]
+할 일:
+1. Playwright로 각 안 index.html을 390px·1280px로 열어 가로 스크롤 여부(scrollWidth), 48px 미만 버튼·링크 개수, 본문 글자 크기를 측정한다(설치가 안 되면 측정 생략하고 이유를 적는다).
+2. 내 메모와 측정 결과를 합쳐 design/candidates/landing-v2/검토-박정민.md 를 만든다: 안별 표(좋은 점·아쉬운 점·측정 결과), 추천 1~2개와 조합안, PM에게 묻고 싶은 것.
+제약: 시안 HTML은 고치지 않는다. 지어낸 사용자 반응을 넣지 않는다(내 메모에 있는 것만).
+완료 기준: 5안 모두 표에 있고 추천 이유가 체크 포인트 번호와 연결된다.
+
+공통 규칙:
+- 모든 글은 한국어, 쉬운 말로 쓴다. 전문 용어는 처음 나올 때 풀어 쓴다.
+- 이 저장소는 공개(public)다. 개인 전화번호·집 주소·개인 이메일·서버 계정명·공유기나 NAS 외부 접속 정보를 파일에 쓰지 않는다.
+- 확인되지 않은 사실(예배 시간 등)은 지어내지 말고 "확인 필요"로 둔다. 추정 수치에는 "가정"을 붙인다.
+- 사진·영상 원본 파일은 저장소에 넣지 않는다(커밋 금지).
+- 작업 전에 새 브랜치를 만들고, 끝나면 그 브랜치에 커밋한다. main에 직접 푸시하지 않는다(푸시·병합은 PM 김호아).
+- 끝나면 (1) 바꾸거나 만든 파일 목록 (2) 완료 기준을 어떻게 확인했는지 (3) 사람이 확인해야 할 남은 질문을 짧게 보고한다.</pre></div></div>
+</li>
+<li class="item">
+<label class="chk"><input type="checkbox" data-id="jm-w1-2"><span class="t"><span class="due-tag">12/13</span> PM과 랜딩 1안 선택(조합 가능) <span class="kind human">사람이 할 일</span></span></label>
+<dl class="detail">
+<dt>왜</dt><dd>DESIGN.md·로고 색·화면 설계가 모두 이 선택에서 출발합니다(WBS 1.2).</dd>
+<dt>할 일</dt><dd><ol><li>12/13 점검 때 검토 메모를 보여 주고 디자인 1안 + 메뉴 구성 1안을 고른다</li><li>DESIGN.md 바탕으로 쓸 후보(A 주보·B 마당·C 기록, <code>design/candidates/index.html</code>)도 같이 정한다</li><li>선택 결과를 박혜빈에게 바로 공유한다(색·분위기)</li></ol></dd>
+<dt>산출물</dt><dd>선택 결과(PM이 백로그에 기록)</dd>
+<dt>완료 기준</dt><dd>고른 안과 이유를 한 문장으로 말할 수 있다</dd>
+<dt>필요한 것</dt><dd>김호아</dd>
+</dl>
+</li>
+</ul>
+<h3>다음 주(12/14~12/20)</h3><ul class="todo">
+<li class="item">
+<label class="chk"><input type="checkbox" data-id="jm-w2-1"><span class="t"><span class="due-tag">12/20 초안 · 12/27 확정</span> 루트 <code>DESIGN.md</code> 초안 쓰기 <span class="kind claude">Claude Code</span></span></label>
+<dl class="detail">
+<dt>왜</dt><dd>랜딩과 Flutter 앱이 같은 색·글꼴·간격을 쓰게 하는 기준 문서입니다(WBS 3.1).</dd>
+<dt>할 일</dt><dd><ol><li>고른 안의 DESIGN.md 후보(<code>design/candidates/A-jubo/DESIGN.md</code> 등)를 바탕으로 아래 프롬프트를 실행한다</li><li>결과를 휴대폰으로 미리보기 해 보고 고칠 점을 다시 시킨다</li><li>12/20 점검 때 초안을 보여 주고 12/27까지 확정한다</li></ol></dd>
+<dt>산출물</dt><dd>저장소 루트 <code>DESIGN.md</code></dd>
+<dt>완료 기준</dt><dd>확정 항목(색·글꼴·글자 크기·간격·모서리·버튼·카드·표·링크·사진 비율)이 모두 값으로 적혀 있다</dd>
+<dt>필요한 것</dt><dd>12/13 선택 결과, 박혜빈과 색 맞추기</dd>
+</dl>
+<div class="pwrap"><p class="plabel">Claude Code에게 시키기</p><div class="prompt"><button type="button" class="copy" data-target="p-jm-w2-1">복사</button><pre id="p-jm-w2-1" tabindex="0">작업: 고른 디자인안으로 루트 DESIGN.md 초안을 만들어 줘.
+브랜치: jm/design-md
+고른 안(내가 채움): 디자인 [예: 02 주보 1면], 메뉴 [예: 현행 5메뉴], DESIGN.md 바탕 후보 [A/B/C]
+읽을 파일: design/candidates/README.md, design/candidates/[고른 후보]/DESIGN.md, design/candidates/landing-v2/README.md, 고른 랜딩 안의 index.html·README.md, landing/README.md(디자인 토큰·대비 기준), design/anti-ai-checklist.md, docs/PRD.md(FR-WEB-09·14, NFR-08)
+만들 파일: DESIGN.md(저장소 루트)
+반드시 확정할 항목(값으로): 색(주색·보조색·배경·면·글자·보조 글자·선·경고, 라이트/다크 각각), 글꼴(제목·본문·숫자, 대체 글꼴 순서), 글자 크기 단계(본문 18px 이상, 큰 글씨 22/26px), 행간, 간격 단위(예: 4px 배수), 모서리 둥글기, 버튼(높이 48px 이상, 기본·눌림·비활성·포커스 상태), 카드, 표, 링크·포커스 표시, 사진 비율(히어로·앨범 썸네일), Flutter 매핑 메모(ColorScheme·TextTheme).
+검증: 주요 글자/배경 조합의 명도 대비를 계산해 라이트·다크 모두 4.5:1 이상인지 표로 보여 줘.
+제약: 랜딩·앱 코드는 아직 고치지 않는다(적용은 김호아와 12/28부터).
+
+공통 규칙:
+- 모든 글은 한국어, 쉬운 말로 쓴다. 전문 용어는 처음 나올 때 풀어 쓴다.
+- 이 저장소는 공개(public)다. 개인 전화번호·집 주소·개인 이메일·서버 계정명·공유기나 NAS 외부 접속 정보를 파일에 쓰지 않는다.
+- 확인되지 않은 사실(예배 시간 등)은 지어내지 말고 "확인 필요"로 둔다. 추정 수치에는 "가정"을 붙인다.
+- 사진·영상 원본 파일은 저장소에 넣지 않는다(커밋 금지).
+- 작업 전에 새 브랜치를 만들고, 끝나면 그 브랜치에 커밋한다. main에 직접 푸시하지 않는다(푸시·병합은 PM 김호아).
+- 끝나면 (1) 바꾸거나 만든 파일 목록 (2) 완료 기준을 어떻게 확인했는지 (3) 사람이 확인해야 할 남은 질문을 짧게 보고한다.</pre></div></div>
+</li>
+<li class="item">
+<label class="chk"><input type="checkbox" data-id="jm-w2-2"><span class="t"><span class="due-tag">12/20</span> 공개 메뉴 5개 화면 목록과 와이어프레임 목록 만들기 <span class="kind claude">Claude Code</span></span></label>
+<dl class="detail">
+<dt>왜</dt><dd>어떤 화면을 몇 개 그려야 하는지 정해야 화면 설계(WBS 3.2, ~1/10) 분량이 보입니다.</dd>
+<dt>할 일</dt><dd><ol><li>아래 프롬프트로 화면 목록을 만든다</li><li>목록을 보며 화면마다 종이·Figma·PowerPoint 등 편한 도구로 대략 그린다(도구 자유)</li></ol></dd>
+<dt>산출물</dt><dd><code>design/화면설계/화면목록.md</code></dd>
+<dt>완료 기준</dt><dd>메뉴 5개 + 10년 타임라인·행사 앨범·주보 목록·공통 요소 화면이 빠짐없이 있고, 화면마다 들어갈 내용과 출처가 적혀 있다</dd>
+<dt>필요한 것</dt><dd>고른 메뉴 구성</dd>
+</dl>
+<div class="pwrap"><p class="plabel">Claude Code에게 시키기</p><div class="prompt"><button type="button" class="copy" data-target="p-jm-w2-2">복사</button><pre id="p-jm-w2-2" tabindex="0">작업: Flutter 웹 공개 메뉴 화면 목록(와이어프레임 목록)을 만들어 줘.
+브랜치: jm/screen-list
+읽을 파일: CLAUDE.md(3장 프론트 결정), docs/PRD.md(FR-WEB-01~10, FR-HIS-01~03, FR-EVT-01·05, FR-BUL-01~04), docs/benchmark-교회홈페이지.md, app/lib 아래 라우터·공개 화면 파일, content/교회-기본정보.md, DESIGN.md(있으면)
+만들 파일: design/화면설계/화면목록.md
+담을 내용: 표(화면 이름, 메뉴, 주소 경로, 들어갈 내용, 내용 출처(content/ 파일 또는 API), 우선순위(1차 필수/있으면 좋음), 관련 FR). 최소 포함: 교회 소개(인사말·비전·섬기는 사람들·오시는 길), 10년의 기록(연도별 타임라인, 연도 상세, 행사 앨범 목록, 앨범 상세·사진 확대), 예배와 말씀(예배 안내, 주보 목록 연·월 필터, 주보 PDF 보기), 공동체, 소식(목록·상세), 공통(상단 메뉴, 모바일 하단 바, 글자 크기 3단계 토글, 교회에 물어보기 /ask, 로그인 안내).
+화면마다 "어르신이 이 화면에서 할 일 한 가지"를 한 줄로 적어 줘.
+제약: 메뉴 이름은 고른 메뉴 구성을 따른다. 메신저·교인 공간은 1차 범위 밖이라 목록 끝에 "2차"로만 표시.
+
+공통 규칙:
+- 모든 글은 한국어, 쉬운 말로 쓴다. 전문 용어는 처음 나올 때 풀어 쓴다.
+- 이 저장소는 공개(public)다. 개인 전화번호·집 주소·개인 이메일·서버 계정명·공유기나 NAS 외부 접속 정보를 파일에 쓰지 않는다.
+- 확인되지 않은 사실(예배 시간 등)은 지어내지 말고 "확인 필요"로 둔다. 추정 수치에는 "가정"을 붙인다.
+- 사진·영상 원본 파일은 저장소에 넣지 않는다(커밋 금지).
+- 작업 전에 새 브랜치를 만들고, 끝나면 그 브랜치에 커밋한다. main에 직접 푸시하지 않는다(푸시·병합은 PM 김호아).
+- 끝나면 (1) 바꾸거나 만든 파일 목록 (2) 완료 기준을 어떻게 확인했는지 (3) 사람이 확인해야 할 남은 질문을 짧게 보고한다.</pre></div></div>
+</li>
+<li class="item">
+<label class="chk"><input type="checkbox" data-id="jm-w2-3"><span class="t"><span class="due-tag">12/18</span> 박혜빈과 색·분위기 맞추기(30분) <span class="kind human">사람이 할 일</span></span></label>
+<dl class="detail">
+<dt>왜</dt><dd>로고·엠블럼 색이 DESIGN.md 색과 다르면 나중에 둘 중 하나를 다시 해야 합니다.</dd>
+<dt>할 일</dt><dd><ol><li>DESIGN.md 초안의 주색·보조색을 보여 주고 로고 스케치 방향을 듣는다</li><li>합의한 색 코드를 DESIGN.md와 <code>design/로고/README.md</code> 양쪽에 적는다</li></ol></dd>
+<dt>산출물</dt><dd>합의한 색 코드</dd>
+<dt>완료 기준</dt><dd>두 문서의 색 코드가 같다</dd>
+<dt>필요한 것</dt><dd>박혜빈</dd>
+</dl>
+</li>
+</ul>
+<h3>어르신 가독성 체크리스트(기준표 1/17의 출발점)</h3><ul class="plain"><li>본문 18px 이상, 큰 글씨 단계 22px·26px(글자 크기 3단계 토글, FR-WEB-09)</li><li>글자와 배경 대비 4.5:1 이상(라이트·다크 모두)</li><li>누르는 곳 48px 이상, 버튼 사이 간격 8px 이상</li><li>아이콘만 있는 버튼 금지 — 글자를 같이 쓴다</li><li>한 화면에 할 일 하나, 중요한 정보(예배 시간·오시는 길)는 첫 화면 또는 한 번 누르면</li><li>영어 메뉴·줄임말 피하기, 날짜는 "2027년 2월 21일(주일)"처럼</li><li>글자 확대(브라우저 200%)에서도 겹치지 않음, 카카오톡 안 브라우저에서 확인</li></ul>
+<h3>12/21 이후 주 단위 일정</h3><div class="tw"><table><thead><tr><th>주</th><th>할 일</th></tr></thead><tbody>
+<tr><td class="due">12/21~12/27</td><td>DESIGN.md 확정(12/27), 화면 설계 계속(3.2)</td></tr>
+<tr><td class="due">12/28~1/3</td><td>랜딩 v2 적용 시작(4.8, 김호아와), 화면 설계 계속</td></tr>
+<tr><td class="due">1/4~1/10</td><td>공개 메뉴 5개 화면 설계 완료(1/10), 글자 크기 3단계 기준 착수(3.3), 화면 반영 착수(4.9)</td></tr>
+<tr><td class="due">1/11~1/17</td><td>글자 크기·어르신 가독성 기준표 완료(1/17), 랜딩 v2·카톡 미리보기 적용 완료(1/17)</td></tr>
+<tr><td class="due">1/18~1/24</td><td>공개 메뉴 화면 반영 검수(4.9)</td></tr>
+<tr><td class="due">1/25~1/31</td><td>실제 내용이 들어간 화면 점검(사진·원고 입력 시작)</td></tr>
+<tr><td class="due">2/1~2/7</td><td>화면 반영 완료(2/7)</td></tr>
+<tr><td class="due">2/8~2/14</td><td>담임목사 검수 의견 중 화면 수정 정리</td></tr>
+<tr><td class="due">2/15~2/21</td><td>휴대폰·카톡 안 브라우저·어르신 사용 시험 주관(6.1, 2/15~2/20), <strong>2/21 1차 오픈</strong></td></tr>
+<tr><td class="due">2/22~2/28</td><td>10주년 기념 페이지 화면 점검</td></tr>
+</tbody></table></div>
+<div class="two"><div><h3>막히면</h3><ul class="plain"><li>디자인 방향·범위: 김호아(팀 카톡방 또는 1:1)</li><li>로고·이미지 색: 박혜빈</li><li>화면에 들어갈 글·사실: 최영균(예배 시간 등 확인 필요 항목은 지어내지 말고 "확인 중"으로)</li><li>Flutter에서 구현 가능한지: 김호아</li></ul></div>
+<div><h3>넘겨주는 방법</h3><ul class="plain"><li>Git 사용 시: Claude Code에 "이 브랜치를 푸시하고 PR을 만들어 줘" → 김호아가 검토·병합</li><li>GitHub 웹만 쓸 때: 저장소에서 <code>design/화면설계/</code> 폴더로 이동 → Add file → Upload files → 파일 끌어 놓기 → "Create a new branch for this commit and start a pull request" 선택 → Propose changes → Create pull request</li><li>GitHub 없이: Figma 링크 또는 PNG·PDF를 김호아에게 카카오톡으로 보내기(파일명 <code>화면_메뉴이름_v1.png</code>)</li><li>Figma·PSD 같은 큰 원본은 저장소에 넣지 않고 링크나 김호아에게 전달(NAS <code>50_디자인/</code> 보관)</li></ul></div></div>
+<p class="top"><a href="#glance">한눈에 표로</a></p></section>
+<section id="jh" class="member" aria-labelledby="h-jh"><div class="sec-head"><h2 id="h-jh">박정훈</h2><span class="when">사진 자료 정리(Python 배치)</span></div>
+<p class="mission"><strong>미션</strong> 흩어진 10년치 사진·영상을 원본은 그대로 둔 채 행사별 폴더로 복사·정리하고, 적재 스크립트가 그대로 받을 리포트를 만듭니다.</p>
+<h3>최종 산출물</h3><ul class="plain"><li>사진 정리 배치 <code>infra/scripts/photo_sort/</code>(드라이런·복사·리포트·테스트)</li><li>정리 폴더 <code>YYYY/YYYY-MM-DD_행사명/YYYY-MM-DD_행사명_NN.jpg</code>, <code>_미분류/</code></li><li>정리 리포트 CSV(김호아에게 직접 전달, 저장소에 올리지 않음)</li><li>행사별 요약 CSV <code>content/사진정리/</code>(공개 가능한 개수만)</li><li>1차 자료 정리(1/10), 2차 자료 정리(1/31), 앨범 입력(2/7)</li></ul>
+<h3>이번 주(12/7~12/13)</h3><ul class="todo">
+<li class="item">
+<label class="chk"><input type="checkbox" data-id="jh-w1-1"><span class="t"><span class="due-tag">12/9</span> Python 3.12·가상환경·Claude Code 준비 <span class="kind human">사람이 할 일</span></span></label>
+<dl class="detail">
+<dt>왜</dt><dd>배치 프로그램을 돌릴 환경입니다. 프로젝트 서버도 Python 3.12라 맞춥니다.</dd>
+<dt>할 일</dt><dd><ol><li>python.org에서 Python 3.12 설치(Windows는 "Add python.exe to PATH" 체크)</li><li><code>git clone https://github.com/Mydefinary/gods_kingdom_church</code> → <code>cd gods_kingdom_church</code></li><li>가상환경(이 프로젝트 전용 파이썬 공간): <code>py -3.12 -m venv .venv</code> → <code>.venv\Scripts\activate</code>(맥은 <code>python3.12 -m venv .venv</code> → <code>source .venv/bin/activate</code>)</li><li><code>pip install exifread pytest</code>(사진 촬영 정보 읽기·테스트 도구)</li><li>Claude Code 설치 후 저장소 폴더에서 <code>claude</code> 실행해 본다</li><li>GitHub 초대 메일을 수락한다</li></ol></dd>
+<dt>산출물</dt><dd>동작하는 개발 환경</dd>
+<dt>완료 기준</dt><dd><code>python --version</code>이 3.12.x, <code>python -c &quot;import exifread&quot;</code>가 오류 없이 끝난다</dd>
+<dt>필요한 것</dt><dd>김호아의 GitHub 초대</dd>
+</dl>
+</li>
+<li class="item">
+<label class="chk"><input type="checkbox" data-id="jh-w1-2"><span class="t"><span class="due-tag">12/10</span> 샘플 사진 100장과 시험용 행사 목록 준비 <span class="kind human">사람이 할 일</span></span></label>
+<dl class="detail">
+<dt>왜</dt><dd>실제 자료(12/15)가 오기 전에 프로그램이 맞게 도는지 시험할 재료입니다.</dd>
+<dt>할 일</dt><dd><ol><li>저장소 밖 폴더를 만든다: 예 <code>D:\photo_test\원본샘플\</code>(저장소 안에 두지 않음)</li><li>교회 행사 사진 약 100장을 <strong>복사</strong>해 넣는다(원본에서 옮기지 말 것)</li><li>일부러 섞기: 카톡으로 받은 사진·스크린샷(촬영 정보 없음) 몇 장, 같은 사진 2~3장(중복), 아이폰 HEIC 몇 장, 짧은 MP4·MOV 1~2개, 하위 폴더 1~2개</li><li>시험용 행사 목록 <code>D:\photo_test\행사목록_시험.csv</code>: 헤더 <code>date,event,folder,count,source</code>, 샘플 사진 날짜에 맞춰 행사 3~5줄</li></ol></dd>
+<dt>산출물</dt><dd><code>D:\photo_test\원본샘플\</code>, <code>행사목록_시험.csv</code></dd>
+<dt>완료 기준</dt><dd>여러 경우가 섞인 100장 안팎과 행사 3~5줄이 있다</dd>
+<dt>필요한 것</dt><dd>교회 행사 사진 일부(본인 보관분 또는 최영균)</dd>
+</dl>
+</li>
+<li class="item">
+<label class="chk"><input type="checkbox" data-id="jh-w1-3"><span class="t"><span class="due-tag">12/13</span> 사진 정리 배치 드라이런(미리보기) 버전 만들기 <span class="kind claude">Claude Code</span></span></label>
+<dl class="detail">
+<dt>왜</dt><dd>원본을 건드리지 않고 "무엇을 어디로 옮길지"를 먼저 보여 주는 단계입니다. 결과를 보고 규칙을 고친 뒤에야 실제 복사를 합니다(WBS 2.2).</dd>
+<dt>할 일</dt><dd><ol><li>아래 프롬프트를 Claude Code에 붙여 넣는다</li><li>끝나면 샘플로 실행: <code>python infra\scripts\photo_sort\photo_sort.py --src D:\photo_test\원본샘플 --dst D:\photo_test\정리결과 --events D:\photo_test\행사목록_시험.csv</code></li><li>리포트 CSV를 엑셀로 열어 행사 폴더·미분류·중복이 맞는지 눈으로 본다</li><li>원본 폴더의 파일 개수·날짜가 그대로인지 확인한다</li></ol></dd>
+<dt>산출물</dt><dd><code>infra/scripts/photo_sort/</code>(코드·README·테스트), 시험 리포트 CSV(커밋 안 함)</dd>
+<dt>완료 기준</dt><dd>테스트가 통과하고, 샘플 100장 드라이런 리포트에서 중복·미분류·행사매칭이 예상과 맞다. 원본은 하나도 바뀌지 않았다</dd>
+<dt>필요한 것</dt><dd>샘플 사진, 시험용 행사 목록</dd>
+</dl>
+<div class="pwrap"><p class="plabel">Claude Code에게 시키기</p><div class="prompt"><button type="button" class="copy" data-target="p-jh-w1-3">복사</button><pre id="p-jh-w1-3" tabindex="0">작업: 교회 행사 사진을 행사별 폴더로 정리하는 Python 배치 프로그램의 "드라이런(미리보기)" 버전을 만들어 줘. 이번 단계에서는 파일을 복사하지 않고, 무엇을 어디로 옮길지 리포트만 만든다.
+브랜치: jh/photo-sort
+읽을 파일: docs/nas-아카이브-설계.md(2장 폴더·파일명 규칙, 5.1), docs/kickoff/2026-12-06-킥오프.md(3장 박정훈 배치 기준), docs/kickoff/멤버별-할일.md(박정훈 섹션), media/README.md, media/행사목록.csv, infra/scripts/load_media/입력형식.md(있으면 칼럼을 이것과 맞춤)
+만들 것(폴더 infra/scripts/photo_sort/):
+- photo_sort.py, requirements.txt(exifread만, 나머지는 표준 라이브러리), README.md(설치·실행법, 비개발자용), tests/test_photo_sort.py, .gitignore(출력 폴더·리포트·샘플 사진 제외)
+실행 형식:
+  python photo_sort.py --src &lt;원본폴더&gt; --dst &lt;정리결과폴더&gt; --events &lt;행사목록.csv&gt; [--run] [--window 0]
+- --src: 원본 폴더(외장하드). 하위 폴더까지 모두 읽는다. 절대로 쓰기·이동·이름 변경·삭제하지 않는다.
+- --dst: 정리 결과 폴더. --src 안쪽이면 오류로 멈춘다.
+- --run이 없으면 드라이런: 복사하지 않고 리포트만 쓴다. (이번 단계는 --run을 받아도 "아직 지원 안 함"으로 멈춘다.)
+- --window N: 행사일 앞뒤 N일까지 같은 행사로 본다(수련회 등 여러 날 행사용, 기본 0). 이렇게 매칭된 행은 메모에 "근접매칭"으로 표시.
+처리 단계:
+1. 파일 종류 판별(확장자 대소문자 무시): 사진 jpg/jpeg/png/heic/heif, 동영상 mp4/mov/m4v, 그 밖은 기타(리포트에만 남기고 분류하지 않음). 숨김 파일·Thumbs.db·.DS_Store는 건너뜀.
+2. 촬영일: 사진은 EXIF DateTimeOriginal → 없으면 DateTimeDigitized → 없으면 파일 수정일. HEIC도 exifread로 읽어 본다. 동영상은 이번 단계에서 파일 수정일. 날짜출처 칼럼에 EXIF/파일날짜/없음을 적는다. 파일날짜는 복사 과정에서 바뀌었을 수 있으니 메모에 "추정"을 적는다.
+3. SHA-256: 파일 내용으로 계산(큰 파일은 1MB씩 나눠 읽기). 같은 해시가 앞에 있으면 중복여부=Y, 중복대상=첫 파일의 새경로, 분류결과=중복건너뜀.
+4. 행사 매칭: 행사목록.csv(헤더 date,event,folder,count,source)의 date와 촬영일이 같으면(또는 --window 안이면) 그 행사. 같은 날 행사가 둘 이상이면 미분류로 두고 메모에 후보 행사명을 적는다.
+5. 새 경로: &lt;dst&gt;/YYYY/YYYY-MM-DD_행사명/YYYY-MM-DD_행사명_NN.확장자(소문자). NN은 행사 폴더 안에서 촬영시각 순서로 01부터, 100장이 넘으면 세 자리. 행사명의 공백은 밑줄로, 특수문자(\/:*?"&lt;&gt;| 등)는 지운다.
+6. 매칭 실패: &lt;dst&gt;/_미분류/YYYY-MM-DD/원래파일명 (날짜를 알면), 날짜도 모르면 &lt;dst&gt;/_미분류/_날짜없음/원래파일명.
+7. 리포트: &lt;dst&gt;/정리리포트_YYYYMMDD-HHMM.csv, UTF-8(BOM 포함, 엑셀에서 한글 깨짐 방지). 칼럼 순서: 원본경로, 새경로, 파일종류, 촬영일, 촬영시각, 날짜출처, 행사일, 행사명, 분류결과, SHA256, 중복여부, 중복대상, 파일크기, 얼굴있음, 메모. 얼굴있음은 비워 둔다(사람이 사진을 보며 Y/N을 적는 칸).
+8. 화면 요약: 전체 개수, 사진/동영상/기타, 행사매칭/미분류/중복 개수, 날짜출처별 개수, 행사별 개수.
+하지 않는 것: 원본은 메타데이터 포함 그대로 보존한다(위치정보 처리는 정리 단계에서 하지 않음). HEIC를 JPG로 바꾸지 않는다. 사진 크기를 바꾸지 않는다.
+테스트(pytest, tmp_path 사용, 실제 사진 없이): Pillow를 개발용으로만 써서 EXIF 날짜가 있는 JPG·없는 JPG를 만들거나, 미리 만든 아주 작은 테스트 이미지를 tests/fixtures에 둔다. 확인할 것: (a) 드라이런 후 원본 폴더의 파일 목록·해시가 그대로 (b) 같은 내용 파일 2개 → 하나만 행사매칭, 하나는 중복건너뜀 (c) 행사일과 같은 사진 → 행사 폴더 경로 (d) 날짜 없는 파일 → _미분류/_날짜없음 (e) 파일명 번호가 01부터 (f) --dst가 --src 안이면 오류.
+완료 기준: `python -m pytest infra/scripts/photo_sort -q` 통과, 샘플 폴더로 드라이런한 화면 요약을 보고. README에 Windows PowerShell 기준 실행 예시를 넣는다.
+제약: 사진·리포트 CSV를 커밋하지 않는다(원본 경로에 사람 이름이 섞일 수 있다).
+
+공통 규칙:
+- 모든 글은 한국어, 쉬운 말로 쓴다. 전문 용어는 처음 나올 때 풀어 쓴다.
+- 이 저장소는 공개(public)다. 개인 전화번호·집 주소·개인 이메일·서버 계정명·공유기나 NAS 외부 접속 정보를 파일에 쓰지 않는다.
+- 확인되지 않은 사실(예배 시간 등)은 지어내지 말고 "확인 필요"로 둔다. 추정 수치에는 "가정"을 붙인다.
+- 사진·영상 원본 파일은 저장소에 넣지 않는다(커밋 금지).
+- 작업 전에 새 브랜치를 만들고, 끝나면 그 브랜치에 커밋한다. main에 직접 푸시하지 않는다(푸시·병합은 PM 김호아).
+- 끝나면 (1) 바꾸거나 만든 파일 목록 (2) 완료 기준을 어떻게 확인했는지 (3) 사람이 확인해야 할 남은 질문을 짧게 보고한다.</pre></div></div>
+</li>
+<li class="item">
+<label class="chk"><input type="checkbox" data-id="jh-w1-4"><span class="t"><span class="due-tag">12/13</span> 김호아와 리포트 칼럼 확정(점검 때 10분) <span class="kind human">사람이 할 일</span></span></label>
+<dl class="detail">
+<dt>왜</dt><dd>적재 스크립트가 리포트를 그대로 읽어야 하므로 칼럼 이름·순서가 같아야 합니다.</dd>
+<dt>할 일</dt><dd><ol><li><code>infra/scripts/load_media/입력형식.md</code>(김호아 작성)와 내 리포트 칼럼을 나란히 비교한다</li><li>다른 점을 그 자리에서 정하고, 바뀌면 Claude에게 칼럼을 고치게 한다</li></ol></dd>
+<dt>산출물</dt><dd>확정된 칼럼 목록</dd>
+<dt>완료 기준</dt><dd>두 문서의 칼럼이 같다</dd>
+<dt>필요한 것</dt><dd>김호아</dd>
+</dl>
+</li>
+</ul>
+<h3>다음 주(12/14~12/20)</h3><ul class="todo">
+<li class="item">
+<label class="chk"><input type="checkbox" data-id="jh-w2-1"><span class="t"><span class="due-tag">12/16</span> 실제 복사 모드(--run)·복사 검증·동영상/HEIC 처리 추가 <span class="kind claude">Claude Code</span></span></label>
+<dl class="detail">
+<dt>왜</dt><dd>1차 자료(12/15)를 실제로 정리하려면 안전한 복사(복사 후 해시 재확인, 이어하기)가 필요합니다.</dd>
+<dt>할 일</dt><dd><ol><li>아래 프롬프트 실행</li><li>샘플 100장으로 드라이런 → 리포트 확인 → <code>--run</code> 순서로 시험</li><li>같은 명령을 한 번 더 돌려 파일이 늘지 않는지(이어하기) 확인</li></ol></dd>
+<dt>산출물</dt><dd><code>photo_sort.py</code> 갱신, 테스트 추가</dd>
+<dt>완료 기준</dt><dd>샘플 100장 <code>--run</code> 결과 복사 검증 실패 0, 두 번 돌려도 결과 같음, 원본 불변</dd>
+<dt>필요한 것</dt><dd>없음</dd>
+</dl>
+<div class="pwrap"><p class="plabel">Claude Code에게 시키기</p><div class="prompt"><button type="button" class="copy" data-target="p-jh-w2-1">복사</button><pre id="p-jh-w2-1" tabindex="0">작업: infra/scripts/photo_sort/photo_sort.py에 실제 복사 모드(--run)를 추가하고 동영상·HEIC 처리를 다듬어 줘.
+브랜치: jh/photo-sort (이어서)
+읽을 파일: infra/scripts/photo_sort/ 전체, infra/scripts/load_media/입력형식.md, docs/nas-아카이브-설계.md(5.1)
+할 일:
+1. --run: 드라이런과 똑같은 계획대로 파일을 복사한다(shutil.copy2로 수정일 보존). 원본은 읽기만 한다. 중복건너뜀 행은 복사하지 않는다.
+2. 복사 후 대상 파일의 SHA-256을 다시 계산해 원본과 다르면 그 파일을 지우고 리포트 메모에 "복사검증실패"를 적고, 마지막에 실패 개수를 크게 알린다.
+3. 대상 경로에 같은 이름이 이미 있으면 덮어쓰지 않는다: 해시가 같으면 "이미있음"으로 건너뛰고, 다르면 번호를 다음 것으로.
+4. 중간에 멈춰도 다시 돌리면 이어서 되게(이미 복사·검증된 파일은 건너뜀).
+5. 동영상 촬영일: ffprobe가 설치돼 있으면 creation_time을 읽고(날짜출처=동영상메타), 없으면 파일날짜. ffprobe 유무를 시작할 때 한 줄로 알린다.
+6. HEIC: 형식 그대로 복사한다(변환은 서버 단계). EXIF를 못 읽으면 파일날짜로.
+7. --run 전에 "총 N개, 약 X GB를 복사합니다. 계속할까요? (y/N)" 확인. --yes로 생략 가능.
+8. 대상 디스크 여유 공간이 복사할 용량보다 작으면 시작하지 않는다.
+테스트 추가: --run 후 원본 해시 불변, 대상 해시 일치, 두 번 실행해도 파일 수가 같음(멱등), 중복은 복사 안 됨.
+완료 기준: pytest 전부 통과, 샘플 100장으로 --run 한 결과 요약(복사 개수·실패 0·소요 시간)을 보고. README의 실행 순서를 "드라이런 → 리포트 확인 → --run"으로 고친다.
+
+공통 규칙:
+- 모든 글은 한국어, 쉬운 말로 쓴다. 전문 용어는 처음 나올 때 풀어 쓴다.
+- 이 저장소는 공개(public)다. 개인 전화번호·집 주소·개인 이메일·서버 계정명·공유기나 NAS 외부 접속 정보를 파일에 쓰지 않는다.
+- 확인되지 않은 사실(예배 시간 등)은 지어내지 말고 "확인 필요"로 둔다. 추정 수치에는 "가정"을 붙인다.
+- 사진·영상 원본 파일은 저장소에 넣지 않는다(커밋 금지).
+- 작업 전에 새 브랜치를 만들고, 끝나면 그 브랜치에 커밋한다. main에 직접 푸시하지 않는다(푸시·병합은 PM 김호아).
+- 끝나면 (1) 바꾸거나 만든 파일 목록 (2) 완료 기준을 어떻게 확인했는지 (3) 사람이 확인해야 할 남은 질문을 짧게 보고한다.</pre></div></div>
+</li>
+<li class="item">
+<label class="chk"><input type="checkbox" data-id="jh-w2-2"><span class="t"><span class="due-tag">12/15</span> 1차 자료 외장하드 전달(최영균과 함께) <span class="kind human">사람이 할 일</span></span></label>
+<dl class="detail">
+<dt>왜</dt><dd>1차 자료(창립~2021)를 김호아에게 넘기는 날입니다(WBS 2.1).</dd>
+<dt>할 일</dt><dd><ol><li>모은 외장하드를 김호아에게 전달한다</li><li>배치를 어디서 돌릴지(내 PC 또는 Mac mini)와 정리본을 담을 저장 공간(원본 용량 이상)을 김호아와 정한다(확인 필요)</li></ol></dd>
+<dt>산출물</dt><dd>외장하드 전달</dd>
+<dt>완료 기준</dt><dd>김호아가 받았고 실행 장소가 정해졌다</dd>
+<dt>필요한 것</dt><dd>최영균, 김호아</dd>
+</dl>
+</li>
+<li class="item">
+<label class="chk"><input type="checkbox" data-id="jh-w2-3"><span class="t"><span class="due-tag">12/20</span> 1차 자료 전체로 드라이런 → 확인 → 실제 정리(시험 실행) <span class="kind both">사람 + Claude Code</span></span></label>
+<dl class="detail">
+<dt>왜</dt><dd>실제 자료에서만 나오는 문제(날짜 없는 사진, 같은 날 여러 행사)를 일찍 찾아야 1/10까지 정리를 끝낼 수 있습니다(WBS 2.2 끝, 2.3 시작).</dd>
+<dt>할 일</dt><dd><ol><li><code>media/행사목록.csv</code>(최영균 1차분)를 받아 드라이런한다</li><li>리포트에서 미분류·날짜추정이 많은 곳을 확인하고, 필요하면 <code>--window 1</code>(수련회 등) 사용</li><li>미분류 날짜 목록을 최영균에게 보내 행사명을 물어본다</li><li><code>--run</code>으로 실제 정리, 리포트 CSV와 정리 폴더를 김호아에게 전달</li><li>Claude Code에 "1차 자료 드라이런 결과를 요약하고 이상한 점을 찾아 줘"라고 리포트 경로와 함께 시켜도 됩니다</li></ol></dd>
+<dt>산출물</dt><dd>1차 정리 폴더, 정리 리포트 CSV(김호아에게 직접 전달)</dd>
+<dt>완료 기준</dt><dd>리포트의 원본 개수 = 원본 폴더 파일 수, 복사 검증 실패 0, 미분류 목록이 최영균에게 전달됐다</dd>
+<dt>필요한 것</dt><dd>1차 자료, 행사목록.csv 1차분(최영균, 12/20)</dd>
+</dl>
+</li>
+<li class="item">
+<label class="chk"><input type="checkbox" data-id="jh-w2-4"><span class="t"><span class="due-tag">12/20</span> 공개해도 되는 행사별 요약 CSV 만들기 <span class="kind claude">Claude Code</span></span></label>
+<dl class="detail">
+<dt>왜</dt><dd>리포트 원본에는 사람 이름이 든 폴더명이 섞일 수 있어 공개 저장소에 올리지 않습니다. 대신 행사별 개수만 올려 팀이 진행을 볼 수 있게 합니다.</dd>
+<dt>할 일</dt><dd><ol><li>아래 프롬프트 실행</li><li>만들어진 요약을 PR로 올린다</li></ol></dd>
+<dt>산출물</dt><dd><code>content/사진정리/1차_행사별요약.csv</code>, <code>1차_미분류날짜.csv</code></dd>
+<dt>완료 기준</dt><dd>요약 합계가 리포트 개수와 같고, 파일에 원본 경로·사람 이름이 없다</dd>
+<dt>필요한 것</dt><dd>1차 리포트</dd>
+</dl>
+<div class="pwrap"><p class="plabel">Claude Code에게 시키기</p><div class="prompt"><button type="button" class="copy" data-target="p-jh-w2-4">복사</button><pre id="p-jh-w2-4" tabindex="0">작업: 사진 정리 결과 리포트에서 공개 저장소에 올려도 되는 행사별 요약만 뽑는 기능을 추가해 줘.
+브랜치: jh/photo-summary
+읽을 파일: infra/scripts/photo_sort/ 전체, media/행사목록.csv, media/README.md
+할 일:
+1. photo_sort.py에 --summary &lt;리포트CSV&gt; 옵션(또는 summary.py)을 만든다.
+2. 출력: content/사진정리/&lt;차수&gt;_행사별요약.csv (UTF-8 BOM). 칼럼: 행사일, 행사명, 사진수, 동영상수, 중복제외수, 날짜추정수(파일날짜 출처), 얼굴있음Y수, 얼굴표시안됨수.
+3. 미분류 날짜별 개수 표: content/사진정리/&lt;차수&gt;_미분류날짜.csv (날짜, 개수) — 최영균이 행사명을 찾아 행사목록.csv에 넣을 수 있게.
+제약: 원본 경로·파일명·사람 이름은 요약에 넣지 않는다. 리포트 원본은 커밋하지 않는다.
+완료 기준: 테스트 리포트로 요약 2개가 만들어지고, 요약 칼럼 합계가 리포트 개수와 맞는지 확인해 보고.
+
+공통 규칙:
+- 모든 글은 한국어, 쉬운 말로 쓴다. 전문 용어는 처음 나올 때 풀어 쓴다.
+- 이 저장소는 공개(public)다. 개인 전화번호·집 주소·개인 이메일·서버 계정명·공유기나 NAS 외부 접속 정보를 파일에 쓰지 않는다.
+- 확인되지 않은 사실(예배 시간 등)은 지어내지 말고 "확인 필요"로 둔다. 추정 수치에는 "가정"을 붙인다.
+- 사진·영상 원본 파일은 저장소에 넣지 않는다(커밋 금지).
+- 작업 전에 새 브랜치를 만들고, 끝나면 그 브랜치에 커밋한다. main에 직접 푸시하지 않는다(푸시·병합은 PM 김호아).
+- 끝나면 (1) 바꾸거나 만든 파일 목록 (2) 완료 기준을 어떻게 확인했는지 (3) 사람이 확인해야 할 남은 질문을 짧게 보고한다.</pre></div></div>
+</li>
+</ul>
+<h3>배치가 지키는 규칙(요약)</h3><ul class="plain"><li>원본은 절대 수정·이동·삭제하지 않고 <strong>복사만</strong> 한다. 원본은 메타데이터 포함 그대로 보존(위치정보 처리는 정리 단계에서 하지 않음)</li><li>항상 드라이런 먼저 → 리포트 확인 → <code>--run</code></li><li>촬영일: EXIF DateTimeOriginal → 없으면 파일 수정일(리포트에 날짜 출처 표기, 파일날짜는 "추정")</li><li>폴더 <code>YYYY/YYYY-MM-DD_행사명/</code>, 파일명 <code>YYYY-MM-DD_행사명_NN.확장자</code>(nas 문서 2장)</li><li>SHA-256(파일 지문)이 같으면 중복: 하나만 복사</li><li>행사를 못 찾거나 날짜를 모르면 <code>_미분류/</code></li><li>동영상(MP4·MOV)은 같은 행사 폴더에 같은 이름 규칙으로 복사, HEIC는 변환 없이 그대로 복사</li><li>얼굴이 보이는 사진: 리포트 <code>얼굴있음</code> 칸에 사람이 Y/N 표시(초상권 확인용, 1/10까지 1차분)</li><li>카톡으로 받은 사진은 화질이 떨어져 원칙상 제외(받았다면 리포트 메모에 표시)</li></ul>
+<h3>12/21 이후 주 단위 일정</h3><div class="tw"><table><thead><tr><th>주</th><th>할 일</th></tr></thead><tbody>
+<tr><td class="due">12/21~12/27</td><td>1차 자료 정리 계속(2.3): 미분류 정리, <code>얼굴있음</code> 표시 — 성탄 주간이라 가볍게</td></tr>
+<tr><td class="due">12/28~1/3</td><td>정리 계속, 결과로 김호아 적재 스크립트 시험 적재</td></tr>
+<tr><td class="due">1/4~1/10</td><td>1차 정리 완료(1/10): 최종 리포트·요약</td></tr>
+<tr><td class="due">1/11~1/17</td><td>2차 자료(1/15) 받을 준비, 1차에서 나온 문제로 배치 개선</td></tr>
+<tr><td class="due">1/18~1/24</td><td>2차 자료 정리(2.5, 1/16~1/31)</td></tr>
+<tr><td class="due">1/25~1/31</td><td>2차 정리 완료(1/31), 사진·앨범 입력 착수(5.1, 김호아와)</td></tr>
+<tr><td class="due">2/1~2/7</td><td>앨범 입력 완료(2/7): 사진마다 캡션·날짜</td></tr>
+<tr><td class="due">2/8~2/14</td><td>검수에서 공개 보류된 사진 처리</td></tr>
+<tr><td class="due">2/15~2/21</td><td>사용 시험 참여(6.1), <strong>2/21 1차 오픈</strong></td></tr>
+<tr><td class="due">2/22~2/28</td><td>10주년 기념 공개</td></tr>
+</tbody></table></div>
+<div class="two"><div><h3>막히면</h3><ul class="plain"><li>프로그램 오류: 오류 메시지 전문을 Claude Code에 붙여 넣고 "원인과 고치는 방법"을 묻기 → 그래도 안 되면 김호아(팀 카톡방에 오류 화면 캡처)</li><li>행사명·날짜를 모르는 사진: 최영균(미분류 날짜 목록을 보내기)</li><li>리포트 형식·적재 연동: 김호아</li><li>외장하드·저장 공간: 김호아</li></ul></div>
+<div><h3>넘겨주는 방법</h3><ul class="plain"><li>코드: Claude Code에 "jh/photo-sort 브랜치를 푸시하고 PR을 만들어 줘" → 김호아 검토·병합</li><li>리포트 CSV·정리 폴더: 저장소에 올리지 않고 외장하드(또는 김호아가 정한 저장 공간)로 직접 전달</li><li>Git이 어려우면: <code>infra\scripts\photo_sort</code> 폴더를 압축해 김호아에게 보내기</li></ul></div></div>
+<p class="top"><a href="#glance">한눈에 표로</a></p></section>
+<section id="hb" class="member" aria-labelledby="h-hb"><div class="sec-head"><h2 id="h-hb">박혜빈</h2><span class="when">이미지</span></div>
+<p class="mission"><strong>미션</strong> 주의나라교회다운 로고·10주년 엠블럼·대표 이미지를 만들어 홈페이지·앱·카카오톡 공유가 한 모습으로 보이게 합니다.</p>
+<h3>최종 산출물</h3><ul class="plain"><li>로고(가로형·정사각형, SVG + 투명 PNG) — 1/3</li><li>10주년 엠블럼(SVG + 투명 PNG) — 1/10</li><li>히어로 이미지(첫 화면 큰 사진, 가로 2400px 이상, 모바일 크롭) — 1/17</li><li>앱 아이콘 1024×1024, 카카오톡 공유 이미지 1200×630, 파비콘 — 1/17</li><li>10주년 기념 영상 준비(최영균과) — 1/31</li></ul>
+<h3>이번 주(12/7~12/13)</h3><ul class="todo">
+<li class="item">
+<label class="chk"><input type="checkbox" data-id="hb-w1-1"><span class="t"><span class="due-tag">12/12</span> 랜딩 5안·디자인 후보를 보고 색·분위기 메모 <span class="kind human">사람이 할 일</span></span></label>
+<dl class="detail">
+<dt>왜</dt><dd>로고는 홈페이지 색·글꼴과 어울려야 합니다. 박정민·PM이 12/13에 고르는 안을 미리 알고 있으면 스케치가 빨라집니다.</dd>
+<dt>할 일</dt><dd><ol><li><a href="https://church-design.pages.dev/landing-v2/">https://church-design.pages.dev/landing-v2/</a> 의 5안과 <code>design/candidates/index.html</code>(A 주보·B 마당·C 기록)을 휴대폰·PC로 본다</li><li>마음에 드는 색·분위기와 이유를 3줄로 적는다</li><li>참고할 로고·엠블럼(다른 교회·단체) 5~10개를 찾아 <strong>링크만</strong> 모은다(이미지 복사·도용 금지)</li></ol></dd>
+<dt>산출물</dt><dd>메모(카톡 또는 <code>design/로고/레퍼런스.md</code>)</dd>
+<dt>완료 기준</dt><dd>좋은 점이 이유와 함께 적혀 있고 참고 링크 5개 이상</dd>
+<dt>필요한 것</dt><dd>없음</dd>
+</dl>
+</li>
+<li class="item">
+<label class="chk"><input type="checkbox" data-id="hb-w1-2"><span class="t"><span class="due-tag">12/13</span> 로고에 담을 상징 키워드 정리 <span class="kind both">사람 + Claude Code</span></span></label>
+<dl class="detail">
+<dt>왜</dt><dd>무엇을 담을지 정해야 스케치가 방향을 잃지 않습니다.</dd>
+<dt>할 일</dt><dd><ol><li>최영균을 통해 담임목사께 여쭙기: 교회 이름의 뜻, 아끼는 성경 구절, 교회를 떠올리는 장면(확인 필요)</li><li>키워드 5~8개를 고른다(예: 나라, 집, 길, 빛 — 예시일 뿐 교회 확인 후 정함)</li><li>아래 프롬프트로 방향 3가지를 정리한다(claude.ai 웹 채팅도 가능)</li></ol></dd>
+<dt>산출물</dt><dd><code>design/로고/README.md</code>(키워드와 방향 3가지)</dd>
+<dt>완료 기준</dt><dd>방향 A·B·C가 각각 한 문장 + 키워드로 설명된다</dd>
+<dt>필요한 것</dt><dd>담임목사 답(최영균 경유)</dd>
+</dl>
+<div class="pwrap"><p class="plabel">Claude Code에게 시키기</p><div class="prompt"><button type="button" class="copy" data-target="p-hb-w1-2">복사</button><pre id="p-hb-w1-2" tabindex="0">작업: 교회 로고 디자인 방향 3가지를 정리하는 문서를 만들어 줘(그림은 내가 그림).
+브랜치: hb/logo-brief
+읽을 파일: CLAUDE.md(1장 교회 개요), design/README.md(파일명 규칙), design/candidates/README.md, design/candidates/landing-v2/README.md, content/교회-기본정보.md, docs/kickoff/2026-12-06-킥오프.md(9장 개선 제안)
+내 메모(내가 붙여 넣음): [담임목사께 들은 교회 이름의 뜻·성경 구절·키워드, 마음에 든 색과 분위기]
+만들 파일: design/로고/README.md
+담을 내용: 교회 정보 요약(20명 남짓 공동체, 2027년 10주년), 키워드, 방향 A·B·C(각각 한 문장 콘셉트, 모양 아이디어, 어울리는 색, 피할 것), 다음 단계(스케치 12/20, 확정 1/3), 박정민과 맞출 색 코드 칸(비워 둠).
+제약: 담임목사께 확인 안 된 뜻·구절은 "확인 필요"로 둔다. 다른 단체 로고를 베끼라는 제안 금지.
+
+공통 규칙:
+- 모든 글은 한국어, 쉬운 말로 쓴다. 전문 용어는 처음 나올 때 풀어 쓴다.
+- 이 저장소는 공개(public)다. 개인 전화번호·집 주소·개인 이메일·서버 계정명·공유기나 NAS 외부 접속 정보를 파일에 쓰지 않는다.
+- 확인되지 않은 사실(예배 시간 등)은 지어내지 말고 "확인 필요"로 둔다. 추정 수치에는 "가정"을 붙인다.
+- 사진·영상 원본 파일은 저장소에 넣지 않는다(커밋 금지).
+- 작업 전에 새 브랜치를 만들고, 끝나면 그 브랜치에 커밋한다. main에 직접 푸시하지 않는다(푸시·병합은 PM 김호아).
+- 끝나면 (1) 바꾸거나 만든 파일 목록 (2) 완료 기준을 어떻게 확인했는지 (3) 사람이 확인해야 할 남은 질문을 짧게 보고한다.</pre></div></div>
+</li>
+</ul>
+<h3>다음 주(12/14~12/20)</h3><ul class="todo">
+<li class="item">
+<label class="chk"><input type="checkbox" data-id="hb-w2-1"><span class="t"><span class="due-tag">12/20</span> 로고 방향 3가지 스케치 <span class="kind human">사람이 할 일</span></span></label>
+<dl class="detail">
+<dt>왜</dt><dd>방향 3가지를 눈으로 비교해야 1/3까지 하나로 다듬을 수 있습니다(WBS 3.4).</dd>
+<dt>할 일</dt><dd><ol><li>방향 A·B·C마다 흑백 스케치 1장씩(손그림 사진도 됨)</li><li>각각 작게(32px 정도) 줄였을 때도 알아보는지 확인 — 앱 아이콘·파비콘으로도 쓰이기 때문</li><li>파일 이름: <code>로고_스케치_v1_A.png</code>, <code>..._B.png</code>, <code>..._C.png</code></li></ol></dd>
+<dt>산출물</dt><dd><code>design/로고/로고_스케치_v1_A.png</code> 외 2개</dd>
+<dt>완료 기준</dt><dd>3장이 있고 README에 각각 한 줄 설명이 있다</dd>
+<dt>필요한 것</dt><dd>12/13 디자인 선택 결과</dd>
+</dl>
+</li>
+<li class="item">
+<label class="chk"><input type="checkbox" data-id="hb-w2-2"><span class="t"><span class="due-tag">12/18</span> 박정민과 색 맞추기(30분) <span class="kind human">사람이 할 일</span></span></label>
+<dl class="detail">
+<dt>왜</dt><dd>로고 색과 DESIGN.md 색이 같아야 홈페이지·앱이 한 세트로 보입니다.</dd>
+<dt>할 일</dt><dd><ol><li>DESIGN.md 초안의 주색·보조색 코드를 받는다</li><li>로고·엠블럼에 쓸 색 코드를 정해 <code>design/로고/README.md</code>에 적는다</li></ol></dd>
+<dt>산출물</dt><dd>색 코드</dd>
+<dt>완료 기준</dt><dd>DESIGN.md와 로고 README의 색 코드가 같다</dd>
+<dt>필요한 것</dt><dd>박정민</dd>
+</dl>
+</li>
+<li class="item">
+<label class="chk"><input type="checkbox" data-id="hb-w2-3"><span class="t"><span class="due-tag">12/20</span> 10주년 엠블럼 아이디어 3~5개 <span class="kind human">사람이 할 일</span></span></label>
+<dl class="detail">
+<dt>왜</dt><dd>엠블럼은 카카오톡 공유 이미지·10주년 페이지의 중심입니다(WBS 3.5, 12/21~1/10).</dd>
+<dt>할 일</dt><dd><ol><li>"10"·"2017~2027(창립 연도 확인 필요)"·교회 이름을 어떻게 담을지 작은 썸네일로 3~5개</li><li>로고 방향과 어울리는지 나란히 놓고 본다</li></ol></dd>
+<dt>산출물</dt><dd><code>design/엠블럼/엠블럼_아이디어_v1.png</code></dd>
+<dt>완료 기준</dt><dd>3개 이상 아이디어가 한 장에 있다</dd>
+<dt>필요한 것</dt><dd>창립 연도(최영균이 확인 중)</dd>
+</dl>
+</li>
+<li class="item">
+<label class="chk"><input type="checkbox" data-id="hb-w2-4"><span class="t"><span class="due-tag">12/20</span> 이미지 규격표 문서 만들기 <span class="kind claude">Claude Code</span></span></label>
+<dl class="detail">
+<dt>왜</dt><dd>규격(크기·형식·파일명)을 한 장에 정리해 두면 1월에 내보낼 때 실수가 없습니다.</dd>
+<dt>할 일</dt><dd><ol><li>아래 프롬프트 실행</li><li>규격표를 보며 작업 파일(대지)을 미리 만들어 둔다</li></ol></dd>
+<dt>산출물</dt><dd><code>design/이미지-규격.md</code></dd>
+<dt>완료 기준</dt><dd>아래 "이미지 규격" 표의 모든 항목이 파일명·저장 위치와 함께 있다</dd>
+<dt>필요한 것</dt><dd>없음</dd>
+</dl>
+<div class="pwrap"><p class="plabel">Claude Code에게 시키기</p><div class="prompt"><button type="button" class="copy" data-target="p-hb-w2-4">복사</button><pre id="p-hb-w2-4" tabindex="0">작업: 교회 홈페이지·앱에 쓸 이미지 규격표를 만들어 줘.
+브랜치: hb/image-spec
+읽을 파일: design/README.md, landing/README.md(og.png·apple-touch-icon·사진 교체 방법), landing/index.html의 head 메타, app/web/manifest.json, app/web/icons/, app/assets/images/, docs/kickoff/멤버별-할일.md(박혜빈 섹션의 이미지 규격 표)
+만들 파일: design/이미지-규격.md
+표 칼럼: 이름, 용도(어디에 보이나), 크기(px), 형식, 투명 배경 여부, 파일명, 저장 위치(design/ 아래), 최종 교체 위치(landing/·app/ — 교체는 김호아·박정민), 주의점.
+항목: 로고 가로형·정사각형(SVG + PNG), 10주년 엠블럼, 히어로(데스크톱·모바일 크롭), 앱 아이콘 1024×1024, 카카오톡 공유 이미지 1200×630(지금 landing/og.png 임시본 교체), 파비콘(SVG·32×32), apple-touch-icon 180×180, PWA 아이콘(manifest.json에 적힌 크기 그대로).
+현재 저장소에 있는 파일의 실제 크기를 확인해 표에 "현재" 칸으로 적어 줘(Python Pillow 또는 file 명령).
+제약: 확인 안 된 플랫폼 규칙은 "확인 필요"로. 실제 교회 사진을 쓰면 초상권 동의가 먼저라는 주의를 적는다.
+
+공통 규칙:
+- 모든 글은 한국어, 쉬운 말로 쓴다. 전문 용어는 처음 나올 때 풀어 쓴다.
+- 이 저장소는 공개(public)다. 개인 전화번호·집 주소·개인 이메일·서버 계정명·공유기나 NAS 외부 접속 정보를 파일에 쓰지 않는다.
+- 확인되지 않은 사실(예배 시간 등)은 지어내지 말고 "확인 필요"로 둔다. 추정 수치에는 "가정"을 붙인다.
+- 사진·영상 원본 파일은 저장소에 넣지 않는다(커밋 금지).
+- 작업 전에 새 브랜치를 만들고, 끝나면 그 브랜치에 커밋한다. main에 직접 푸시하지 않는다(푸시·병합은 PM 김호아).
+- 끝나면 (1) 바꾸거나 만든 파일 목록 (2) 완료 기준을 어떻게 확인했는지 (3) 사람이 확인해야 할 남은 질문을 짧게 보고한다.</pre></div></div>
+</li>
+</ul>
+<h3>이미지 규격(최종 파일, 1월 납품)</h3><ul class="plain"><li>로고: 가로형·정사각형 각각 SVG + 투명 PNG(가로 2000px) — <code>design/로고/로고_가로_v1.svg</code>, <code>로고_정사각_v1.svg</code></li><li>10주년 엠블럼: SVG + 투명 PNG — <code>design/엠블럼/엠블럼_v1.svg</code></li><li>히어로: 가로 2400px 이상 JPG(sRGB), 데스크톱 16:9와 모바일 4:5 크롭 각각, 글자가 올라갈 쪽은 단순하게 — <code>design/히어로/히어로_v1_데스크톱.jpg</code>, <code>_모바일.jpg</code></li><li>앱 아이콘: 1024×1024 PNG, 투명 배경 없이, 모서리는 둥글리지 않음(기기가 처리) — <code>design/아이콘/앱아이콘_1024.png</code></li><li>카카오톡 공유 이미지: 1200×630 PNG, 중요한 글자는 가운데 — <code>design/공유이미지/og_1200x630_v1.png</code>(지금 <code>landing/og.png</code> 임시본 교체는 김호아)</li><li>파비콘: SVG + 32×32 PNG, apple-touch-icon 180×180 — <code>design/아이콘/</code></li><li>AI·PSD 같은 큰 원본은 저장소에 넣지 않고 김호아에게 전달(NAS <code>50_디자인/</code>)</li><li>실제 교회 사진을 쓸 때는 얼굴이 보이면 본인(학생은 보호자) 동의가 먼저. 동의 전에는 뒷모습·장소 사진</li></ul>
+<h3>12/21 이후 주 단위 일정</h3><div class="tw"><table><thead><tr><th>주</th><th>할 일</th></tr></thead><tbody>
+<tr><td class="due">12/21~12/27</td><td>로고 다듬기(3.4), 엠블럼 착수(3.5) — 성탄 주간이라 가볍게</td></tr>
+<tr><td class="due">12/28~1/3</td><td>로고 확정 파일 납품(1/3): SVG + PNG</td></tr>
+<tr><td class="due">1/4~1/10</td><td>엠블럼 완료(1/10), 히어로 착수(3.6, 박정훈 정리 사진 중 동의된 것으로), 기념 영상 준비 시작(2.9, 최영균과)</td></tr>
+<tr><td class="due">1/11~1/17</td><td>히어로 완료(1/17), 앱 아이콘·카톡 공유 이미지·파비콘(3.7, 1/11~1/17), 원본 파일 전달(1/17)</td></tr>
+<tr><td class="due">1/18~1/24</td><td>기념 영상 준비(2.9)</td></tr>
+<tr><td class="due">1/25~1/31</td><td>기념 영상 원본 마무리(1/31)</td></tr>
+<tr><td class="due">2/1~2/7</td><td>10주년 기념 페이지용 이미지</td></tr>
+<tr><td class="due">2/8~2/14</td><td>검수 수정</td></tr>
+<tr><td class="due">2/15~2/21</td><td>사용 시험 참여, <strong>2/21 1차 오픈</strong></td></tr>
+<tr><td class="due">2/22~2/28</td><td>10주년 기념 공개(특별 페이지)</td></tr>
+</tbody></table></div>
+<div class="two"><div><h3>막히면</h3><ul class="plain"><li>색·분위기: 박정민</li><li>교회 상징·뜻: 최영균 → 담임목사</li><li>어떤 사진을 써도 되나(초상권): 최영균, 사진 파일 자체는 박정훈</li><li>파일 형식·올리는 방법: 김호아</li></ul></div>
+<div><h3>넘겨주는 방법</h3><ul class="plain"><li>GitHub 웹: 저장소 → <code>design/로고/</code> 폴더 → Add file → Upload files → 파일 끌어 놓기 → "Create a new branch for this commit and start a pull request" → Propose changes → Create pull request</li><li>GitHub 없이: 카카오톡 "파일"로 보내기(사진으로 보내면 화질이 떨어짐) 또는 구글 드라이브 링크를 김호아에게</li><li>파일명은 <code>주제_버전.확장자</code>, 공백 대신 밑줄, 특수문자 금지(design/README.md)</li></ul></div></div>
+<p class="top"><a href="#glance">한눈에 표로</a></p></section>
+<section id="yg" class="member" aria-labelledby="h-yg"><div class="sec-head"><h2 id="h-yg">최영균</h2><span class="when">홈페이지 내용·자료 정리</span></div>
+<p class="mission"><strong>미션</strong> 홈페이지에 들어갈 사실과 글을 모으고 확인받아, 방문자는 예배 시간과 길을, 교인은 10년의 기록을 찾을 수 있게 합니다.</p>
+<h3>최종 산출물</h3><ul class="plain"><li><code>content/교회-기본정보.md</code> 빈 칸 채우기(12/13) — 챗봇 답변 품질이 여기에 달림</li><li>1차 자료(12/15)·2차 자료(1/15) 외장하드 모으기</li><li><code>media/행사목록.csv</code> 행사 목록표(1차분 12/20, 2차분 1/15, 마감 1/31)</li><li>원고: 교회 소개·인사말·예배 안내·새가족 안내(1/3), 10년 연혁(1/17), 10주년 문구·감사 메시지(1/31)</li><li>초상권 동의 양식(12/20)과 동의 확인 목록(1/31, 저장소 밖 보관)</li></ul>
+<h3>이번 주(12/7~12/13)</h3><ul class="todo">
+<li class="item">
+<label class="chk"><input type="checkbox" data-id="yg-w1-1"><span class="t"><span class="due-tag">12/13</span> 담임목사께 교회 기본 정보 확인 <span class="kind human">사람이 할 일</span></span></label>
+<dl class="detail">
+<dt>왜</dt><dd>지금 <code>content/교회-기본정보.md</code>의 많은 칸이 "확인 중"이라 챗봇이 "문의하세요"로만 답하고, 랜딩 예배 표도 비어 있습니다.</dd>
+<dt>할 일</dt><dd><ol><li>아래 빈 칸을 종이나 메모에 적어 담임목사께 여쭙는다(현재 파일 기준):</li><li>① 주일 예배 시간 ② 학생부 예배 시간 ③ 수요 예배가 있는지·시간 ④ 새벽 기도회가 있는지·시간 ⑤ 그 밖의 모임(금요 기도회 등 있으면) ⑥ 예배 장소(지금은 모두 "예배당 6층"으로 적혀 있음, 맞는지)</li><li>⑦ 창립일(연·월·일) ⑧ 교단을 표기할지(지금은 "표기하지 않음") ⑨ 대표 전화(개인 휴대폰이면 공개해도 되는지) ⑩ 대표 이메일</li><li>⑪ 대중교통(가까운 버스 정류장·노선, 지하철역) ⑫ 주차(가능 여부·위치·주의)</li><li>⑬ 새가족 안내: 처음 오면 어디로 가서 누구를 찾나(파일에 아직 칸이 없음)</li><li>⑭ 10주년 기념일 정확한 날짜, 히어로 문구("서른 명 남짓…") 괜찮은지</li></ol></dd>
+<dt>산출물</dt><dd>담임목사 답 메모</dd>
+<dt>완료 기준</dt><dd>①~⑭에 답이 있거나 "없음/공개 안 함"이 정해졌다</dd>
+<dt>필요한 것</dt><dd>담임목사</dd>
+</dl>
+</li>
+<li class="item">
+<label class="chk"><input type="checkbox" data-id="yg-w1-2"><span class="t"><span class="due-tag">12/13</span> 확인한 정보를 <code>content/교회-기본정보.md</code>에 반영 <span class="kind claude">Claude Code</span></span></label>
+<dl class="detail">
+<dt>왜</dt><dd>이 파일이 랜딩·앱·챗봇의 단일 정보원입니다. 여기만 고치면 김호아가 화면에 반영합니다.</dd>
+<dt>할 일</dt><dd><ol><li>담임목사 답 메모를 아래 프롬프트의 빈칸에 붙여 넣는다(claude.ai 웹 가능 — 그 경우 파일 내용도 함께 붙여 넣고 결과를 김호아에게 전달)</li></ol></dd>
+<dt>산출물</dt><dd><code>content/교회-기본정보.md</code></dd>
+<dt>완료 기준</dt><dd>확인한 칸은 "확정", 안 된 칸만 "확인 중"으로 남았다</dd>
+<dt>필요한 것</dt><dd>담임목사 답</dd>
+</dl>
+<div class="pwrap"><p class="plabel">Claude Code에게 시키기</p><div class="prompt"><button type="button" class="copy" data-target="p-yg-w1-2">복사</button><pre id="p-yg-w1-2" tabindex="0">작업: 담임목사께 확인한 교회 기본 정보를 content/교회-기본정보.md에 반영해 줘.
+브랜치: yg/church-info
+확인한 내용(내가 붙여 넣음): [예배 시간, 창립일, 교단 표기, 대표 전화·이메일, 대중교통, 주차, 새가족 안내, 10주년 기념일]
+읽을 파일: content/교회-기본정보.md, landing/README.md(확인 중 항목 표), CLAUDE.md(5장 작업 규칙)
+할 일:
+1. 확인한 값만 표에 넣고 상태를 "확정"으로 바꾼다. 답을 못 들은 칸은 "확인 중" 그대로.
+2. 예배 시간 표의 예배 종류를 실제와 맞춘다(없는 예배는 행을 지우고, 있는 모임은 추가).
+3. "새가족 안내" 절을 새로 만든다: 처음 오면 어디로, 누구를, 무엇을(3단계 이내).
+4. 맨 아래에 "마지막 확인: 날짜, 담임목사 확인"을 적는다.
+제약: 개인 휴대폰 번호는 담임목사가 공개를 허락했다고 내가 적은 경우에만 넣는다. 개인 집 주소·개인 이메일은 넣지 않는다. 화면 파일(landing/, app/)은 고치지 않는다(반영은 김호아).
+완료 기준: 바뀐 칸 목록과 아직 "확인 중"인 칸 목록을 보고.
+
+공통 규칙:
+- 모든 글은 한국어, 쉬운 말로 쓴다. 전문 용어는 처음 나올 때 풀어 쓴다.
+- 이 저장소는 공개(public)다. 개인 전화번호·집 주소·개인 이메일·서버 계정명·공유기나 NAS 외부 접속 정보를 파일에 쓰지 않는다.
+- 확인되지 않은 사실(예배 시간 등)은 지어내지 말고 "확인 필요"로 둔다. 추정 수치에는 "가정"을 붙인다.
+- 사진·영상 원본 파일은 저장소에 넣지 않는다(커밋 금지).
+- 작업 전에 새 브랜치를 만들고, 끝나면 그 브랜치에 커밋한다. main에 직접 푸시하지 않는다(푸시·병합은 PM 김호아).
+- 끝나면 (1) 바꾸거나 만든 파일 목록 (2) 완료 기준을 어떻게 확인했는지 (3) 사람이 확인해야 할 남은 질문을 짧게 보고한다.</pre></div></div>
+</li>
+<li class="item">
+<label class="chk"><input type="checkbox" data-id="yg-w1-3"><span class="t"><span class="due-tag">12/10</span> 1차 자료 모으기 공지(교인 단톡방) <span class="kind both">사람 + Claude Code</span></span></label>
+<dl class="detail">
+<dt>왜</dt><dd>1차 자료(창립~2021)를 12/15에 김호아에게 넘겨야 사진 정리가 시작됩니다.</dd>
+<dt>할 일</dt><dd><ol><li>아래 프롬프트로 공지 글을 만든다(claude.ai 웹 가능)</li><li>담임목사 확인 후 교인 단톡방에 올린다</li><li>외장하드 1개를 준비하고(없으면 김호아에게 요청), 받은 자료를 사람·행사별 폴더로 그대로 담는다(파일 이름은 안 바꿔도 됨)</li></ol></dd>
+<dt>산출물</dt><dd>공지 글, 자료를 담을 외장하드</dd>
+<dt>완료 기준</dt><dd>공지가 올라갔고 12/15 전달 준비가 됐다</dd>
+<dt>필요한 것</dt><dd>담임목사 확인, 외장하드</dd>
+</dl>
+<div class="pwrap"><p class="plabel">Claude Code에게 시키기</p><div class="prompt"><button type="button" class="copy" data-target="p-yg-w1-3">복사</button><pre id="p-yg-w1-3" tabindex="0">작업: 교인 단톡방에 올릴 "10주년 사진·영상 모으기" 공지 글을 써 줘.
+읽을 파일(있으면): docs/kickoff/PM-프로젝트-설명.md("부탁드릴 것", "자주 받을 질문"), docs/kickoff/2026-12-06-킥오프.md(13장 자료 받는 규칙)
+담을 내용: 왜 모으나(10주년 기록), 무엇을(창립~2021년 행사 사진·영상), 꼭 원본으로(카톡으로 받은 사진은 화질이 떨어져 제외, 휴대폰 사진첩 원본), 영상은 MP4, 언제까지(1차 12/15, 2022~2026년은 1/15), 어떻게 주나(최영균·박정훈에게 USB·외장하드, 또는 직접 만나서), 얼굴이 나온 사진은 동의를 따로 여쭙고 동의 전에는 공개하지 않음, 문의는 최영균.
+형식: 휴대폰에서 읽기 쉬운 10줄 안팎, 어르신도 이해할 쉬운 말, 이모티콘 없이.
+제약: 날짜는 위 그대로. 개인 연락처를 글에 넣지 않는다(문의는 이름만).
+
+공통 규칙:
+- 모든 글은 한국어, 쉬운 말로 쓴다. 전문 용어는 처음 나올 때 풀어 쓴다.
+- 이 저장소는 공개(public)다. 개인 전화번호·집 주소·개인 이메일·서버 계정명·공유기나 NAS 외부 접속 정보를 파일에 쓰지 않는다.
+- 확인되지 않은 사실(예배 시간 등)은 지어내지 말고 "확인 필요"로 둔다. 추정 수치에는 "가정"을 붙인다.
+- 사진·영상 원본 파일은 저장소에 넣지 않는다(커밋 금지).
+- 작업 전에 새 브랜치를 만들고, 끝나면 그 브랜치에 커밋한다. main에 직접 푸시하지 않는다(푸시·병합은 PM 김호아).
+- 끝나면 (1) 바꾸거나 만든 파일 목록 (2) 완료 기준을 어떻게 확인했는지 (3) 사람이 확인해야 할 남은 질문을 짧게 보고한다.</pre></div></div>
+</li>
+<li class="item">
+<label class="chk"><input type="checkbox" data-id="yg-w1-4"><span class="t"><span class="due-tag">12/13</span> GitHub 계정 알려 주기 또는 "파일 전달" 방식 정하기 <span class="kind human">사람이 할 일</span></span></label>
+<dl class="detail">
+<dt>왜</dt><dd>원고를 직접 올릴지, 김호아에게 파일로 보낼지 정해야 넘겨주는 방법이 정해집니다.</dd>
+<dt>할 일</dt><dd><ol><li>GitHub 계정이 있으면 김호아에게 계정 이름을 알려 준다(없으면 github.com에서 무료 가입 또는 "파일 전달"로)</li></ol></dd>
+<dt>산출물</dt><dd>결정</dd>
+<dt>완료 기준</dt><dd>김호아가 방식을 알고 있다</dd>
+<dt>필요한 것</dt><dd>없음</dd>
+</dl>
+</li>
+</ul>
+<h3>다음 주(12/14~12/20)</h3><ul class="todo">
+<li class="item">
+<label class="chk"><input type="checkbox" data-id="yg-w2-1"><span class="t"><span class="due-tag">12/15</span> 1차 자료 외장하드 전달(박정훈과 함께) <span class="kind human">사람이 할 일</span></span></label>
+<dl class="detail">
+<dt>왜</dt><dd>사진 정리 배치의 첫 실제 자료입니다(WBS 2.1).</dd>
+<dt>할 일</dt><dd><ol><li>모은 자료를 외장하드째로 김호아에게 전달</li><li>누가 준 자료인지 메모는 김호아에게만 따로 준다(공개 저장소에 쓰지 않음)</li></ol></dd>
+<dt>산출물</dt><dd>외장하드</dd>
+<dt>완료 기준</dt><dd>김호아가 받았다</dd>
+<dt>필요한 것</dt><dd>박정훈, 김호아</dd>
+</dl>
+</li>
+<li class="item">
+<label class="chk"><input type="checkbox" data-id="yg-w2-2"><span class="t"><span class="due-tag">12/20(1차분)</span> 행사 목록표 <code>media/행사목록.csv</code> 1차분 채우기 <span class="kind both">사람 + Claude Code</span></span></label>
+<dl class="detail">
+<dt>왜</dt><dd>박정훈의 배치가 이 표의 날짜로 사진을 행사 폴더에 나눕니다. 날짜가 정확할수록 <code>_미분류</code>가 줄어듭니다.</dd>
+<dt>할 일</dt><dd><ol><li>창립~2021년 행사를 기억·주보·단톡방 사진 날짜로 떠올려 적는다</li><li>칼럼(지금 파일의 헤더 그대로): <code>date</code> 행사일 YYYY-MM-DD / <code>event</code> 행사명(짧게, 공백·특수문자 없이, 예: 어린이날행사) / <code>folder</code> 비워 둠(정리 후 채움) / <code>count</code> 모르면 비워 둠 / <code>source</code> 자료 출처를 "외장하드1", "휴대폰A"처럼 구분값으로(실명 금지 — 공개 저장소)</li><li>여러 날 행사(수련회)는 첫날 날짜로 적고 박정훈에게 알린다</li><li>엑셀로 써도 되고, 아래 프롬프트로 메모를 CSV로 바꿔도 된다</li><li>박정훈이 보내는 미분류 날짜 목록을 보고 행사를 추가한다</li></ol></dd>
+<dt>산출물</dt><dd><code>media/행사목록.csv</code></dd>
+<dt>완료 기준</dt><dd>창립~2021 행사가 날짜순으로 있고, date 형식 오류가 없다</dd>
+<dt>필요한 것</dt><dd>주보·사진 날짜, 담임목사 기억</dd>
+</dl>
+<div class="pwrap"><p class="plabel">Claude Code에게 시키기</p><div class="prompt"><button type="button" class="copy" data-target="p-yg-w2-2">복사</button><pre id="p-yg-w2-2" tabindex="0">작업: 내가 적은 행사 메모를 media/행사목록.csv 형식으로 바꾸고 검사해 줘.
+브랜치: yg/event-list
+내 메모(내가 붙여 넣음): [예: 2018년 5월 5일 어린이날 행사, 2019년 여름 수련회 7/29~31 ...]
+읽을 파일: media/README.md, media/행사목록.csv, docs/nas-아카이브-설계.md(2장 파일명 규칙)
+할 일:
+1. 헤더 date,event,folder,count,source 를 그대로 두고 행을 추가한다. date는 YYYY-MM-DD, event는 공백을 없애고 특수문자를 지운 짧은 이름. folder·count는 비움. source는 내가 준 구분값(외장하드1, 휴대폰A 등).
+2. 날짜가 애매한 행(월만 앎 등)은 넣지 말고 따로 "확인 필요 목록"으로 보여 준다.
+3. 날짜순 정렬, 같은 날짜·같은 행사 중복 제거.
+4. 검사: 날짜 형식, 미래 날짜, 행사명 특수문자.
+제약: 사람 실명·연락처를 넣지 않는다. 파일은 UTF-8로 저장.
+완료 기준: 추가한 행 수와 확인 필요 목록을 보고.
+
+공통 규칙:
+- 모든 글은 한국어, 쉬운 말로 쓴다. 전문 용어는 처음 나올 때 풀어 쓴다.
+- 이 저장소는 공개(public)다. 개인 전화번호·집 주소·개인 이메일·서버 계정명·공유기나 NAS 외부 접속 정보를 파일에 쓰지 않는다.
+- 확인되지 않은 사실(예배 시간 등)은 지어내지 말고 "확인 필요"로 둔다. 추정 수치에는 "가정"을 붙인다.
+- 사진·영상 원본 파일은 저장소에 넣지 않는다(커밋 금지).
+- 작업 전에 새 브랜치를 만들고, 끝나면 그 브랜치에 커밋한다. main에 직접 푸시하지 않는다(푸시·병합은 PM 김호아).
+- 끝나면 (1) 바꾸거나 만든 파일 목록 (2) 완료 기준을 어떻게 확인했는지 (3) 사람이 확인해야 할 남은 질문을 짧게 보고한다.</pre></div></div>
+</li>
+<li class="item">
+<label class="chk"><input type="checkbox" data-id="yg-w2-3"><span class="t"><span class="due-tag">12/20</span> 초상권 동의 양식 초안(김호아·담임목사와) <span class="kind both">사람 + Claude Code</span></span></label>
+<dl class="detail">
+<dt>왜</dt><dd>얼굴이 보이는 사진은 본인(학생은 보호자) 동의 후에만 공개합니다(WBS 1.6). 양식이 있어야 12/21부터 동의를 받을 수 있습니다.</dd>
+<dt>할 일</dt><dd><ol><li>서면·카톡·구두 중 무엇으로 받을지 담임목사·김호아와 정한다</li><li>아래 프롬프트로 양식 초안을 만든다</li><li>동의 결과(누가 동의했나)는 <strong>저장소에 올리지 않고</strong> 김호아가 정한 비공개 위치에 둔다</li></ol></dd>
+<dt>산출물</dt><dd><code>content/초상권-동의-양식.md</code>(빈 양식만)</dd>
+<dt>완료 기준</dt><dd>담임목사가 양식을 승인했다</dd>
+<dt>필요한 것</dt><dd>담임목사·김호아</dd>
+</dl>
+<div class="pwrap"><p class="plabel">Claude Code에게 시키기</p><div class="prompt"><button type="button" class="copy" data-target="p-yg-w2-3">복사</button><pre id="p-yg-w2-3" tabindex="0">작업: 교회 홈페이지 사진 공개를 위한 초상권 동의 양식 초안을 써 줘(빈 양식만).
+브랜치: yg/consent-form
+읽을 파일: docs/PRD.md(FR-EVT-06·07, NFR 중 개인정보 관련), docs/kickoff/PM-프로젝트-설명.md(Q3), CLAUDE.md(5장 사진 규칙)
+받는 방법(내가 채움): [서면 / 카톡 / 구두 후 기록]
+만들 파일: content/초상권-동의-양식.md
+담을 내용: 목적(10주년 홈페이지·앱의 행사 사진 공개), 공개 범위 선택지(전체 공개 / 교인 전용 / 공개 안 함), 학생은 보호자 동의, 언제든 내려 달라고 요청할 수 있음과 요청 방법, 보관하는 정보는 이름과 동의 여부·날짜뿐(전화번호·주소는 받지 않음), 카톡용 짧은 버전(3~4줄).
+확인 목록 형식(칼럼만, 저장소에는 빈 표로): 이름(또는 표기), 학생 여부, 보호자 동의, 공개 범위, 받은 날짜, 받은 방법.
+제약: 법률 자문처럼 단정하지 말고 "담임목사 확인 필요"를 표시한다. 실제 사람 이름을 예시로 쓰지 않는다.
+
+공통 규칙:
+- 모든 글은 한국어, 쉬운 말로 쓴다. 전문 용어는 처음 나올 때 풀어 쓴다.
+- 이 저장소는 공개(public)다. 개인 전화번호·집 주소·개인 이메일·서버 계정명·공유기나 NAS 외부 접속 정보를 파일에 쓰지 않는다.
+- 확인되지 않은 사실(예배 시간 등)은 지어내지 말고 "확인 필요"로 둔다. 추정 수치에는 "가정"을 붙인다.
+- 사진·영상 원본 파일은 저장소에 넣지 않는다(커밋 금지).
+- 작업 전에 새 브랜치를 만들고, 끝나면 그 브랜치에 커밋한다. main에 직접 푸시하지 않는다(푸시·병합은 PM 김호아).
+- 끝나면 (1) 바꾸거나 만든 파일 목록 (2) 완료 기준을 어떻게 확인했는지 (3) 사람이 확인해야 할 남은 질문을 짧게 보고한다.</pre></div></div>
+</li>
+<li class="item">
+<label class="chk"><input type="checkbox" data-id="yg-w2-4"><span class="t"><span class="due-tag">12/20 착수 · 1/3 완성</span> 원고 착수: 교회 소개 한 단락·예배 안내·오시는 길·새가족 안내 <span class="kind claude">Claude Code</span></span></label>
+<dl class="detail">
+<dt>왜</dt><dd>공개 메뉴 "교회 소개"와 랜딩의 첫 내용입니다(WBS 2.7, ~1/3).</dd>
+<dt>할 일</dt><dd><ol><li>아래 프롬프트로 초안을 만든다</li><li>담임목사 인사말은 담임목사께 직접 부탁드린다(600~1,000자, 가정). 받아 적기를 원하시면 녹음 후 Claude에게 정리시킨다</li><li>초안을 담임목사께 보여 드리고 고친다</li></ol></dd>
+<dt>산출물</dt><dd><code>content/원고/교회소개.md</code>, <code>예배안내.md</code>, <code>오시는길.md</code>, <code>새가족안내.md</code></dd>
+<dt>완료 기준</dt><dd>4개 파일 초안이 있고 확인 안 된 사실은 "확인 필요"로 표시됐다</dd>
+<dt>필요한 것</dt><dd>교회 기본 정보(12/13)</dd>
+</dl>
+<div class="pwrap"><p class="plabel">Claude Code에게 시키기</p><div class="prompt"><button type="button" class="copy" data-target="p-yg-w2-4">복사</button><pre id="p-yg-w2-4" tabindex="0">작업: 홈페이지 원고 초안 4개를 써 줘.
+브랜치: yg/manuscripts
+읽을 파일: content/교회-기본정보.md, content/README.md, docs/kickoff/2026-12-06-킥오프.md(5장 컨셉), docs/benchmark-교회홈페이지.md, design/화면설계/화면목록.md(있으면)
+내 메모(내가 붙여 넣음): [교회 분위기, 담임목사께 들은 비전·소개 문장]
+만들 파일(content/원고/):
+1. 교회소개.md — 한 단락 300~400자(가정). 우리 교회가 어떤 공동체인지(성인 20명 남짓·학생 10명 남짓, 2027년 10주년).
+2. 예배안내.md — 예배별 이름·시간·장소 표 + 처음 오신 분 안내 한 줄. 시간은 교회-기본정보.md에 "확정"인 것만.
+3. 오시는길.md — 주소, 대중교통, 주차, 네이버·카카오 지도 링크(교회-기본정보.md 그대로) 3~5줄.
+4. 새가족안내.md — 처음 오면 무엇을 하면 되는지 3단계, 각 1~2문장.
+제약: 확인되지 않은 시간·사실은 지어내지 말고 "확인 필요"로 둔다. 과장된 표현("최고의", "놀라운") 금지, 어르신이 읽기 쉬운 짧은 문장. 개인 연락처 금지.
+완료 기준: 파일마다 글자 수와 "확인 필요" 개수를 보고.
+
+공통 규칙:
+- 모든 글은 한국어, 쉬운 말로 쓴다. 전문 용어는 처음 나올 때 풀어 쓴다.
+- 이 저장소는 공개(public)다. 개인 전화번호·집 주소·개인 이메일·서버 계정명·공유기나 NAS 외부 접속 정보를 파일에 쓰지 않는다.
+- 확인되지 않은 사실(예배 시간 등)은 지어내지 말고 "확인 필요"로 둔다. 추정 수치에는 "가정"을 붙인다.
+- 사진·영상 원본 파일은 저장소에 넣지 않는다(커밋 금지).
+- 작업 전에 새 브랜치를 만들고, 끝나면 그 브랜치에 커밋한다. main에 직접 푸시하지 않는다(푸시·병합은 PM 김호아).
+- 끝나면 (1) 바꾸거나 만든 파일 목록 (2) 완료 기준을 어떻게 확인했는지 (3) 사람이 확인해야 할 남은 질문을 짧게 보고한다.</pre></div></div>
+</li>
+<li class="item">
+<label class="chk"><input type="checkbox" data-id="yg-w2-5"><span class="t"><span class="due-tag">12/20 틀 · 1/17 완성</span> 10년 연혁 틀 만들기 <span class="kind claude">Claude Code</span></span></label>
+<dl class="detail">
+<dt>왜</dt><dd>연혁은 "10년의 기록" 타임라인의 원문입니다(WBS 2.8, 12/14~1/17). 틀을 먼저 만들어 두면 생각날 때마다 채울 수 있습니다.</dd>
+<dt>할 일</dt><dd><ol><li>아래 프롬프트로 연도별 빈 틀을 만든다</li><li>행사 목록표·주보를 보며 연도마다 3~5줄씩 채워 간다</li><li>담임목사께 연도별로 빠진 일이 없는지 여쭙는다</li></ol></dd>
+<dt>산출물</dt><dd><code>content/원고/연혁.md</code></dd>
+<dt>완료 기준</dt><dd>창립 연도~2026년 칸이 모두 있고 1차 자료 연도(창립~2021)가 채워지기 시작했다</dd>
+<dt>필요한 것</dt><dd>창립일(12/13), 행사 목록표</dd>
+</dl>
+<div class="pwrap"><p class="plabel">Claude Code에게 시키기</p><div class="prompt"><button type="button" class="copy" data-target="p-yg-w2-5">복사</button><pre id="p-yg-w2-5" tabindex="0">작업: 10년 연혁 원고 틀을 만들고 행사 목록표로 초안을 채워 줘.
+브랜치: yg/history
+읽을 파일: content/교회-기본정보.md(창립일), media/행사목록.csv, docs/PRD.md(FR-HIS-01·02), content/README.md
+만들 파일: content/원고/연혁.md
+형식: 연도별 제목(## 2017년 처럼, 창립 연도는 교회-기본정보.md 값, 없으면 "창립 연도 확인 필요"로 시작), 연도마다 3~5줄 "- MM월 DD일: 무슨 일(한 문장)", 연도 끝에 "대표 사진 후보: (행사명)" 한 줄.
+행사목록.csv에 있는 행사는 그 연도에 넣고, 없는 연도는 "(채울 내용)"으로 비워 둔다.
+제약: 목록에 없는 사건을 지어내지 않는다. 사람 이름은 직분만(예: 담임목사) 쓰고 실명은 내가 적은 경우만.
+완료 기준: 연도 수와 채워진 줄 수를 보고.
+
+공통 규칙:
+- 모든 글은 한국어, 쉬운 말로 쓴다. 전문 용어는 처음 나올 때 풀어 쓴다.
+- 이 저장소는 공개(public)다. 개인 전화번호·집 주소·개인 이메일·서버 계정명·공유기나 NAS 외부 접속 정보를 파일에 쓰지 않는다.
+- 확인되지 않은 사실(예배 시간 등)은 지어내지 말고 "확인 필요"로 둔다. 추정 수치에는 "가정"을 붙인다.
+- 사진·영상 원본 파일은 저장소에 넣지 않는다(커밋 금지).
+- 작업 전에 새 브랜치를 만들고, 끝나면 그 브랜치에 커밋한다. main에 직접 푸시하지 않는다(푸시·병합은 PM 김호아).
+- 끝나면 (1) 바꾸거나 만든 파일 목록 (2) 완료 기준을 어떻게 확인했는지 (3) 사람이 확인해야 할 남은 질문을 짧게 보고한다.</pre></div></div>
+</li>
+</ul>
+<h3>써야 할 원고 목록(분량은 가정)</h3><ul class="plain"><li>교회 소개 한 단락 — 300~400자 — 확인: 담임목사 — 1/3 — <code>content/원고/교회소개.md</code></li><li>담임목사 인사말 — 600~1,000자 — 담임목사 직접 작성 또는 녹음 정리 — 1/3 — <code>content/원고/인사말.md</code></li><li>비전·섬기는 사람들 — 직분과 이름만(사진은 동의 시) — 담임목사 — 1/3 — <code>content/원고/섬기는사람들.md</code></li><li>예배 시간표 — 표 1개 — 담임목사 — 1/3 — <code>content/원고/예배안내.md</code></li><li>오시는 길 — 주소·대중교통·주차 3~5줄 — 담임목사 — 1/3 — <code>content/원고/오시는길.md</code></li><li>새가족 안내 — 3단계, 단계마다 1~2문장 — 담임목사 — 1/3 — <code>content/원고/새가족안내.md</code></li><li>10년 연혁 — 창립~2026 연도별 3~5줄 — 담임목사 — 1/17 — <code>content/원고/연혁.md</code></li><li>10주년 페이지 문구 — 200~300자 — 담임목사 — 1/31 — <code>content/원고/10주년.md</code></li><li>감사 메시지 수집 양식 — 이름 표기 방식(실명·이니셜·익명) 선택, 1~3문장, 공개 동의 체크 — 김호아 — 1/4 배포 — <code>content/감사메시지-양식.md</code>(받은 메시지는 동의 확인 후 정리본만 저장소에)</li><li>초상권 동의 확인 목록 — 1/31 — 저장소에 올리지 않음(김호아가 정한 비공개 위치)</li></ul>
+<h3>12/21 이후 주 단위 일정</h3><div class="tw"><table><thead><tr><th>주</th><th>할 일</th></tr></thead><tbody>
+<tr><td class="due">12/21~12/27</td><td>초상권 동의 받기 시작(2.10), 원고·연혁 계속 — 성탄 주간이라 가볍게</td></tr>
+<tr><td class="due">12/28~1/3</td><td>소개 원고·예배 안내·새가족 안내 완료(1/3)</td></tr>
+<tr><td class="due">1/4~1/10</td><td>10주년 콘텐츠 착수(2.9): 감사 메시지 양식 배포, 연혁 계속</td></tr>
+<tr><td class="due">1/11~1/17</td><td>2차 자료 전달(1/15), 담임목사 과거 주보 파일 받기(1/15), 행사목록 2차분(1/15), 연혁 완료(1/17)</td></tr>
+<tr><td class="due">1/18~1/24</td><td>초상권 동의·감사 메시지 모으기 계속</td></tr>
+<tr><td class="due">1/25~1/31</td><td>행사목록 완료·초상권 확인 목록·감사 메시지 모음(1/31), 원고 입력(5.2)·과거 주보 입력(5.3) 시작</td></tr>
+<tr><td class="due">2/1~2/7</td><td>원고·연혁·예배 안내 입력 완료, 과거 주보 입력 완료(2/7)</td></tr>
+<tr><td class="due">2/8~2/14</td><td>담임목사 검수·초상권 최종 확인(5.4, 2/8~2/14)</td></tr>
+<tr><td class="due">2/15~2/21</td><td>사용 시험 참여(어르신 섭외), <strong>2/21 1차 오픈</strong></td></tr>
+<tr><td class="due">2/22~2/28</td><td>10주년 기념 공개</td></tr>
+</tbody></table></div>
+<div class="two"><div><h3>막히면</h3><ul class="plain"><li>교회 사실(예배·연혁·창립일): 담임목사(주일 예배 후 또는 통화)</li><li>행사 날짜를 모르는 사진: 박정훈과 미분류 날짜 목록 같이 보기</li><li>원고 위치·형식, 올리는 방법: 김호아(팀 카톡방)</li><li>화면에 어떻게 들어가는지: 박정민</li></ul></div>
+<div><h3>넘겨주는 방법</h3><ul class="plain"><li>Git이 어려우면(권장): 원고를 한글·워드·메모 어느 것으로 써도 됩니다. 김호아에게 카카오톡 "파일"로 보내면 김호아가 <code>content/</code>에 넣습니다</li><li>GitHub 웹: 저장소에서 <code>content/교회-기본정보.md</code> 열기 → 연필 아이콘(Edit) → 고치기 → Commit changes → "Create a new branch…and start a pull request" → Propose changes → Create pull request</li><li>새 파일 올리기: <code>content/</code> 폴더 → Add file → Upload files(또는 Create new file) → 같은 방식으로 PR</li><li>개인 정보가 있는 자료(초상권 동의 결과, 자료 제공자 실명 메모)는 저장소에 올리지 말고 김호아에게만 직접 전달</li></ul></div></div>
+<p class="top"><a href="#glance">한눈에 표로</a></p></section>
+</main>
+<footer><div class="wrap">킥오프 자료의 "팀과 역할"을 실행 단위로 풀어 쓴 문서입니다. 같은 내용의 Markdown: <code>docs/kickoff/멤버별-할일.md</code>. 끝난 항목은 백로그에서 지우고 작업내역에 기록합니다.</div></footer>
+<script>
+(function(){
+  var root=document.documentElement, btn=document.getElementById('themeBtn'), key='kickoff-theme';
+  try{var saved=localStorage.getItem(key); if(saved==='light'||saved==='dark') root.setAttribute('data-theme',saved);}catch(e){}
+  btn.addEventListener('click',function(){
+    var cur=root.getAttribute('data-theme');
+    if(!cur){cur=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+    var next=cur==='dark'?'light':'dark';
+    root.setAttribute('data-theme',next);
+    try{localStorage.setItem(key,next);}catch(e){}
+  });
+  var boxes=document.querySelectorAll('input[type=checkbox][data-id]');
+  Array.prototype.forEach.call(boxes,function(b){
+    var k='member-todo:'+b.getAttribute('data-id');
+    try{if(localStorage.getItem(k)==='1'){b.checked=true;}}catch(e){}
+    b.closest('li').classList.toggle('done',b.checked);
+    b.addEventListener('change',function(){
+      b.closest('li').classList.toggle('done',b.checked);
+      try{if(b.checked){localStorage.setItem(k,'1');}else{localStorage.removeItem(k);}}catch(e){}
+    });
+  });
+  function selectText(el){
+    try{var r=document.createRange(); r.selectNodeContents(el); var s=window.getSelection(); s.removeAllRanges(); s.addRange(r);}catch(e){}
+  }
+  document.addEventListener('click',function(ev){
+    var b=ev.target.closest?ev.target.closest('button.copy'):null; if(!b) return;
+    var pre=document.getElementById(b.getAttribute('data-target')); if(!pre) return;
+    var text=pre.textContent;
+    function ok(){b.textContent='복사됨'; setTimeout(function(){b.textContent='복사';},1600);}
+    function fail(){selectText(pre); b.textContent='선택됨 · Ctrl+C'; setTimeout(function(){b.textContent='복사';},2400);}
+    try{
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(ok,fail);}
+      else{fail();}
+    }catch(e){fail();}
+  });
+})();
+</script>
+</body>
+</html>
